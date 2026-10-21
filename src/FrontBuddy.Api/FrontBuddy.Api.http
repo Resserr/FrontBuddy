@@ -1,0 +1,6 @@
+@FrontBuddy.Api_HostAddress = http://localhost:5028
+
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/status
+Accept: application/json
+
+###
