@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform admin · FrontBuddy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--green-bg:#E6F5EB;--green-fg:#1D743B;--amber-bg:#FDF1DB;--amber-fg:#875405;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow-pop:0 2px 6px rgba(16,24,32,.06),0 28px 56px -16px rgba(16,24,32,.30)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong)}
+.btn-ghost{color:var(--text-2)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer}
+.fchip.on{background:var(--tint);border-color:var(--tint-2);color:var(--primary-strong)}
+.tr{display:grid;grid-template-columns:minmax(220px,2fr) 120px minmax(200px,1.6fr) 130px 120px 40px;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border)}
+.tr.h{background:var(--surface-2);padding-top:9px;padding-bottom:9px}.tr.h span{font-size:12px;font-weight:500;color:var(--text-2)}
+.lg{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;flex:none}
+.input{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);width:100%;font-size:14px}
+.label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+</style>
+</helmet>
+<div class="fb" style="min-height: 900px; position: relative; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 14px; padding: 12px 28px; background: #17212B; color: #F3F6F9">
+    <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0E9F8E"/><path d="M8 8.5h12a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-5.2L10 22v-3.5H8A2.5 2.5 0 0 1 5.5 16v-5A2.5 2.5 0 0 1 8 8.5Z" fill="#fff"/><circle cx="10.8" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="14" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="17.2" cy="13.5" r="1.25" fill="#0E9F8E"/></svg>
+    <span style="font-weight: 650; letter-spacing: -0.02em">FrontBuddy</span>
+    <span style="height: 22px; padding: 0 9px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">Platform admin</span>
+    <span style="flex: 1"></span>
+    <span style="font-size: 13px; color: #B9C4CE">Dmytro Savchuk</span>
+    <span style="width: 30px; height: 30px; border-radius: 50%; background: #2C3A47; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700">DS</span>
+  </header>
+  <main style="flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px"><div style="flex: 1; min-width: 260px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Clinics</h1><p class="muted" style="margin: 2px 0 0">Create clinics and hand them over to their owners.</p></div><button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create clinic</button></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button class="fchip on">All <b class="num" style="font-weight: 600">12</b></button><button class="fchip">Onboarding 3</button><button class="fchip">Test 2</button><button class="fchip">Live 7</button><span style="flex: 1"></span><label class="input" style="width: 260px; height: 36px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search clinics or owners" aria-label="Search clinics" style="border: 0; outline: 0; background: none; flex: 1; min-width: 0"></label></div>
+    <section style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; box-shadow: var(--shadow-sm)">
+      <div style="min-width: 900px">
+        <div class="tr h"><span>Clinic</span><span>City</span><span>Owner</span><span>Status</span><span>Created</span><span></span></div>
+        <div class="tr"><div style="display: flex; gap: 10px; align-items: center"><span class="lg" style="background: var(--tint); color: var(--primary-strong)">СП</span><b style="font-weight: 600">Стоматологія Посмішка</b></div><span>Ternopil</span><span class="muted">nataliia@posmishka.ua</span><span class="tag" style="background: var(--amber-bg); color: var(--amber-fg); justify-self: start"><span class="dot"></span>Test</span><span class="muted num">14 Oct 2026</span><button class="ibtn" aria-label="Actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        <div class="tr"><div style="display: flex; gap: 10px; align-items: center"><span class="lg" style="background: #EEEAFB; color: #5B45B0">ЛД</span><b style="font-weight: 600">Ліра Дентал Студія</b></div><span>Lviv</span><span class="muted">owner@liradental.ua</span><span class="tag" style="background: var(--green-bg); color: var(--green-fg); justify-self: start"><span class="dot"></span>Live</span><span class="muted num">2 Sep 2026</span><button class="ibtn" aria-label="Actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        <div class="tr"><div style="display: flex; gap: 10px; align-items: center"><span class="lg" style="background: #FDF1DB; color: #875405">ПД</span><b style="font-weight: 600">Посмішка Дитяча</b></div><span>Ternopil</span><span class="muted">nataliia@posmishka.ua</span><span class="tag" style="background: var(--green-bg); color: var(--green-fg); justify-self: start"><span class="dot"></span>Live</span><span class="muted num">20 Aug 2026</span><button class="ibtn" aria-label="Actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        <div class="tr"><div style="display: flex; gap: 10px; align-items: center"><span class="lg" style="background: var(--blue-bg); color: var(--blue-fg)">ДК</span><b style="font-weight: 600">ДентаКлас</b></div><span>Vinnytsia</span><span class="muted">i.moroz@dentaclass.com.ua</span><span class="tag" style="background: var(--blue-bg); color: var(--blue-fg); justify-self: start"><span class="dot"></span>Onboarding</span><span class="muted num">Today</span><button class="ibtn" aria-label="Actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        <div class="tr" style="border-bottom: 0"><div style="display: flex; gap: 10px; align-items: center"><span class="lg" style="background: #FCE7F0; color: #A1356A">БС</span><b style="font-weight: 600">Біла Стоматологія</b></div><span>Ivano-Frankivsk</span><span class="muted">Invite pending · admin@bila.dental</span><span class="tag" style="background: var(--blue-bg); color: var(--blue-fg); justify-self: start"><span class="dot"></span>Onboarding</span><span class="muted num">19 Oct 2026</span><button class="ibtn" aria-label="Actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+      </div>
+    </section>
+  </main>
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(23,33,43,.34)"></div>
+  <div role="dialog" aria-labelledby="cch" style="position: absolute; left: 50%; top: 110px; transform: translateX(-50%); width: 520px; max-width: calc(100% - 32px); background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-pop); overflow: hidden">
+    <div style="padding: 20px 22px 14px; display: flex; gap: 12px; border-bottom: 1px solid var(--border)"><div style="flex: 1"><h2 id="cch" style="margin: 0; font-size: 18px; font-weight: 650">Create clinic</h2><p class="muted" style="margin: 2px 0 0; font-size: 13px">The owner gets an invitation and finishes setup themselves.</p></div><button class="ibtn" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div style="padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+      <div style="grid-column: 1 / -1"><label class="label" for="cn">Clinic name</label><input id="cn" class="input" value="Смайл Клінік" style="border-color: var(--primary); box-shadow: 0 0 0 3px var(--tint)"></div>
+      <div><span class="label">Country</span><div class="input" style="justify-content: space-between">Ukraine<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+      <div><span class="label">Default language</span><div class="input" style="justify-content: space-between"><span><span class="mono" style="padding: 1px 5px; border-radius: 4px; background: var(--surface-2); margin-right: 6px">UK</span>Українська</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+      <div style="grid-column: 1 / -1"><label class="label" for="oe">Owner email</label><input id="oe" class="input" value="o.kravets@smileclinic.ua"><p class="muted" style="margin: 6px 0 0; font-size: 12px">We'll send an invitation to sign in with Microsoft as Owner.</p></div>
+    </div>
+    <div style="padding: 14px 22px; display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-2); border-top: 1px solid var(--border)"><button class="btn btn-ghost">Cancel</button><button class="btn btn-primary">Create &amp; invite owner</button></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

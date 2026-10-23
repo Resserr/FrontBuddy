@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · Документи</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--blue:#2F7BEA;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-bg:#FBECEA;--red-fg:#A13A34;--red:#C9524B;--shadow-sm:0 1px 2px rgba(16,24,32,.05)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none;text-decoration:none!important}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:#fff!important}
+.btn-secondary{background:var(--surface);color:var(--text)!important;border-color:var(--border-strong)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.fr{display:grid;grid-template-columns:40px minmax(0,1fr) 150px minmax(170px,auto);gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
+.ft{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;letter-spacing:.03em}
+.prog{height:4px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:6px}
+.prog span{display:block;height:100%;background:var(--blue);border-radius:99px;animation:pg 1.6s ease-in-out infinite alternate}
+@keyframes pg{from{opacity:.65}to{opacity:1}}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab on" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+
+      <div style="border: 1.5px dashed var(--primary); border-radius: 16px; background: var(--tint); padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+        <span style="width: 52px; height: 52px; border-radius: 14px; background: var(--surface); color: var(--primary-strong); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+        <div style="flex: 1; min-width: 240px"><div style="font-weight: 600; font-size: 15px">Перетягніть документи сюди або <a href="#">оберіть файли</a></div><div class="muted" style="font-size: 13px; margin-top: 2px">PDF, DOCX, TXT · до 10 МБ кожен · бот читає лише перевірені документи</div></div>
+        <div style="min-width: 180px"><div style="display: flex; justify-content: space-between; font-size: 12.5px"><span class="muted">Використано</span><b class="num">18 / 50 файлів</b></div><div style="height: 6px; border-radius: 99px; background: rgba(10,125,111,.15); margin-top: 6px; overflow: hidden"><div style="width: 36%; height: 100%; background: var(--primary)"></div></div></div>
+      </div>
+
+      <section class="card" style="overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border)"><h2 style="margin: 0; font-size: 16px; font-weight: 600; flex: 1">Файли</h2><span class="tag" style="background: var(--amber-bg); color: var(--amber-fg)"><span class="dot"></span>2 чекають перевірки</span></div>
+        <div class="fr">
+          <span class="ft" style="background: var(--red-bg); color: var(--red-fg)">PDF</span>
+          <div style="min-width: 0"><div style="font-weight: 500">Прайс_жовтень_2026.pdf</div><div class="muted num" style="font-size: 12px">412 КБ · щойно · Наталія Г.</div><div class="prog" style="max-width: 280px"><span style="width: 64%"></span></div></div>
+          <span class="tag" style="background: var(--blue-bg); color: var(--blue-fg)"><span class="spin"></span>Витягуємо текст</span>
+          <span class="muted num" style="font-size: 12.5px; text-align: right">64% · ≈ 20 с</span>
+        </div>
+        <div class="fr" style="background: #FFFCF5">
+          <span class="ft" style="background: var(--red-bg); color: var(--red-fg)">PDF</span>
+          <div style="min-width: 0"><div style="font-weight: 500">Памʼятка_після_видалення.pdf</div><div class="muted num" style="font-size: 12px">180 КБ · сьогодні, 09:20 · 3 сторінки</div></div>
+          <span class="tag" style="background: var(--amber-bg); color: var(--amber-fg)"><span class="dot"></span>Потрібна перевірка</span>
+          <span style="text-align: right"><a href="DocReview.dc.html" class="btn btn-primary btn-sm">Перевірити</a></span>
+        </div>
+        <div class="fr" style="background: #FFFCF5">
+          <span class="ft" style="background: var(--blue-bg); color: var(--blue-fg)">DOCX</span>
+          <div style="min-width: 0"><div style="font-weight: 500">Договір_про_надання_послуг.docx</div><div class="muted num" style="font-size: 12px">96 КБ · вчора · 7 сторінок</div></div>
+          <span class="tag" style="background: var(--amber-bg); color: var(--amber-fg)"><span class="dot"></span>Потрібна перевірка</span>
+          <span style="text-align: right"><a href="DocReview.dc.html" class="btn btn-secondary btn-sm">Перевірити</a></span>
+        </div>
+        <div class="fr">
+          <span class="ft" style="background: var(--red-bg); color: var(--red-fg)">PDF</span>
+          <div style="min-width: 0"><div style="font-weight: 500">Правила_клініки.pdf</div><div class="muted num" style="font-size: 12px">1,2 МБ · 14 жовт. · 14 фрагментів</div></div>
+          <span class="tag" style="background: var(--green-bg); color: var(--green-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Проіндексовано</span>
+          <span style="text-align: right"><button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></span>
+        </div>
+        <div class="fr">
+          <span class="ft" style="background: var(--surface-3); color: var(--text-2)">TXT</span>
+          <div style="min-width: 0"><div style="font-weight: 500">Гарантійні_умови.txt</div><div class="muted num" style="font-size: 12px">8 КБ · 10 жовт. · 3 фрагменти</div></div>
+          <span class="tag" style="background: var(--green-bg); color: var(--green-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Проіндексовано</span>
+          <span style="text-align: right"><button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></span>
+        </div>
+        <div class="fr" style="border-bottom: 0">
+          <span class="ft" style="background: var(--red-bg); color: var(--red-fg)">PDF</span>
+          <div style="min-width: 0"><div style="font-weight: 500">Скан_ліцензії.pdf</div><div style="font-size: 12px; color: var(--red-fg)">Скан без текстового шару. Завантажте PDF з текстом або DOCX.</div></div>
+          <span class="tag" style="background: var(--red-bg); color: var(--red-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>Помилка</span>
+          <span style="text-align: right; display: flex; gap: 4px; justify-content: flex-end"><button class="btn btn-secondary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Повторити</button><button class="ibtn" aria-label="Видалити файл"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

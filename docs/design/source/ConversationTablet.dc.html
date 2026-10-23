@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Розмова · планшет</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--glass:rgba(255,255,255,.8);--blue:#2F7BEA;--coral:#F2754E;--urgent:#DC2626;--urgent-fg:#B41B1B;--b-patient:#F0F3F6;--b-ai:#E2F4F0;--b-staff:#1F2B37;--on-staff:#F3F6F9;--shadow:0 1px 2px rgba(16,24,32,.04),0 6px 16px -6px rgba(16,24,32,.10)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.rail{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;color:var(--text-2);position:relative;border:0;background:none}
+.rail.on{background:var(--tint);color:var(--primary-strong)}
+.badge{position:absolute;top:4px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;font-size:10px;font-weight:700;line-height:16px;text-align:center;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 14px;border-radius:11px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong)}
+.bub{max-width:78%;padding:9px 12px 8px;border-radius:16px;font-size:14px;line-height:1.5}
+.b-pat{background:var(--b-patient);border-bottom-left-radius:5px}
+.b-ai{background:var(--b-ai);border-bottom-right-radius:5px}
+.b-staff{background:var(--b-staff);color:var(--on-staff);border-bottom-right-radius:5px}
+.b-tpl{background:var(--b-ai);border-bottom-right-radius:5px;box-shadow:inset 0 0 0 1px var(--tint-2)}
+.m-l{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.m-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bmeta{font-size:11px;color:var(--text-2)}
+.ai{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:5px;background:var(--surface);color:var(--primary-strong);font-size:10px;font-weight:700;margin-right:6px;vertical-align:1px}
+.sys{align-self:center;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-2);font-size:12px}
+</style>
+</helmet>
+<div class="fb" style="width: 768px; height: 1024px; display: flex; overflow: hidden">
+  <nav aria-label="Навігація" style="width: 68px; flex: none; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0">
+    <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true" style="margin-bottom: 12px"><rect width="28" height="28" rx="8" fill="#0E9F8E"/><path d="M8 8.5h12a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-5.2L10 22v-3.5H8A2.5 2.5 0 0 1 5.5 16v-5A2.5 2.5 0 0 1 8 8.5Z" fill="#fff"/><circle cx="10.8" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="14" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="17.2" cy="13.5" r="1.25" fill="#0E9F8E"/></svg>
+    <button class="rail" aria-label="Вхідні запити"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="badge" style="background: var(--blue)">7</span></button>
+    <button class="rail on" aria-label="Розмови"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="badge" style="background: var(--coral)">3</span></button>
+    <button class="rail" aria-label="Знання"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button>
+    <button class="rail" aria-label="Telegram"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+  </nav>
+  <section style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--glass); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border)">
+      <button class="rail" style="width: 40px; height: 40px" aria-label="До списку розмов"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span style="width: 38px; height: 38px; border-radius: 50%; background: #FCE7F0; color: #A1356A; display: flex; align-items: center; justify-content: center; font-weight: 600">О</span>
+      <div style="flex: 1; min-width: 0"><div style="font-weight: 650; font-size: 16px">Олена <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; padding: 1px 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-2); font-weight: 500">UK</span></div><div class="muted" style="font-size: 12px">Новий пацієнт · запит #1051</div></div>
+      <button class="btn btn-secondary" style="height: 40px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>Повернути боту</button>
+      <button class="rail" style="width: 40px; height: 40px" aria-label="Про пацієнта"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg></button>
+    </header>
+    <div role="status" style="margin: 12px 16px 0; padding: 12px 14px; border-radius: 14px; background: #1F2B37; color: #F3F6F9; display: flex; gap: 12px; align-items: center">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+      <div style="flex: 1"><b style="font-weight: 650">Розмову веде персонал: бот мовчить</b><div style="font-size: 12.5px; color: #B9C4CE">Автоповернення боту через <b class="num" style="color: #fff">23 год 12 хв</b></div></div>
+    </div>
+    <div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+      <div class="m-l"><div class="bub b-pat">Температура <span class="num">38,2</span>. Ковтати трохи боляче</div><span class="bmeta num">10:38</span></div>
+      <div class="m-r"><div class="bub b-tpl"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11.5px; font-weight: 600; color: var(--urgent-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон · Терміново</div>Зателефонуйте нам зараз: <b class="num">+380 352 52 14 70</b>. Якщо важко дихати чи ковтати — телефонуйте <b>103</b>.</div><span class="bmeta num">Надіслано дослівно · 10:38</span></div>
+      <div class="m-l"><div class="bub b-pat">Зателефонувала, але зайнято. Можна прийти просто зараз?</div><span class="bmeta num">10:41</span></div>
+      <span class="sys">Ірина Мельник перейняла розмову · <span class="num">10:43</span></span>
+      <div class="m-r"><span style="font-size: 11px; font-weight: 600; color: var(--text-2)">Команда клініки · Ірина</span><div class="bub b-staff">Олено, приходьте зараз — д-р Бондар прийме вас без черги. Вул. Руська, 18, другий поверх.</div><span class="bmeta num">Через Telegram · 10:43 · прочитано</span></div>
+      <div class="m-l"><div class="bub b-pat">Дякую! Буду за 20 хвилин</div><span class="bmeta num">10:44</span></div>
+    </div>
+    <div style="padding: 0 16px 16px">
+      <div style="background: var(--surface); border: 1px solid var(--primary); border-radius: 16px; box-shadow: 0 0 0 4px var(--tint), var(--shadow); overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--tint); color: var(--primary-strong); font-size: 12.5px; font-weight: 600"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Відповідь від команди клініки через Telegram</div>
+        <div style="display: flex; align-items: flex-end; gap: 10px; padding: 10px 10px 10px 14px">
+          <label style="flex: 1"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Повідомлення</span><textarea rows="2" placeholder="Напишіть пацієнтці…" style="width: 100%; border: 0; outline: 0; resize: none; background: none; font-size: 15px"></textarea></label>
+          <button class="btn btn-primary" aria-label="Надіслати" style="width: 44px; padding: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":768,"height":1024}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

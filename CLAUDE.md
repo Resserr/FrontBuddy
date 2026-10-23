@@ -2,6 +2,7 @@
 
 Multi-tenant AI receptionist for dental clinics. Patients chat with a per-clinic Telegram bot that answers from the clinic's own data and collects booking requests staff confirm in a web app.
 Product details: @docs/product.md
+UI designs: `docs/design/` (screen map in `README.md`, tokens in `tokens.md`). Use the tokens and PrimeNG components; don't invent styles.
 
 ## Stack
 - .NET 10 (SDK pinned in `global.json`), ASP.NET Core minimal APIs, MediatR, EF Core + SQL Server (Azure SQL `VECTOR` for RAG)

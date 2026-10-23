@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · Години роботи</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--on-primary:#FFFFFF;--tint:#E6F6F3;--tint-2:#C9EBE4;--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-bg:#FBECEA;--red-fg:#A13A34;--red:#C9524B;--shadow-sm:0 1px 2px rgba(16,24,32,.05)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost{color:var(--text-2)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.tin{display:inline-flex;align-items:center;justify-content:center;height:34px;width:72px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);font-variant-numeric:tabular-nums;font-size:14px}
+.sw{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border-strong);border:0;padding:0;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw.on{background:var(--primary-strong)}.sw.on::after{left:18px}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.day{display:grid;grid-template-columns:120px 44px minmax(0,1fr) minmax(160px,1.1fr);gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border)}
+.bar{position:relative;height:10px;border-radius:99px;background:var(--surface-2)}
+.bar span{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--primary);opacity:.85}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab on" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section class="card" style="flex: 1 1 560px; min-width: 0; overflow: hidden">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--border)">
+            <div style="flex: 1; min-width: 200px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Тижневий розклад</h2><p class="muted" style="margin: 2px 0 0; font-size: 13px">Час Києва (UTC+2). Бот не пропонує запис поза цими годинами.</p></div>
+            <button class="btn btn-secondary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Копіювати Пн на будні</button>
+          </div>
+          <div class="day" style="background: var(--surface-2); padding-top: 8px; padding-bottom: 8px"><span class="eyebrow">День</span><span></span><span class="eyebrow">Години</span><span class="num muted" style="font-size: 11px; display: flex; justify-content: space-between"><span>06</span><span>12</span><span>18</span><span>24</span></span></div>
+          <div class="day"><b style="font-weight: 500">Понеділок</b><button class="sw on" aria-label="Понеділок відкрито" aria-pressed="true"></button><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="tin">09:00</span>–<span class="tin">20:00</span><button class="ibtn" aria-label="Додати перерву"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span><span class="bar"><span style="left: 16.7%; right: 22.2%"></span></span></div>
+          <div class="day"><b style="font-weight: 500">Вівторок</b><button class="sw on" aria-label="Вівторок відкрито" aria-pressed="true"></button><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="tin">09:00</span>–<span class="tin">20:00</span><button class="ibtn" aria-label="Додати перерву"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span><span class="bar"><span style="left: 16.7%; right: 22.2%"></span></span></div>
+          <div class="day"><b style="font-weight: 500">Середа</b><button class="sw on" aria-label="Середа відкрито" aria-pressed="true"></button><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="tin">09:00</span>–<span class="tin">13:00</span><span class="tin">14:00</span>–<span class="tin">20:00</span></span><span class="bar"><span style="left: 16.7%; right: 61.1%"></span><span style="left: 44.4%; right: 22.2%"></span></span></div>
+          <div class="day"><b style="font-weight: 500">Четвер</b><button class="sw on" aria-label="Четвер відкрито" aria-pressed="true"></button><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="tin">09:00</span>–<span class="tin">20:00</span><button class="ibtn" aria-label="Додати перерву"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span><span class="bar"><span style="left: 16.7%; right: 22.2%"></span></span></div>
+          <div class="day"><b style="font-weight: 500">Пʼятниця</b><button class="sw on" aria-label="Пʼятниця відкрито" aria-pressed="true"></button><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="tin">09:00</span>–<span class="tin">20:00</span><button class="ibtn" aria-label="Додати перерву"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span><span class="bar"><span style="left: 16.7%; right: 22.2%"></span></span></div>
+          <div class="day"><b style="font-weight: 500">Субота</b><button class="sw on" aria-label="Субота відкрито" aria-pressed="true"></button><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="tin">09:00</span>–<span class="tin">15:00</span><button class="ibtn" aria-label="Додати перерву"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span><span class="bar"><span style="left: 16.7%; right: 50%"></span></span></div>
+          <div class="day" style="border-bottom: 0"><b style="font-weight: 500" class="muted">Неділя</b><button class="sw" aria-label="Неділя зачинено" aria-pressed="false"></button><span class="muted">Зачинено</span><span class="bar"></span></div>
+        </section>
+
+        <section class="card" style="flex: 1 1 340px; max-width: 420px; min-width: 0; overflow: hidden">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--border)">
+            <div style="flex: 1"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Винятки й свята</h2><p class="muted" style="margin: 2px 0 0; font-size: 13px">Мають пріоритет над тижневим розкладом.</p></div>
+            <button class="btn btn-primary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Виняток</button>
+          </div>
+          <div style="padding: 16px 20px">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><b>Листопад 2026</b><span style="display: flex"><button class="ibtn" aria-label="Попередній місяць"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="ibtn" aria-label="Наступний місяць"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
+            <div class="num" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; font-size: 12.5px">
+              <span class="muted" style="font-size: 11px">Пн</span><span class="muted" style="font-size: 11px">Вт</span><span class="muted" style="font-size: 11px">Ср</span><span class="muted" style="font-size: 11px">Чт</span><span class="muted" style="font-size: 11px">Пт</span><span class="muted" style="font-size: 11px">Сб</span><span class="muted" style="font-size: 11px">Нд</span>
+              <sc-for list="{{cal}}" as="d" hint-placeholder-count="35"><span style="height: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 9px; {{d.st}}">{{d.n}}<span style="width: 4px; height: 4px; border-radius: 50%; {{d.dot}}"></span></span></sc-for>
+            </div>
+            <div style="display: flex; gap: 14px; margin-top: 12px; font-size: 12px" class="muted"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 3px; background: var(--red-bg); box-shadow: inset 0 0 0 1px var(--red)"></span>Зачинено</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 3px; background: var(--amber-bg); box-shadow: inset 0 0 0 1px var(--amber)"></span>Інші години</span></div>
+          </div>
+          <div style="border-top: 1px solid var(--border)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border)"><span class="num" style="width: 52px; font-weight: 600">4 лис</span><span style="flex: 1">Санітарний день</span><span class="num" style="font-size: 12px; color: var(--red-fg); font-weight: 500">Зачинено</span><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border)"><span class="num" style="width: 52px; font-weight: 600">20 лис</span><span style="flex: 1">Навчання лікарів</span><span class="num" style="font-size: 12px; color: var(--amber-fg); font-weight: 500">09:00–14:00</span><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border)"><span class="num" style="width: 52px; font-weight: 600">25 гру</span><span style="flex: 1">Різдво</span><span class="num" style="font-size: 12px; color: var(--red-fg); font-weight: 500">Зачинено</span><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px"><span class="num" style="width: 52px; font-weight: 600">31 гру</span><span style="flex: 1">Скорочений день</span><span class="num" style="font-size: 12px; color: var(--amber-fg); font-weight: 500">09:00–14:00</span><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cal = [];
+    for (let i = 0; i < 6; i++) cal.push({ n: '', st: '', dot: '' });
+    for (let d = 1; d <= 30; d++) {
+      let st = '', dot = '';
+      const sunday = (d % 7) === 1;
+      if (d === 4) { st = 'background: var(--red-bg); color: var(--red-fg); font-weight: 600;'; dot = 'background: var(--red);'; }
+      else if (d === 20) { st = 'background: var(--amber-bg); color: var(--amber-fg); font-weight: 600;'; dot = 'background: var(--amber);'; }
+      else if (sunday) { st = 'color: var(--text-3);'; }
+      cal.push({ n: String(d), st, dot });
+    }
+    return { cal };
+  }
+}
+</script>
+</body>
+</html>

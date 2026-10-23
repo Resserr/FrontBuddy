@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Розмова · мобільний</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--glass:rgba(255,255,255,.82);--urgent:#DC2626;--urgent-fg:#B41B1B;--b-patient:#F0F3F6;--b-ai:#E2F4F0}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.bub{max-width:84%;padding:9px 12px 8px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.b-pat{background:var(--b-patient);border-bottom-left-radius:5px}
+.b-ai{background:var(--b-ai);border-bottom-right-radius:5px}
+.b-tpl{background:var(--b-ai);border-bottom-right-radius:5px;box-shadow:inset 0 0 0 1px var(--tint-2)}
+.m-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.m-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.bmeta{font-size:11px;color:var(--text-2)}
+.ai{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:5px;background:var(--surface);color:var(--primary-strong);font-size:10px;font-weight:700;margin-right:6px;vertical-align:1px}
+.pulse{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:fbp 1.6s ease-out infinite}
+@keyframes fbp{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+</style>
+</helmet>
+<div class="fb" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px; background: var(--glass); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border)">
+    <a href="InboxMobile.dc.html" aria-label="Назад" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m15 18-6-6 6-6"/></svg></a>
+    <span style="width: 36px; height: 36px; border-radius: 50%; background: #FCE7F0; color: #A1356A; display: flex; align-items: center; justify-content: center; font-weight: 600">О</span>
+    <div style="flex: 1; min-width: 0"><div style="font-weight: 650; font-size: 16px">Олена</div><div class="muted" style="font-size: 12px">uk · Новий пацієнт · бот</div></div>
+    <button aria-label="Зателефонувати пацієнтці" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--surface-2); display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+  </header>
+  <div role="alert" style="margin: 10px 12px 0; padding: 12px 14px; border-radius: 14px; background: var(--urgent); color: #fff; display: flex; gap: 10px; align-items: flex-start">
+    <span class="pulse" style="margin-top: 6px"></span>
+    <div style="flex: 1"><b style="font-size: 13.5px; display: block">ТЕРМІНОВО: шаблон надіслано (телефон клініки + 103)</b><span style="font-size: 12.5px; opacity: .92">Набряк щоки, температура 38,2 °C</span></div>
+  </div>
+  <div style="flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+    <div class="m-l"><div class="bub b-pat">Добрий день. З учора болить зуб знизу справа, а сьогодні щока опухла</div><span class="bmeta num">10:36</span></div>
+    <div class="m-r"><div class="bub b-ai"><span class="ai">AI</span>Мені шкода, що вам боляче. Чи є температура, чи важко ковтати або відкривати рот?</div><span class="bmeta num">Бот · 10:36</span></div>
+    <div class="m-l"><div class="bub b-pat">Температура <span class="num">38,2</span>. Ковтати трохи боляче</div><span class="bmeta num">10:38</span></div>
+    <div class="m-r"><div class="bub b-tpl"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11.5px; font-weight: 600; color: var(--urgent-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон · Терміново</div>Зателефонуйте нам зараз: <b class="num">+380 352 52 14 70</b>. Якщо важко дихати чи ковтати — телефонуйте <b>103</b>.</div><span class="bmeta num">Надіслано дослівно · 10:38</span></div>
+    <div class="m-l"><div class="bub b-pat">Зателефонувала, але зайнято. Можна прийти просто зараз?</div><span class="bmeta num">10:41</span></div>
+  </div>
+  <div style="padding: 12px 12px 22px; background: var(--glass); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px">
+    <button style="height: 52px; border-radius: 14px; border: 0; background: var(--primary-strong); color: #fff; font-weight: 600; font-size: 15.5px; display: flex; align-items: center; justify-content: center; gap: 10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Перейняти розмову</button>
+    <span class="muted" style="text-align: center; font-size: 12px">Бот замовкне, а ви відповідатимете від імені клініки</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
