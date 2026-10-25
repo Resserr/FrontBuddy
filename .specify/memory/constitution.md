@@ -1,13 +1,13 @@
 <!--
 Sync Impact Report
-- Version change: (unfilled template) → 1.0.0
-- Modified principles: none (initial ratification)
-- Added principles: I. Tenant Isolation, II. Patient Safety, III. Data Minimisation,
-  IV. Grounded Answers, V. Channel-Agnostic Brain, VI. Clean Architecture + CQRS,
-  VII. Simplicity and Cost, VIII. Language per Clinic
-- Added sections: Technology Constraints, Quality Gates, Governance
+- Version change: 1.0.0 → 1.0.1 (PATCH: clarification)
+- Modified principles: I. Tenant Isolation (the "resolved server-side" bullet now allows a
+  client-sent membership-selection header that the server verifies on every request)
+- Added principles: none
+- Added sections: none
 - Removed sections: none
 - Templates: plan/spec/tasks templates read this file at runtime; no template edits made
+- Runtime guidance: CLAUDE.md multi-tenancy bullet updated to name the X-Clinic-Id header
 - Deferred TODOs: none
 - Remove this comment before committing.
 -->
@@ -22,8 +22,11 @@ Sync Impact Report
 - Every query, vector search, stored file and background job MUST be scoped to exactly one
   tenant.
 - The tenant MUST be resolved server-side: from the authenticated user's selected membership,
-  or from the channel identity a message arrived on. It MUST NOT be taken from client-supplied
-  input (request body, query string, headers set by the client).
+  or from the channel identity a message arrived on. The client MAY indicate which of the
+  caller's memberships to use via a single dedicated request header. The server MUST verify it
+  against the caller's active memberships on every request and take the tenant and role only
+  from the stored membership. A tenant ID MUST NOT be read from the request body or query
+  string, and an unverified client value MUST NEVER be used as the tenant.
 - Cross-tenant reads or writes MUST NOT exist outside explicit, audited platform-admin
   operations.
 
@@ -153,4 +156,4 @@ A change is complete only when all of the following hold:
 - Compliance is reviewed at every plan (Constitution Check) and every cross-artifact analysis.
   Violations of a MUST are critical and block implementation.
 
-**Version**: 1.0.0 | **Ratified**: 2026-10-24 | **Last Amended**: 2026-10-24
+**Version**: 1.0.1 | **Ratified**: 2026-10-24 | **Last Amended**: 2026-10-25
