@@ -273,3 +273,10 @@ Task: "TenantContext + RequireClinic metadata in src/FrontBuddy.Api/Tenancy/"
 
 - [X] T078 Fix the parallel first sign-in race in `src/FrontBuddy.Application/Users/SignIn/SignInCommandHandler.cs`: when another request creates the same identity between the identity lookup and the email check, the email check returned 409 `User.EmailInUse`. On an email conflict or a unique violation, look the identity up again and sign in as that user (status still checked). Tests: `SignInCommandHandlerTests` same-identity-before-email-check → success, and a suspended winner → 403, using `InMemoryUserStore.BeforeNextEmailCheck`
 - [X] T079 Stop EF Core logging failed saves (`CoreEventId.SaveChangesFailed`) in `src/FrontBuddy.Infrastructure/DependencyInjection.cs`: the SQL Server message quotes the duplicate key value (an email), breaking FR-021. Unique violations are still translated to `UniqueConstraintException` and other failures still propagate. Verified against the local database: 9 unique-index violations during the race, 0 `fail:` lines and no emails or names in the log
+
+---
+
+## Phase 11: Convergence
+
+- [X] T080 Update the "Concurrent first sign-in" bullet of R11 in `specs/001-identity-tenant-foundation/research.md` to match `SignInCommandHandler` after T078: both an email conflict and a unique violation re-read by external identity; found → sign in as that user through the normal path (status checked, display name refreshed); not found → `UserErrors.EmailInUse` per plan: research R11 (partial)
+- [X] T081 Add to R8 in `specs/001-identity-tenant-foundation/research.md` that EF Core's `SaveChangesFailed` log is switched off (`src/FrontBuddy.Infrastructure/DependencyInjection.cs`), because the SQL Server message quotes duplicate key values. Note the remaining risk: unhandled database errors are still logged in full by the exception handler, and the value-object length checks are what keep truncation errors out, per FR-021 (partial)

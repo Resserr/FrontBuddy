@@ -47,7 +47,7 @@ No `NEEDS CLARIFICATION` items remained in Technical Context. This file records 
 
 ## R8. Logging (FR-021)
 
-- **Decision**: structured logs with `UserId`/`TenantId` only. Events: user created, display name refreshed, Created→Active, email mismatch warning (`UserId` only), sign-in rejected (`UserId`, reason), clinic access rejected (`UserId`, `TenantId`, reason). The `Authorization` and `X-Clinic-Id` headers are not logged (HTTP logging stays off). No email or name parameters in any log template.
+- **Decision**: structured logs with `UserId`/`TenantId` only. Events: user created, display name refreshed, Created→Active, email mismatch warning (`UserId` only), sign-in rejected (`UserId`, reason), clinic access rejected (`UserId`, `TenantId`, reason). The `Authorization` and `X-Clinic-Id` headers are not logged (HTTP logging stays off). No email or name parameters in any log template. EF Core's `SaveChangesFailed` log is switched off (`CoreEventId.SaveChangesFailed` ignored in Infrastructure `DependencyInjection`), because the SQL Server message it logs quotes the duplicate key value, e.g. an email (found by T060). Unique violations are translated and handled; other database errors still propagate. Remaining risk: an unhandled database error is logged in full by the exception handler, and SQL Server's truncation message quotes the value. The value objects' length checks keep truncation errors out of this feature.
 
 ## R9. Active-membership rule placement (FR-015, FR-019)
 
@@ -68,7 +68,7 @@ No `NEEDS CLARIFICATION` items remained in Technical Context. This file records 
   - Enums stored as strings for all of `PlatformRole`, `UserStatus`, `TenantStatus`, `MembershipRole`, `MembershipStatus` (`nvarchar(20)`). Only `PlatformRole` was required, but no migration has been applied yet, so switching now is free, and pilot metrics are hand-written SQL (product.md §7) where names beat numbers.
   - `PlatformRole` column: `nvarchar(20)`, default `'None'` (`HasDefaultValue`).
   - Indexes: unique `(ExternalIdentity_Issuer, ExternalIdentity_UserId)` declared inside the owned-type builder; unique `Email`; unique `(TenantId, UserId)` on memberships; FKs `Restrict` on delete.
-  - Concurrent first sign-in: `FrontBuddyDbContext.SaveChangesAsync` translates SQL errors 2601/2627 into Application's `UniqueConstraintException`. `SignInCommandHandler` catches it once on create and re-reads by external identity: found → use it; not found → `UserErrors.EmailInUse`. The unique index is what guarantees SC-006.
+  - Concurrent first sign-in: `FrontBuddyDbContext.SaveChangesAsync` translates SQL errors 2601/2627 into Application's `UniqueConstraintException`. Another request can create the same identity at two points: before this request's email check (the email then looks taken) or before its save (unique violation). In both cases `SignInCommandHandler` re-reads by external identity: found → sign in as that user through the normal path (status checked, display name refreshed); not found → `UserErrors.EmailInUse`. The unique index is what guarantees SC-006. Verified with 8 parallel first sign-ins against SQL Server (T060, T078).
   - Move `Microsoft.EntityFrameworkCore.Design` from Infrastructure to Api (EF tools need it in the startup project; it's `PrivateAssets=all`, so keeping it in Infrastructure has no use).
 - **Migration name**: `InitialIdentity`, output dir `Persistence/Migrations`.
 

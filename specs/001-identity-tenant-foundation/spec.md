@@ -4,7 +4,7 @@
 
 **Created**: 2026-10-25
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Identity and tenant foundation (backend only, no UI). DB: create the initial EF migration for Tenant, User, TenantMembership. Add PlatformRole (enum: None, Admin; default None, stored as string) to User. Unique index on User external identity (Issuer + UserId) and on Email; unique index on TenantMembership (TenantId, UserId). Reference Microsoft.EntityFrameworkCore.Design from FrontBuddy.Api so migrations run. Auth: dev-only fake sign-in behind a config flag that only works in the Development environment, behind an abstraction so Entra External ID can replace it later without touching handlers. On first sign-in, find or create the User by external identity. Tenant context: ICurrentUser and ITenantContext in Application. The selected clinic is sent in a request header and must match one of the user's active memberships, otherwise 403. Never read a tenant ID from body or query. Platform access comes only from User.PlatformRole, never from MembershipRole. Endpoint: GET /api/v1/me returning the user, platformRole and active memberships (tenant id, tenant name, role). Dev seed: one dev user with PlatformRole Admin and memberships in two clinics with different roles, Development only. Tests: handler tests for /me, and tests that a non-member is rejected and that a suspended user or deactivated membership is rejected."
 
