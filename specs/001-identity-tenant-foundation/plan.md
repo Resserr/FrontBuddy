@@ -6,17 +6,17 @@
 
 ## Summary
 
-Persist `Tenant`, `User` (with new `PlatformRole`) and `TenantMembership` through the first EF Core migration, with unique indexes on external identity, email and (tenant, user). Authenticate through a standard ASP.NET Core authentication scheme: in Development a `DevHeader` scheme reads `X-Dev-User`. Later an Entra JWT scheme emits the same claims, so nothing downstream changes. After authentication, one middleware dispatches a `SignInCommand` (find or create the user, refresh the display name, activate a Created user, reject Suspended/Deleted users) and fills a scoped `ICurrentUser`. A second middleware, applied to clinic-scoped route groups only, reads `X-Clinic-Id`, dispatches a `ResolveClinicAccessQuery` and fills a scoped `ITenantContext`, returning one uniform 403 on any rejection. `GET /api/v1/me` is a query over the current user and their accessible memberships. In Development the API applies migrations and seeds a fixed dataset at startup. A `.http` file carries the seeded identity.
+Persist `Tenant`, `User` (with new `PlatformRole`) and `TenantMembership` through the first EF Core migration, with unique indexes on external identity, email and (tenant, user). Authenticate with the built-in JwtBearer scheme: in Development tokens come from `dotnet user-jwts`, and later Entra External ID only changes configuration (Authority, audience). A startup guard keeps development signing keys out of every other environment. After authentication, one middleware dispatches a `SignInCommand` (find or create the user, refresh the display name, activate a Created user, reject Suspended/Deleted users) and fills a scoped `ICurrentUser`. A second middleware, applied to clinic-scoped route groups only, reads `X-Clinic-Id`, dispatches a `ResolveClinicAccessQuery` and fills a scoped `ITenantContext`, returning one uniform 403 on any rejection. `GET /api/v1/me` is a query over the current user and their accessible memberships. In Development the API applies migrations and seeds a fixed dataset at startup. A `.http` file carries token variables for the seeded identity and the commands that regenerate them.
 
 ## Technical Context
 
 **Language/Version**: C# / .NET 10 (SDK 10.0.401, pinned in `global.json`)
 
-**Primary Dependencies**: ASP.NET Core minimal APIs, MediatR 14.2.0, EF Core 10.0.12 (SqlServer). New: `Microsoft.EntityFrameworkCore.Design` 10.0.12 referenced from `FrontBuddy.Api`. Test only: xunit.v3, Microsoft.NET.Test.Sdk, xunit.runner.visualstudio, Microsoft.AspNetCore.Mvc.Testing 10.0.12, Microsoft.Extensions.TimeProvider.Testing (see [research.md](research.md) R10)
+**Primary Dependencies**: ASP.NET Core minimal APIs, MediatR 14.2.0, EF Core 10.0.12 (SqlServer). New: `Microsoft.EntityFrameworkCore.Design` 10.0.12 and `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.12 referenced from `FrontBuddy.Api`. Test only: xunit.v3, Microsoft.NET.Test.Sdk, xunit.runner.visualstudio, Microsoft.AspNetCore.Mvc.Testing 10.0.12, Microsoft.Extensions.TimeProvider.Testing (see [research.md](research.md) R10)
 
 **Storage**: SQL Server 2025 locally (Docker), Azure SQL in prod. Three tables: `Tenants`, `Users`, `TenantMemberships`
 
-**Testing**: xUnit v3. Handler tests with hand-written in-memory fakes. Api tests for the auth handler and middleware (`DefaultHttpContext`), plus `WebApplicationFactory` tests for 401 and the startup guard. No test needs a database
+**Testing**: xUnit v3. Handler tests with hand-written in-memory fakes. Api tests for the middleware (`DefaultHttpContext`), `WebApplicationFactory` endpoint tests through a test auth handler, and JwtBearer tests with locally signed tokens plus the startup guard. No test needs a database
 
 **Target Platform**: Linux container (Azure Container Apps); macOS for local dev
 
@@ -30,17 +30,17 @@ Persist `Tenant`, `User` (with new `PlatformRole`) and `TenantMembership` throug
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.* Constitution v1.0.1.
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.* Constitution v1.0.2.
 
 | Principle | Status | How this plan complies |
 |---|---|---|
-| I. Tenant Isolation | PASS | Tenant comes only from `X-Clinic-Id`, verified against the caller's accessible membership on every request in one middleware (FR-015a). Tenant and role are taken from the stored row. No body/query reads. `TenantMembership` carries `TenantId`. `ITenantContext` throws if read before resolution (fails closed). Uniform 403 (FR-015b) |
+| I. Tenant Isolation | PASS | Tenant comes only from `X-Clinic-Id`, verified against the caller's accessible membership on every request in one middleware (FR-015a). Tenant and role are taken from the stored row. No body/query reads. `TenantMembership` carries `TenantId`. `ITenantContext` throws if read before resolution (fails closed). Uniform 403 (FR-015b). `/me` and clinic resolution read only the caller's own memberships plus the clinic's id/name/status (exception (a), v1.0.2). `DevelopmentSeeder` runs only in Development (exception (b)) |
 | II. Patient Safety | N/A | No bot behaviour |
-| III. Data Minimisation | PASS | Staff data only, no patient data, so no retention or `/delete` scope. Logs carry user/tenant ids only. The `X-Dev-User` value and emails are never logged (R8) |
+| III. Data Minimisation | PASS | Staff data only, no patient data, so no retention or `/delete` scope. Logs carry user/tenant ids only. Tokens and emails are never logged (R8) |
 | IV. Grounded Answers | N/A | |
 | V. Channel-Agnostic Brain | PASS | `ITenantContext` and `ICurrentUser` are Application abstractions with no HTTP types. Telegram can populate `ITenantContext` from the bot id later |
 | VI. Clean Architecture + CQRS | PASS | `SignInCommand`, `ResolveClinicAccessQuery` and `GetCurrentUserQuery` are handlers returning `Result`. Api middleware and endpoints only map and dispatch. Access rules live in Domain (`MembershipAccess`). Errors get `ErrorType`, mapped to HTTP status in one place (R6) |
-| VII. Simplicity and Cost | PASS | No new Azure services. New packages: EF Design (required for migrations) and test-only packages (justified in R10). No auth library beyond the built-in ASP.NET Core authentication |
+| VII. Simplicity and Cost | PASS | No new Azure services. New packages: EF Design (required for migrations) and test-only packages (justified in R10). Auth uses only the first-party JwtBearer handler |
 | VIII. Language per Clinic | N/A | |
 
 Quality gates: zero-warning build, tests for every new handler and domain rule, `dotnet format` clean, a migration ships, and new staff tables are not patient stores. Prompt/tool changes: none, so no eval needed.
@@ -58,7 +58,7 @@ specs/001-identity-tenant-foundation/
 ├── data-model.md        # Phase 1: entities, indexes, state rules
 ├── quickstart.md        # Phase 1: run + validation guide
 ├── contracts/
-│   ├── http-headers.md  # X-Dev-User, X-Clinic-Id, error responses
+│   ├── http-headers.md  # Authorization (bearer), X-Clinic-Id, error responses
 │   └── get-me.md        # GET /api/v1/me
 └── tasks.md             # Phase 2 (/speckit-tasks; not created here)
 ```
@@ -68,15 +68,15 @@ specs/001-identity-tenant-foundation/
 ```text
 src/
 ├── FrontBuddy.Domain/
-│   ├── Abstractions/        Error (+ ErrorType), ErrorType, IUnitOfWork
-│   ├── Users/               User (+ PlatformRole, RefreshDisplayName, SetPlatformRole, activation on sign-in),
+│   ├── Abstractions/        Error (+ ErrorType), ErrorType
+│   ├── Users/               User (+ PlatformRole, RecordSignIn, GrantPlatformAdmin, Delete),
 │   │                        PlatformRole, UserErrors, IUserRepository
 │   ├── Tenants/             Tenant (Create with explicit id overload, BeginOnboarding, AddMember fix), TenantErrors
-│   └── TenantMemberships/   TenantMembership (Activate), MembershipAccess (accessibility rule)
+│   └── TenantMemberships/   TenantMembership (internal Activate/Deactivate, via Tenant), MembershipAccess (accessibility rule)
 ├── FrontBuddy.Application/
 │   ├── Abstractions/Authentication/  ICurrentUser, ExternalIdentityClaims (record)
 │   ├── Abstractions/Tenancy/         ITenantContext
-│   ├── Abstractions/Data/            IUserMembershipReader, MembershipView, UniqueConstraintException
+│   ├── Abstractions/Data/            IUnitOfWork, IUserMembershipReader, MembershipView, UniqueConstraintException
 │   ├── Users/SignIn/                 SignInCommand, SignInCommandHandler, SignedInUserResponse
 │   ├── Users/GetCurrentUser/         GetCurrentUserQuery, GetCurrentUserQueryHandler, CurrentUserResponse, MembershipResponse
 │   └── Tenancy/ResolveClinicAccess/  ResolveClinicAccessQuery, ResolveClinicAccessQueryHandler, ClinicAccessResponse
@@ -87,19 +87,20 @@ src/
 │   ├── Persistence/Migrations/      InitialIdentity (generated)
 │   └── Persistence/Seeding/         DevelopmentSeeder, DevSeedData (fixed ids)
 └── FrontBuddy.Api/
-    ├── Authentication/   DevHeaderAuthenticationHandler, DevSignInOptions, ClaimTypes mapping,
-    │                     CurrentUser (ICurrentUser impl), CurrentUserMiddleware, startup guard
+    ├── Authentication/   ExternalIdentityClaimsMapper, BearerTokenGuard (dev keys only in Development),
+    │                     CurrentUser (ICurrentUser impl), CurrentUserMiddleware
     ├── Tenancy/          TenantContext (ITenantContext impl), TenantContextMiddleware, RequireClinic() extension
     ├── Endpoints/        MeEndpoint, ResultExtensions (ErrorType → ProblemDetails)
-    ├── FrontBuddy.Api.http   (+ /me examples with seeded headers)
-    └── Program.cs        auth wiring, fallback policy, middleware order, dev migrate + seed
+    ├── DependencyInjection.cs  JwtBearer wiring, fallback policy, middleware order
+    ├── FrontBuddy.Api.http     (+ /me examples with user-jwts token variables)
+    └── Program.cs              calls the layers' DI, dev migrate + seed, maps endpoints
 
 tests/
 ├── FrontBuddy.Application.Tests/  SignIn, GetCurrentUser, ResolveClinicAccess handlers; MembershipAccess; fakes
-└── FrontBuddy.Api.Tests/          DevHeader handler, TenantContextMiddleware, startup guard, /me 401
+└── FrontBuddy.Api.Tests/          TestAuthHandler, /me endpoint, JwtBearer + startup guard, TenantContextMiddleware
 ```
 
-**Structure Decision**: keep the existing four-project Clean Architecture layout and add the first two test projects under `tests/`, both added to `FrontBuddy.sln`. Infrastructure tests are deferred: the only Infrastructure logic is EF mapping, which the migration and the quickstart's manual run validate.
+**Structure Decision**: keep the existing four-project Clean Architecture layout and add the first two test projects under `tests/`, both added to `FrontBuddy.sln`. Infrastructure tests are deferred (accepted risk): the duplicate-key translation (SQL errors 2601/2627), the owned-type identity lookup and the membership join are verified only by quickstart §6. A SQL Server integration test project comes with the first feature whose repositories hold real query logic.
 
 ## Complexity Tracking
 

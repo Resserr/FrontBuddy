@@ -7,7 +7,7 @@ Returns the signed-in user and the clinics they can work in. Requires authentica
 ```http
 GET /api/v1/me
 Accept: application/json
-X-Dev-User: dev-admin;admin@frontbuddy.dev;Dev Admin
+Authorization: Bearer <token>   # dotnet user-jwts create --name dev-admin --claim email=admin@frontbuddy.dev --claim "name=Dev Admin"
 ```
 
 ## 200 OK
@@ -20,14 +20,14 @@ X-Dev-User: dev-admin;admin@frontbuddy.dev;Dev Admin
   "platformRole": "Admin",
   "memberships": [
     {
-      "tenantId": "c0000000-0000-0000-0000-000000000001",
-      "tenantName": "Dev Clinic Ternopil",
-      "role": "Owner"
-    },
-    {
       "tenantId": "c0000000-0000-0000-0000-000000000002",
       "tenantName": "Dev Clinic Lviv",
       "role": "Receptionist"
+    },
+    {
+      "tenantId": "c0000000-0000-0000-0000-000000000001",
+      "tenantName": "Dev Clinic Ternopil",
+      "role": "Owner"
     }
   ]
 }

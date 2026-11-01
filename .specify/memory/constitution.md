@@ -1,13 +1,13 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 → 1.0.1 (PATCH: clarification)
-- Modified principles: I. Tenant Isolation (the "resolved server-side" bullet now allows a
-  client-sent membership-selection header that the server verifies on every request)
+- Version change: 1.0.1 → 1.0.2 (PATCH: clarification)
+- Modified principles: I. Tenant Isolation (own-membership lookup and dev seeding exceptions
+  to the cross-tenant rule)
 - Added principles: none
 - Added sections: none
 - Removed sections: none
 - Templates: plan/spec/tasks templates read this file at runtime; no template edits made
-- Runtime guidance: CLAUDE.md multi-tenancy bullet updated to name the X-Clinic-Id header
+- Runtime guidance: no CLAUDE.md change needed
 - Deferred TODOs: none
 - Remove this comment before committing.
 -->
@@ -28,7 +28,10 @@ Sync Impact Report
   from the stored membership. A tenant ID MUST NOT be read from the request body or query
   string, and an unverified client value MUST NEVER be used as the tenant.
 - Cross-tenant reads or writes MUST NOT exist outside explicit, audited platform-admin
-  operations.
+  operations. Two narrow exceptions apply: (a) reading the authenticated user's own
+  memberships, with each clinic's id, name and status, to list or verify which clinic they
+  may act in. No other clinic-owned data may be read this way. (b) Seeding fixed
+  development data, which MUST run only in the Development environment.
 
 Rationale: one leaked patient conversation between clinics ends the business and breaks the law.
 
@@ -88,6 +91,7 @@ Rationale: the voice channel and future messengers must reuse the brain, not for
 - The API layer MUST contain no business logic, only mapping, authentication and dispatch.
 - External systems (LLM, messaging channels, storage, secrets) MUST be reached through
   Infrastructure behind Application-level abstractions.
+- The domain model is rich (DDD): invariants and behaviour live in aggregates and entities, value objects are sealed records validated in their factories, and members use the most restrictive access modifier that works.
 
 Rationale: a solo builder needs predictable structure so every feature, and every AI-assisted
 change, lands in the same shape.
@@ -156,4 +160,4 @@ A change is complete only when all of the following hold:
 - Compliance is reviewed at every plan (Constitution Check) and every cross-artifact analysis.
   Violations of a MUST are critical and block implementation.
 
-**Version**: 1.0.1 | **Ratified**: 2026-10-24 | **Last Amended**: 2026-10-25
+**Version**: 1.0.2 | **Ratified**: 2026-10-24 | **Last Amended**: 2026-10-25

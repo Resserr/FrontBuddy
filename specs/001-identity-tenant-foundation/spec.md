@@ -14,14 +14,14 @@
 
 - Q: The clinic selection header conflicts with the literal wording of Constitution I. How is it resolved? → A: Constitution amended to 1.0.1. The client MAY name which of its memberships to use in a single dedicated header (`X-Clinic-Id`). The server verifies it against active memberships on every request, in one shared place (middleware or pipeline, never in handlers), and takes tenant and role only from the stored membership.
 - Q: Which clinic statuses are accessible? → A: Active and InProgress (onboarding). Inactive and Removed clinics are rejected with 403.
-- Q: When the development sign-in is enabled, how does a developer choose which identity they are signed in as? → A: A dev-only `X-Dev-User` request header carries the identity. With no header the request is unauthenticated (401), same as real auth, so the UI's sign-in and 401 handling can be tested in development. A `.http` file ships with the seeded admin's header as an example.
+- Q: How does a developer sign in locally without the real identity provider? → A: (Revised after implementation, replacing an earlier custom dev header.) With the standard bearer-token sign-in the product will use, fed in Development by locally issued tokens (`dotnet user-jwts`) carrying the same identity claims. A missing, invalid or expired token is unauthenticated (401). Switching to Entra External ID changes configuration only (authority, audience). Tokens signed with the local development key are never accepted outside Development. The `.http` file holds token variables plus the command that regenerates each token.
 - Q: When a returning user signs in and their email or display name from the identity provider has changed, should the stored user record be updated? → A: Refresh the display name on each sign-in. Keep the stored email; if the provider's email differs, log a warning carrying the user id only.
 - Q: Should every clinic-access rejection return the same 403 response, so a caller can't tell whether a clinic exists, is deactivated, or simply isn't theirs? → A: Yes. One identical 403 body for every clinic-selection rejection; the specific reason is logged with user id and tenant id only.
 - Q: If sign-in finds an existing user whose status is Created (set up ahead of time but never signed in), should that sign-in activate them, or be rejected? → A: Activate. The first successful sign-in moves a Created user to Active, then the request proceeds. Suspended and Deleted users are still rejected.
 
 ## Scope
 
-Backend only. No web UI, no invitations, no tenant creation endpoints, no real identity provider integration. This feature delivers the persisted identity model, a development-only sign-in, server-side tenant resolution, a "who am I" endpoint, and a development seed so later features (knowledge, inbox, settings) have an authenticated, tenant-scoped caller to build on.
+Backend only. No web UI, no invitations, no tenant creation endpoints, no real identity provider integration. This feature delivers the persisted identity model, bearer-token sign-in with locally issued development tokens, server-side tenant resolution, a "who am I" endpoint, and a development seed so later features (knowledge, inbox, settings) have an authenticated, tenant-scoped caller to build on.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -68,25 +68,25 @@ When a staff member works in a clinic, every clinic-scoped request carries their
 
 ### User Story 3 - Developer signs in locally without a real identity provider (Priority: P2)
 
-A developer running the API locally enables a development sign-in via configuration and calls the API as a chosen dev identity, given in the `X-Dev-User` request header. A request without that header is unauthenticated, exactly as it would be with real sign-in. On the first request from an identity the system has never seen, it creates the user record; on later requests it finds the same record. Outside the Development environment the development sign-in cannot be enabled, whatever the configuration says.
+A developer running the API locally issues a development token for a chosen identity with `dotnet user-jwts` and calls the API with it as a bearer token, the same way the web app will call it with real tokens. A request without a valid token is unauthenticated. On the first request from an identity the system has never seen, it creates the user record; on later requests it finds the same record. Development tokens are never accepted outside the Development environment, whatever the configuration says.
 
 **Why this priority**: needed to exercise Stories 1 and 2 before real identity (Entra External ID) is wired in, but it is scaffolding, not product value.
 
-**Independent Test**: start the API in Development with the flag on, call "who am I" with the dev identity, and verify a user exists; repeat and verify no duplicate is created. Start in a non-Development environment with the flag on and verify development sign-in is refused.
+**Independent Test**: start the API in Development, call "who am I" with a development token, and verify a user exists; repeat and verify no duplicate is created. Configure the development signing key in a non-Development environment and verify startup is refused.
 
 **Acceptance Scenarios**:
 
-1. **Given** the Development environment with the development sign-in enabled, **When** a request presents a dev identity never seen before, **Then** a user is created with platform role None, status Active, and that identity, and the request is authenticated as that user.
-2. **Given** a dev identity that already has a user, **When** another request presents it, **Then** the existing user is used and no new user is created.
+1. **Given** the Development environment, **When** a request presents a valid development token for an identity never seen before, **Then** a user is created with platform role None, status Active, and that identity, and the request is authenticated as that user.
+2. **Given** an identity that already has a user, **When** another request presents a token for it, **Then** the existing user is used and no new user is created.
 3. **Given** an existing user, **When** they sign in with a different display name, **Then** the stored display name is updated to the new value.
 4. **Given** an existing user, **When** they sign in with a different email, **Then** the stored email is unchanged, the sign-in succeeds, and a warning is logged with the user id only (no email values).
 5. **Given** an existing user in status Created, **When** they sign in, **Then** their status becomes Active and the request proceeds.
-6. **Given** a non-Development environment with the development sign-in flag set to on, **When** the application starts, **Then** startup fails with a clear configuration error (development sign-in is never active outside Development).
-7. **Given** the Development environment with the flag off, **When** a request presents an `X-Dev-User` header, **Then** the header is ignored and the request is unauthenticated (401).
+6. **Given** a non-Development environment configured with a local development signing key or the development token issuer, **When** the application starts, **Then** startup fails with a clear configuration error.
+7. **Given** a non-Development environment, **When** a request presents a token signed with the development key, **Then** it is rejected with 401 and no user is created.
 8. **Given** a first sign-in whose email is already used by a different user (different external identity), **When** the request is processed, **Then** no user is created and the request is rejected (409) without revealing the other account.
-9. **Given** the Development environment with the development sign-in enabled, **When** a request has no `X-Dev-User` header, **Then** it is rejected with 401.
-10. **Given** the Development environment with the development sign-in enabled, **When** the `X-Dev-User` header is malformed (e.g. missing subject or email), **Then** it is rejected with 401 and no user is created.
-11. **Given** the API project, **When** a developer opens the shipped `.http` file, **Then** it contains a ready-to-send "who am I" request with the seeded admin's `X-Dev-User` header (and an example clinic-scoped header using a seeded clinic id).
+9. **Given** the Development environment, **When** a request has no bearer token, **Then** it is rejected with 401.
+10. **Given** the Development environment, **When** the token is expired, signed with another key, issued for another audience, or lacks the subject or email claim, **Then** it is rejected with 401 and no user is created.
+11. **Given** the API project, **When** a developer opens the shipped `.http` file, **Then** it contains a "who am I" request using a seeded-admin token variable, the `dotnet user-jwts` command that regenerates that token, and an example clinic-scoped header using a seeded clinic id.
 
 ---
 
@@ -135,9 +135,9 @@ When the API starts in Development against an empty local database, it seeds one
 
 **Authentication**
 
-- **FR-007**: Authentication MUST sit behind an abstraction that yields the caller's external identity (issuer, subject, email, display name), so a real identity provider can replace the development sign-in without changing any use-case handler.
-- **FR-008**: The development sign-in MUST be usable only when the application runs in the Development environment AND it is explicitly enabled in configuration. If it is enabled in any other environment, the application MUST refuse to start.
-- **FR-008a**: The development sign-in MUST take the caller's identity (subject, email, display name) only from the `X-Dev-User` request header and assign it a fixed development issuer. A missing or malformed header MUST result in 401. There is no default or fallback identity. When the development sign-in is not active, the header MUST be ignored.
+- **FR-007**: Authentication MUST use standard bearer tokens whose claims yield the caller's external identity (issuer `iss`, subject `sub`, email `email`, display name `name`; a missing name falls back to the email's local part). Moving from development tokens to Entra External ID MUST require configuration changes only (authority, audience), with no change to any use-case handler.
+- **FR-008**: In Development, tokens MUST be issued locally by `dotnet user-jwts`, signed with a key kept in the developer's user secrets. Tokens signed with that key MUST NOT be accepted in any other environment: if a local signing key or the development token issuer is configured outside Development, the application MUST refuse to start.
+- **FR-008a**: A missing, malformed, expired or wrongly signed token, a token for another audience or issuer, or a token without subject or email MUST result in 401. There is no default or fallback identity.
 - **FR-009**: On an authenticated request, the system MUST find the user by external identity, or create one (platform role None, status Active) if none exists.
 - **FR-009a**: For an existing user, the system MUST update the stored display name when the provider's value differs. It MUST NOT change the stored email. If the provider's email differs from the stored one, it MUST log a warning that carries the user id only. The email conflict in FR-010 therefore arises only at first sign-in.
 - **FR-010**: If first sign-in would create a user whose email belongs to another user, the system MUST NOT create or link the user and MUST reject the request with a conflict that does not reveal the other account.
@@ -162,8 +162,9 @@ When the API starts in Development against an empty local database, it seeds one
 
 **Development seed**
 
-- **FR-020**: In Development only, the system MUST seed one dev user with platform role Admin and active memberships in two clinics with different roles (Owner and Receptionist). Seeding MUST be idempotent and MUST NOT run in any other environment. The seeded user's identity and the seeded clinic ids MUST be fixed values, so they match the `X-Dev-User` and `X-Clinic-Id` examples in the shipped `.http` file.
-- **FR-020a**: The repository MUST include a `.http` file for the API with a "who am I" request that sends the seeded admin's `X-Dev-User` header, so a developer can call the API without composing headers by hand.
+- **FR-020**: In Development only, the system MUST seed one dev user with platform role Admin and active memberships in two clinics with different roles (Owner and Receptionist). Seeding MUST be idempotent and MUST NOT run in any other environment. The seeded user's identity and the seeded clinic ids MUST be fixed values (issuer `dotnet-user-jwts`, subject `dev-admin`), so they match the token commands and `X-Clinic-Id` examples in the shipped `.http` file.
+- **FR-020a**: The repository MUST include a `.http` file for the API with a "who am I" request that sends the seeded admin's token from a variable, next to the `dotnet user-jwts` command that regenerates it.
+- **FR-020b**: Endpoint integration tests MUST authenticate through a test authentication handler, not through `dotnet user-jwts`. Separate tests MUST exercise the real bearer-token validation with locally signed tokens.
 
 **Privacy**
 
@@ -186,8 +187,8 @@ When the API starts in Development against an empty local database, it seeds one
 - **SC-001**: A developer with a fresh clone and an empty local database can start the API and get a correct "who am I" answer for the seeded dev user in under 5 minutes, using the shipped `.http` file and no manual data setup.
 - **SC-002**: 100% of the tenant-isolation test cases (non-member, deactivated or invited membership, Inactive or Removed clinic, nonexistent clinic, suspended user, missing/malformed header) are rejected with the expected status, and none reads clinic data. All clinic-selection 403 responses are identical.
 - **SC-003**: Zero code paths read a tenant id from a request body or query string (verified by review and search at plan/analyze time).
-- **SC-004**: Replacing the development sign-in with a real identity provider later requires changes only to authentication wiring, with zero changes to use-case handlers (verified at plan time by the location of the abstraction).
-- **SC-005**: Starting the application outside Development with development sign-in enabled fails 100% of the time.
+- **SC-004**: Moving from development tokens to Entra External ID requires configuration changes only (authority, audience), with zero code changes to handlers or authentication wiring.
+- **SC-005**: Starting the application outside Development with a local development signing key or the development token issuer configured fails 100% of the time, and a development-signed token is rejected (401) outside Development 100% of the time.
 - **SC-006**: Repeated sign-ins with the same identity never create more than one user.
 
 ## Assumptions
@@ -196,7 +197,7 @@ When the API starts in Development against an empty local database, it seeds one
 - A user created by first sign-in starts as Active. A pre-existing Created user (e.g. from future invites) is activated by their first sign-in. Suspension and deletion are set by other means (direct data change for now); no endpoints for them in this feature.
 - Status codes: 401 unauthenticated, 403 suspended/non-member/inactive membership/Inactive or Removed clinic, 400 missing or malformed clinic header, 409 email conflict on first sign-in.
 - Platform Admin gets no implicit access to clinics in this feature. Cross-tenant platform operations come later, audited, per Constitution I.
-- The development sign-in identifies the caller only from the `X-Dev-User` header; the header's exact encoding of subject, email and display name is a planning decision. It uses a fixed dev issuer so dev users never collide with real identities.
+- Development tokens carry the issuer `dotnet-user-jwts`, so dev users never collide with real identities (a different issuer is a different external identity). Each developer's signing key lives in their own user secrets, so a token from one machine is not valid on another.
 - No clinic-scoped business endpoint is added here. Tenant resolution is verified through tests and is ready for the first clinic-scoped feature.
 - Users and memberships hold staff data, not patient data, so patient retention and `/delete` do not apply. TenantMembership carries `TenantId`. User is platform-level by design (a user spans clinics).
 - Delivery constraints from the request, kept for the plan: EF Core migration in Infrastructure; `Microsoft.EntityFrameworkCore.Design` referenced from the Api project; first test project(s) under `tests/` added to the solution.

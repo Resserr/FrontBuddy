@@ -48,11 +48,11 @@ A staff person or platform operator. **Not clinic-owned** (a user spans clinics)
 | Yes | Active | proceed |
 | Yes | Suspended / Deleted | `UserErrors.NotActive` (403), nothing written |
 
-On proceed, `RefreshDisplayName(name, now)` updates only if the value differs. The email is never changed; a differing provider email logs a warning by `UserId`. Saved only if something changed.
+On proceed, `User.RecordSignIn(displayName, now)` rejects Suspended/Deleted, activates a Created user and updates the display name only if it differs. The email is never changed; a differing provider email logs a warning by `UserId`. Saved only if something changed.
 
 Note: `User.Create` keeps setting status `Created` (future invites rely on it). The sign-in handler calls `Create` and then `Activate(now)` before saving, so a sign-in-created user is persisted as Active.
 
-Domain additions: `PlatformRole` enum, `SetPlatformRole(role, now)` (seed only for now), `RefreshDisplayName`, `Create` overload with explicit id.
+Domain additions: `PlatformRole` enum, `GrantPlatformAdmin(now)` (seed only for now), `RecordSignIn`, `Delete`, `Create` overload with explicit id.
 
 ## TenantMembership (`TenantMemberships`)
 
@@ -70,7 +70,7 @@ Links one user to one clinic. Clinic-owned: carries `TenantId`.
 
 **Indexes**: `UX_TenantMemberships_TenantId_UserId` unique (FR-005); `IX_TenantMemberships_UserId` (lookups by user).
 
-Domain additions: `Activate(now)` (seed only for now). `Deactivate` gains an `UpdatedOnUtc` stamp for consistency.
+Domain additions: `Activate(now)` and `Deactivate(now)` are `internal`, reached only through `Tenant.ActivateMember` / `Tenant.DeactivateMember` (seed only for now).
 
 ## Access rule (Domain, `MembershipAccess`)
 

@@ -1,28 +1,31 @@
 # Contract: Request Headers and Error Responses
 
-## `X-Dev-User` (Development sign-in only)
+## `Authorization: Bearer <JWT>` (every endpoint except `/api/v1/status`)
 
-Accepted only when `ASPNETCORE_ENVIRONMENT=Development` **and** `Authentication:DevSignIn:Enabled=true`. Otherwise the header is ignored, and the request is anonymous.
+Validated by the JwtBearer scheme from `Authentication:Schemes:Bearer` (issuer, audiences, signing keys or Authority metadata). Required claims, read under their JWT names:
 
-```
-X-Dev-User: <subject>;<email>;<display name>
-```
-
-| Part | Required | Notes |
+| Claim | Required | Notes |
 |---|---|---|
-| subject | yes | Becomes the `sub` claim. Issuer is fixed to `https://dev.frontbuddy.local` |
-| email | yes | Must be a valid email; normalised to lower case |
-| display name | no | Everything after the second `;`. Empty → email local part |
-
-Each part is percent-decoded, so non-ASCII names must be percent-encoded (`Dev%20%D0%90%D0%B4%D0%BC%D1%96%D0%BD`).
+| `iss` | yes | Part of the external identity. Development tokens: `dotnet-user-jwts` |
+| `sub` | yes | Part of the external identity. Development tokens: the `--name` value |
+| `email` | yes | Normalised to lower case. A value that isn't a valid email fails sign-in |
+| `name` | no | Display name. Missing or blank → the email's local part |
 
 | Situation | Result |
 |---|---|
-| Header missing | 401 |
-| Fewer than 2 `;`-separated parts, empty subject, or invalid email | 401, no user created |
+| No `Authorization` header | 401 |
+| Malformed, expired, wrongly signed, or wrong issuer/audience | 401 (`WWW-Authenticate: Bearer error="invalid_token"`), no user created |
+| Valid token without `sub` or `email` | 401, no user created |
 | Valid | Authenticated; sign-in runs (see [data-model.md](../data-model.md) sign-in transitions) |
 
-Seeded admin example: `X-Dev-User: dev-admin;admin@frontbuddy.dev;Dev Admin`
+Development tokens (signing key in the developer's user secrets, never accepted outside Development):
+
+```bash
+dotnet user-jwts create --project src/FrontBuddy.Api --name dev-admin \
+  --claim email=admin@frontbuddy.dev --claim "name=Dev Admin" --output token
+```
+
+Outside Development, a configured `SigningKeys` entry or the `dotnet-user-jwts` issuer stops startup. Entra External ID: set `Authority` and `ValidAudiences` only.
 
 ## `X-Clinic-Id` (clinic-scoped endpoints)
 
