@@ -30,7 +30,7 @@ Persist `Tenant`, `User` (with new `PlatformRole`) and `TenantMembership` throug
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.* Constitution v1.0.2.
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.* Constitution v1.1.0.
 
 | Principle | Status | How this plan complies |
 |---|---|---|
@@ -39,7 +39,7 @@ Persist `Tenant`, `User` (with new `PlatformRole`) and `TenantMembership` throug
 | III. Data Minimisation | PASS | Staff data only, no patient data, so no retention or `/delete` scope. Logs carry user/tenant ids only. Tokens and emails are never logged (R8) |
 | IV. Grounded Answers | N/A | |
 | V. Channel-Agnostic Brain | PASS | `ITenantContext` and `ICurrentUser` are Application abstractions with no HTTP types. Telegram can populate `ITenantContext` from the bot id later |
-| VI. Clean Architecture + CQRS | PASS | `SignInCommand`, `ResolveClinicAccessQuery` and `GetCurrentUserQuery` are handlers returning `Result`. Api middleware and endpoints only map and dispatch. Access rules live in Domain (`MembershipAccess`). Errors get `ErrorType`, mapped to HTTP status in one place (R6) |
+| VI. Clean Architecture + CQRS | PASS | `SignInCommand`, `ResolveClinicAccessQuery` and `GetCurrentUserQuery` are handlers returning `Result`. Api middleware and endpoints only map and dispatch. Access rules live in Domain (`MembershipAccess`). Errors get `ErrorType`, mapped to HTTP status in one place (R6). Rich model (v1.1.0): sign-in rules in `User.RecordSignIn`, guarded status changes (Deleted is final), memberships changed only through `Tenant`, value objects (`EmailAddress`, `DisplayName`, `ExternalIdentity`, `Name`) validated in their `Create` |
 | VII. Simplicity and Cost | PASS | No new Azure services. New packages: EF Design (required for migrations) and test-only packages (justified in R10). Auth uses only the first-party JwtBearer handler |
 | VIII. Language per Clinic | N/A | |
 

@@ -1,17 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: 1.0.1 → 1.0.2 (PATCH: clarification)
-- Modified principles: I. Tenant Isolation (own-membership lookup and dev seeding exceptions
-  to the cross-tenant rule)
-- Added principles: none
-- Added sections: none
-- Removed sections: none
-- Templates: plan/spec/tasks templates read this file at runtime; no template edits made
-- Runtime guidance: no CLAUDE.md change needed
-- Deferred TODOs: none
-- Remove this comment before committing.
--->
-
 # FrontBuddy Constitution
 
 ## Core Principles
@@ -91,7 +77,9 @@ Rationale: the voice channel and future messengers must reuse the brain, not for
 - The API layer MUST contain no business logic, only mapping, authentication and dispatch.
 - External systems (LLM, messaging channels, storage, secrets) MUST be reached through
   Infrastructure behind Application-level abstractions.
-- The domain model is rich (DDD): invariants and behaviour live in aggregates and entities, value objects are sealed records validated in their factories, and members use the most restrictive access modifier that works.
+- The domain model MUST be rich (DDD): invariants and behaviour live in aggregates and
+  entities, value objects are sealed records validated in their factories, and members use the
+  most restrictive access modifier that works.
 
 Rationale: a solo builder needs predictable structure so every feature, and every AI-assisted
 change, lands in the same shape.
@@ -160,4 +148,4 @@ A change is complete only when all of the following hold:
 - Compliance is reviewed at every plan (Constitution Check) and every cross-artifact analysis.
   Violations of a MUST are critical and block implementation.
 
-**Version**: 1.0.2 | **Ratified**: 2026-10-24 | **Last Amended**: 2026-10-25
+**Version**: 1.1.0 | **Ratified**: 2026-10-24 | **Last Amended**: 2026-11-01
