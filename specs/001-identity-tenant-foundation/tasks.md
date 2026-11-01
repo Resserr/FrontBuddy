@@ -176,7 +176,8 @@ description: "Task list for Identity and Tenant Foundation"
 - [X] T057 SC-003 audit: search `src/` for tenant ids read from bodies or query strings (`grep -rniE "tenantid|clinicid" src --include=*.cs`, and check that no endpoint takes a `TenantId` parameter or DTO field). Confirm `X-Clinic-Id` is read only in `TenantContextMiddleware`
 - [X] T058 Privacy audit (FR-021): check every new `Log*` call in `src/` carries only `UserId`/`TenantId`, with no email, display name or header values
 - [X] T059 Run `dotnet build FrontBuddy.sln` (zero warnings), `dotnet format FrontBuddy.sln --verify-no-changes`, `dotnet test FrontBuddy.sln`; fix any issues
-- [ ] T060 Run `quickstart.md` §2–§6 against local SQL Server (Docker) and record the results; if it can't be run, say so explicitly
+- [X] T060 Run `quickstart.md` §2–§6 against local SQL Server (Docker) and record the results; if it can't be run, say so explicitly
+  - Result (2026-11-01, local SQL Server 2025 in Docker): §2 `InitialIdentity` listed and applied. §3 admin → 200 with Lviv/Receptionist and Ternopil/Owner, no token → 401, `dev-new` → 200 with no memberships and still one user after a repeat, email clash → 409 `User.EmailInUse`; restart adds no seed rows (2/2/2). §4 suspended → 403 `User.NotActive`, back to Active → 200; Ternopil membership Inactive → only Lviv listed. §5 Production + dev issuer → startup refused with the guard message; Production without it → dev tokens 401, no migrate or seed. §6 all three inserts → error 2601 on `UX_Users_ExternalIdentity`, `UX_Users_Email`, `UX_TenantMemberships_TenantId_UserId`. The parallel first sign-in initially returned one 409 and the log quoted emails: fixed by T078 and T079, then 3 rounds × 8 parallel requests → all 200, one user each, no personal data in the log
 
 ---
 
@@ -265,3 +266,10 @@ Task: "TenantContext + RequireClinic metadata in src/FrontBuddy.Api/Tenancy/"
 - [X] T075 Skip sign-in in `src/FrontBuddy.Api/Authentication/CurrentUserMiddleware.cs` for endpoints carrying `IAllowAnonymous` metadata. Today a request to `GET /api/v1/status` with a valid token creates a user as a side effect, and a suspended user's token gets 403 there. Add a `MeEndpointTests`/`BearerTokenTests` case: status plus a suspended user's token → not 403, and no user is created per FR-011 / FR-012 (contradicts)
 - [X] T076 Remove the test-only `TenantContext.IsResolved` from `src/FrontBuddy.Api/Tenancy/TenantContext.cs`. Have `TenantContextMiddlewareTests` assert that reading `TenantId` throws `InvalidOperationException`, or that the next delegate was not called, per `.claude/rules/dotnet.md` Access modifiers ("never widen access for tests") (unrequested)
 - [X] T077 Fix drift in `specs/001-identity-tenant-foundation/data-model.md`: the "Sign-in transitions" note says the handler calls `Create` and then `Activate(now)`, but the code calls `User.RecordSignIn` after `Create`. Also record the email limit chosen in T072 per plan: data-model reference (partial)
+
+---
+
+## Phase 10: Found by T060 (2026-11-01)
+
+- [X] T078 Fix the parallel first sign-in race in `src/FrontBuddy.Application/Users/SignIn/SignInCommandHandler.cs`: when another request creates the same identity between the identity lookup and the email check, the email check returned 409 `User.EmailInUse`. On an email conflict or a unique violation, look the identity up again and sign in as that user (status still checked). Tests: `SignInCommandHandlerTests` same-identity-before-email-check → success, and a suspended winner → 403, using `InMemoryUserStore.BeforeNextEmailCheck`
+- [X] T079 Stop EF Core logging failed saves (`CoreEventId.SaveChangesFailed`) in `src/FrontBuddy.Infrastructure/DependencyInjection.cs`: the SQL Server message quotes the duplicate key value (an email), breaking FR-021. Unique violations are still translated to `UniqueConstraintException` and other failures still propagate. Verified against the local database: 9 unique-index violations during the race, 0 `fail:` lines and no emails or names in the log

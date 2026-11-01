@@ -5,6 +5,7 @@ using FrontBuddy.Infrastructure.Persistence;
 using FrontBuddy.Infrastructure.Persistence.Repositories;
 using FrontBuddy.Infrastructure.Persistence.Seeding;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -27,6 +28,11 @@ public static class DependencyInjection
                 .Value;
 
             options.UseSqlServer(databaseOptions.ConnectionString);
+
+            // EF logs failed saves with the SQL Server message, which quotes the duplicate key value
+            // (e.g. an email). Logs carry ids only, so don't log it here: unique violations are
+            // translated in FrontBuddyDbContext, and any other failure still propagates.
+            options.ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.SaveChangesFailed));
         });
 
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<FrontBuddyDbContext>());

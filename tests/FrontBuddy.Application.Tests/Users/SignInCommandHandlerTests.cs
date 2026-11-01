@@ -173,6 +173,48 @@ public sealed class SignInCommandHandlerTests
     }
 
     [Fact]
+    public async Task Same_identity_created_by_another_request_before_the_email_check_signs_in()
+    {
+        User? winner = null;
+        _app.Users.BeforeNextEmailCheck(store =>
+        {
+            winner = User.Create(
+                ExternalIdentity.Create(Issuer, "subject-1").Value,
+                EmailAddress.Create("anna@clinic.ua").Value,
+                DisplayName.Create("Anna").Value,
+                TestApplication.Now);
+            winner.Activate(TestApplication.Now);
+            store.Users.Add(winner);
+        });
+
+        var result = await SignInAsync("subject-1", "anna@clinic.ua", "Anna");
+
+        Assert.True(result.IsSuccess);
+        Assert.NotNull(winner);
+        Assert.Equal(winner.Id, result.Value.UserId);
+        Assert.Single(_app.Users.Users);
+    }
+
+    [Fact]
+    public async Task Concurrent_sign_in_still_rejects_a_suspended_winner()
+    {
+        _app.Users.BeforeNextEmailCheck(store =>
+        {
+            var winner = User.Create(
+                ExternalIdentity.Create(Issuer, "subject-1").Value,
+                EmailAddress.Create("anna@clinic.ua").Value,
+                DisplayName.Create("Anna").Value,
+                TestApplication.Now);
+            winner.Suspend(TestApplication.Now);
+            store.Users.Add(winner);
+        });
+
+        var result = await SignInAsync("subject-1", "anna@clinic.ua", "Anna");
+
+        Assert.Equal(UserErrors.NotActive, result.Error);
+    }
+
+    [Fact]
     public async Task Concurrent_insert_of_the_same_email_by_another_identity_is_an_email_conflict()
     {
         _app.Users.FailNextSaveWithUniqueViolation(store => store.Users.Add(User.Create(

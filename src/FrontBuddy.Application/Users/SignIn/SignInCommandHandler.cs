@@ -45,6 +45,16 @@ internal sealed class SignInCommandHandler(
             return await CreateUserAsync(externalIdentity, email, displayName, utcNow, cancellationToken);
         }
 
+        return await SignInExistingAsync(user, email, displayName, utcNow, cancellationToken);
+    }
+
+    private async Task<Result<SignedInUserResponse>> SignInExistingAsync(
+        User user,
+        EmailAddress email,
+        DisplayName displayName,
+        DateTime utcNow,
+        CancellationToken cancellationToken)
+    {
         var signInResult = user.RecordSignIn(displayName, utcNow);
         if (signInResult.IsFailure)
         {
@@ -71,8 +81,7 @@ internal sealed class SignInCommandHandler(
     {
         if (await userRepository.EmailExistsAsync(email, cancellationToken))
         {
-            logger.LogInformation("First sign-in rejected: email already belongs to another user");
-            return UserErrors.EmailInUse;
+            return await SignInCreatedByAnotherRequestAsync(externalIdentity, email, displayName, utcNow, cancellationToken);
         }
 
         var user = User.Create(externalIdentity, email, displayName, utcNow);
@@ -85,18 +94,32 @@ internal sealed class SignInCommandHandler(
         }
         catch (UniqueConstraintException)
         {
-            // A concurrent first sign-in won the race. Use its user if it is the same identity.
-            var existing = await userRepository.GetByExternalIdentityAsync(externalIdentity, cancellationToken);
-            if (existing is null)
-            {
-                return UserErrors.EmailInUse;
-            }
-
-            return new SignedInUserResponse(existing.Id, existing.PlatformRole);
+            return await SignInCreatedByAnotherRequestAsync(externalIdentity, email, displayName, utcNow, cancellationToken);
         }
 
         logger.LogInformation("Created user {UserId} on first sign-in", user.Id);
 
         return new SignedInUserResponse(user.Id, user.PlatformRole);
+    }
+
+    /// <summary>
+    /// The email (or identity) is already taken. If a concurrent first sign-in for the same identity
+    /// created the user, sign in as that user; otherwise the email belongs to someone else.
+    /// </summary>
+    private async Task<Result<SignedInUserResponse>> SignInCreatedByAnotherRequestAsync(
+        ExternalIdentity externalIdentity,
+        EmailAddress email,
+        DisplayName displayName,
+        DateTime utcNow,
+        CancellationToken cancellationToken)
+    {
+        var existing = await userRepository.GetByExternalIdentityAsync(externalIdentity, cancellationToken);
+        if (existing is null)
+        {
+            logger.LogInformation("First sign-in rejected: email already belongs to another user");
+            return UserErrors.EmailInUse;
+        }
+
+        return await SignInExistingAsync(existing, email, displayName, utcNow, cancellationToken);
     }
 }
