@@ -94,34 +94,25 @@ public sealed class User : Entity
         UpdatedOnUtc = utcNow;
     }
 
-    public Result Suspend(DateTime updatedAtUtc)
+    public Result Suspend(DateTime utcNow) => ChangeStatus(UserStatus.Suspended, utcNow);
+
+    /// <summary>
+    /// Activates a user who was created ahead of time or suspended.
+    /// </summary>
+    public Result Activate(DateTime utcNow) => ChangeStatus(UserStatus.Active, utcNow);
+
+    public Result Delete(DateTime utcNow) => ChangeStatus(UserStatus.Deleted, utcNow);
+
+    // Deleted is final: nothing brings a deleted user back.
+    private Result ChangeStatus(UserStatus status, DateTime utcNow)
     {
-        Status = UserStatus.Suspended;
-        UpdatedOnUtc = updatedAtUtc;
+        if (Status == UserStatus.Deleted)
+        {
+            return UserErrors.Deleted;
+        }
 
-        return Result.Success();
-    }
-
-    public Result Delete(DateTime updatedAtUtc)
-    {
-        Status = UserStatus.Deleted;
-        UpdatedOnUtc = updatedAtUtc;
-
-        return Result.Success();
-    }
-
-    public Result Activate(DateTime updatedAtUtc)
-    {
-        Status = UserStatus.Active;
-        UpdatedOnUtc = updatedAtUtc;
-
-        return Result.Success();
-    }
-
-    public Result Reactivate(DateTime updatedAtUtc)
-    {
-        Status = UserStatus.Active;
-        UpdatedOnUtc = updatedAtUtc;
+        Status = status;
+        UpdatedOnUtc = utcNow;
 
         return Result.Success();
     }

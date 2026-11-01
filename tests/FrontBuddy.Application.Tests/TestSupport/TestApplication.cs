@@ -48,9 +48,9 @@ internal sealed class TestApplication
         string issuer = "https://issuer.test")
     {
         var user = User.Create(
-            new ExternalIdentity(issuer, subject),
+            ExternalIdentity.Create(issuer, subject).Value,
             EmailAddress.Create(email).Value,
-            new DisplayName(displayName),
+            DisplayName.Create(displayName).Value,
             Now.AddDays(-1));
 
         switch (status)

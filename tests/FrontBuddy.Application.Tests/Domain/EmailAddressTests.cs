@@ -27,12 +27,21 @@ public sealed class EmailAddressTests
     }
 
     [Fact]
-    public void Create_rejects_addresses_longer_than_254_characters()
+    public void Create_accepts_an_address_that_fills_the_column()
     {
-        var value = new string('a', 245) + "@clinic.ua";
+        var value = new string('a', EmailAddress.MaximumLength - 10) + "@clinic.ua";
 
-        Assert.Equal(255, value.Length);
-        Assert.True(EmailAddress.Create(value).IsFailure);
+        Assert.Equal(200, value.Length);
+        Assert.True(EmailAddress.Create(value).IsSuccess);
+    }
+
+    [Fact]
+    public void Create_rejects_addresses_longer_than_the_column()
+    {
+        var value = new string('a', EmailAddress.MaximumLength - 9) + "@clinic.ua";
+
+        Assert.Equal(201, value.Length);
+        Assert.Equal(UserErrors.InvalidEmail, EmailAddress.Create(value).Error);
     }
 
     [Fact]

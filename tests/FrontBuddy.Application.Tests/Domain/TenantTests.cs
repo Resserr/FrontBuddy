@@ -10,7 +10,7 @@ public sealed class TenantTests
     [Fact]
     public void Create_starts_active()
     {
-        var tenant = Tenant.Create(new Name("Clinic"), Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
 
         Assert.Equal(TenantStatus.Active, tenant.Status);
         Assert.Empty(tenant.Members);
@@ -19,7 +19,7 @@ public sealed class TenantTests
     [Fact]
     public void AddMember_adds_an_invited_membership()
     {
-        var tenant = Tenant.Create(new Name("Clinic"), Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
         var userId = Guid.NewGuid();
 
         var result = tenant.AddMember(userId, MembershipRole.Owner, Now);
@@ -35,7 +35,7 @@ public sealed class TenantTests
     [Fact]
     public void AddMember_rejects_a_second_membership_for_the_same_user()
     {
-        var tenant = Tenant.Create(new Name("Clinic"), Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
         var userId = Guid.NewGuid();
         tenant.AddMember(userId, MembershipRole.Owner, Now);
 
@@ -49,7 +49,7 @@ public sealed class TenantTests
     [Fact]
     public void AddMember_accepts_a_different_user()
     {
-        var tenant = Tenant.Create(new Name("Clinic"), Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
         tenant.AddMember(Guid.NewGuid(), MembershipRole.Owner, Now);
 
         var result = tenant.AddMember(Guid.NewGuid(), MembershipRole.Viewer, Now);
@@ -61,7 +61,7 @@ public sealed class TenantTests
     [Fact]
     public void BeginOnboarding_moves_to_in_progress()
     {
-        var tenant = Tenant.Create(new Name("Clinic"), Now.AddDays(-1));
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now.AddDays(-1));
 
         tenant.BeginOnboarding(Now);
 
@@ -72,7 +72,7 @@ public sealed class TenantTests
     [Fact]
     public void ActivateMember_and_DeactivateMember_change_the_membership_status()
     {
-        var tenant = Tenant.Create(new Name("Clinic"), Now.AddDays(-2));
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now.AddDays(-2));
         var userId = Guid.NewGuid();
         tenant.AddMember(userId, MembershipRole.Receptionist, Now.AddDays(-2));
 
@@ -89,7 +89,7 @@ public sealed class TenantTests
     [Fact]
     public void ActivateMember_for_a_non_member_fails()
     {
-        var tenant = Tenant.Create(new Name("Clinic"), Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
 
         var result = tenant.ActivateMember(Guid.NewGuid(), Now);
 

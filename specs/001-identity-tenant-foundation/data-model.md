@@ -9,7 +9,7 @@ A clinic. Platform-level aggregate root; owns memberships.
 | Field | Type | Rules |
 |---|---|---|
 | Id | Guid (PK) | |
-| Name | nvarchar(100) | required (`Name` value object) |
+| Name | nvarchar(100) | required; trimmed, not blank, max 100 (`Name.Create`, `TenantErrors.InvalidName`) |
 | Status | TenantStatus | `Active`, `Inactive`, `InProgress`, `Removed`. `Create` → Active |
 | CreatedOnUtc | datetime2 | required |
 | UpdatedOnUtc | datetime2? | |
@@ -25,11 +25,11 @@ A staff person or platform operator. **Not clinic-owned** (a user spans clinics)
 | Field | Type | Rules |
 |---|---|---|
 | Id | Guid (PK) | |
-| ExternalIdentity_Issuer | nvarchar(200) | required |
-| ExternalIdentity_UserId | nvarchar(250) | required (the `sub` claim) |
-| Email | nvarchar(200) | required; trimmed + lower-cased by `EmailAddress` |
-| DisplayName | nvarchar(200) | required |
-| Status | UserStatus | `Created`, `Active`, `Suspended`, `Deleted` |
+| ExternalIdentity_Issuer | nvarchar(200) | required; not blank, max 200 (`ExternalIdentity.Create`) |
+| ExternalIdentity_UserId | nvarchar(250) | required (the `sub` claim); not blank, max 250. Either part invalid → `UserErrors.InvalidExternalIdentity` |
+| Email | nvarchar(200) | required; trimmed + lower-cased by `EmailAddress`, max 200 to fit the column |
+| DisplayName | nvarchar(200) | required; trimmed, not blank, max 200 (`DisplayName.Create`, `UserErrors.InvalidDisplayName`) |
+| Status | UserStatus | `Created`, `Active`, `Suspended`, `Deleted`. Deleted is final: `Activate`, `Suspend` and `Delete` on a Deleted user return `UserErrors.Deleted` |
 | PlatformRole | PlatformRole | **new**. `None`, `Admin`. DB default `'None'`; `Create` → None |
 | CreatedOnUtc | datetime2 | required |
 | UpdatedOnUtc | datetime2? | |
@@ -42,17 +42,18 @@ A staff person or platform operator. **Not clinic-owned** (a user spans clinics)
 
 | Found? | Stored status | Result |
 |---|---|---|
+| Any | — | invalid email, display name or external identity → Validation error (400), nothing written |
 | No, email free | — | create: status **Active**, PlatformRole None |
 | No, email used | — | `UserErrors.EmailInUse` (409), nothing written |
-| Yes | Created | `Activate(now)` → Active; proceed |
+| Yes | Created | → Active (via `RecordSignIn`); proceed |
 | Yes | Active | proceed |
 | Yes | Suspended / Deleted | `UserErrors.NotActive` (403), nothing written |
 
 On proceed, `User.RecordSignIn(displayName, now)` rejects Suspended/Deleted, activates a Created user and updates the display name only if it differs. The email is never changed; a differing provider email logs a warning by `UserId`. Saved only if something changed.
 
-Note: `User.Create` keeps setting status `Created` (future invites rely on it). The sign-in handler calls `Create` and then `Activate(now)` before saving, so a sign-in-created user is persisted as Active.
+Note: `User.Create` keeps setting status `Created` (future invites rely on it). The sign-in handler calls `Create` and then `RecordSignIn(displayName, now)` before saving, so a sign-in-created user is persisted as Active.
 
-Domain additions: `PlatformRole` enum, `GrantPlatformAdmin(now)` (seed only for now), `RecordSignIn`, `Delete`, `Create` overload with explicit id.
+Domain additions: `PlatformRole` enum, `GrantPlatformAdmin(now)` (seed only for now), `RecordSignIn`, `Delete`, `Create` overload with explicit id. `Suspend`/`Activate`/`Delete` share one guarded status change; the old `Reactivate` was removed (`Activate` covers Suspended → Active).
 
 ## TenantMembership (`TenantMemberships`)
 

@@ -20,11 +20,11 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
             externalIdentityBuilder.WithOwner().HasForeignKey("Id");
 
             externalIdentityBuilder.Property(e => e.Issuer)
-                .HasMaxLength(200)
+                .HasMaxLength(ExternalIdentity.IssuerMaximumLength)
                 .IsRequired();
 
             externalIdentityBuilder.Property(e => e.UserId)
-                .HasMaxLength(250)
+                .HasMaxLength(ExternalIdentity.UserIdMaximumLength)
                 .IsRequired();
 
             externalIdentityBuilder.HasIndex(e => new { e.Issuer, e.UserId })
@@ -35,7 +35,7 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Navigation(x => x.ExternalIdentity).IsRequired();
 
         builder.Property(e => e.Email)
-            .HasMaxLength(200)
+            .HasMaxLength(EmailAddress.MaximumLength)
             .IsRequired()
             .HasConversion(email => email.Value, value => EmailAddress.Create(value).Value);
 
@@ -54,8 +54,8 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
             .HasSentinel(PlatformRole.None);
 
         builder.Property(e => e.DisplayName)
-            .HasMaxLength(200)
+            .HasMaxLength(DisplayName.MaximumLength)
             .IsRequired()
-            .HasConversion(displayName => displayName.Value, value => new DisplayName(value));
+            .HasConversion(displayName => displayName.Value, value => DisplayName.Create(value).Value);
     }
 }

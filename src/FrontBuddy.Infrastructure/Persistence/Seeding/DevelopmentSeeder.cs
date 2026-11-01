@@ -16,9 +16,9 @@ internal static class DevelopmentSeeder
         {
             var admin = User.Create(
                 DevSeedData.AdminUserId,
-                new ExternalIdentity(DevSeedData.Issuer, DevSeedData.AdminSubject),
+                ExternalIdentity.Create(DevSeedData.Issuer, DevSeedData.AdminSubject).Value,
                 EmailAddress.Create(DevSeedData.AdminEmail).Value,
-                new DisplayName(DevSeedData.AdminDisplayName),
+                DisplayName.Create(DevSeedData.AdminDisplayName).Value,
                 utcNow);
             admin.Activate(utcNow);
             admin.GrantPlatformAdmin(utcNow);
@@ -46,7 +46,7 @@ internal static class DevelopmentSeeder
 
         if (clinic is null)
         {
-            clinic = Tenant.Create(clinicId, new Name(clinicName), utcNow);
+            clinic = Tenant.Create(clinicId, Name.Create(clinicName).Value, utcNow);
             if (onboarding)
             {
                 clinic.BeginOnboarding(utcNow);

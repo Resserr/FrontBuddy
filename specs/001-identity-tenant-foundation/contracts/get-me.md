@@ -51,6 +51,7 @@ Membership and clinic statuses are not exposed. Inaccessible memberships are sim
 | Status | When |
 |---|---|
 | 401 | Not authenticated |
+| 400 `User.InvalidEmail` / `User.InvalidDisplayName` / `User.InvalidExternalIdentity` | A token claim is not a valid email, or the name, issuer or subject is too long (nothing is written) |
 | 403 `User.NotActive` | User Suspended or Deleted |
 | 409 `User.EmailInUse` | First sign-in collides with another user's email |
 

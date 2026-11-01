@@ -46,7 +46,7 @@ public sealed class TenantContextMiddlewareTests
         using var body = JsonDocument.Parse(await PipelineHarness.BodyAsync(context));
         Assert.Equal("Tenant.ClinicHeaderInvalid", body.RootElement.GetProperty("code").GetString());
         Assert.False(_nextCalled);
-        Assert.False(PipelineHarness.Service<TenantContext>(context).IsResolved);
+        Assert.Throws<InvalidOperationException>(() => PipelineHarness.Service<TenantContext>(context).TenantId);
         Assert.Equal(0, _harness.Memberships.Calls);
     }
 
@@ -103,7 +103,7 @@ public sealed class TenantContextMiddlewareTests
             var context = await RunAsync(tenantId.ToString());
 
             Assert.False(_nextCalled);
-            Assert.False(PipelineHarness.Service<TenantContext>(context).IsResolved);
+            Assert.Throws<InvalidOperationException>(() => PipelineHarness.Service<TenantContext>(context).TenantId);
             responses.Add((
                 context.Response.StatusCode,
                 context.Response.ContentType,
@@ -133,7 +133,7 @@ public sealed class TenantContextMiddlewareTests
         var context = await RunAsync(Guid.NewGuid().ToString(), clinicScoped: false);
 
         Assert.True(_nextCalled);
-        Assert.False(PipelineHarness.Service<TenantContext>(context).IsResolved);
+        Assert.Throws<InvalidOperationException>(() => PipelineHarness.Service<TenantContext>(context).TenantId);
         Assert.Equal(0, _harness.Memberships.Calls);
     }
 

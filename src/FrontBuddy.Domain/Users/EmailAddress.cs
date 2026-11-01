@@ -5,7 +5,7 @@ namespace FrontBuddy.Domain.Users;
 
 public sealed record EmailAddress
 {
-    private const int MaximumLength = 254;
+    public const int MaximumLength = 200;
 
     private EmailAddress(string value)
     {

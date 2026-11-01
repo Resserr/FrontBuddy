@@ -29,10 +29,30 @@ public sealed class SignInCommandHandlerTests
         Assert.Equal(PlatformRole.None, result.Value.PlatformRole);
         Assert.Equal(UserStatus.Active, user.Status);
         Assert.Equal(PlatformRole.None, user.PlatformRole);
-        Assert.Equal(new ExternalIdentity(Issuer, "new-subject"), user.ExternalIdentity);
+        Assert.Equal(ExternalIdentity.Create(Issuer, "new-subject").Value, user.ExternalIdentity);
         Assert.Equal("new@clinic.ua", user.Email.Value);
         Assert.Equal("New Person", user.DisplayName.Value);
         Assert.Equal(1, _app.Users.SaveCount);
+    }
+
+    [Fact]
+    public async Task Over_long_display_name_is_rejected_without_writing()
+    {
+        var result = await SignInAsync("new-subject", "new@clinic.ua", new string('a', DisplayName.MaximumLength + 1));
+
+        Assert.Equal(UserErrors.InvalidDisplayName, result.Error);
+        Assert.Empty(_app.Users.Users);
+        Assert.Equal(0, _app.Users.SaveCount);
+    }
+
+    [Fact]
+    public async Task Over_long_subject_is_rejected_without_writing()
+    {
+        var result = await SignInAsync(new string('s', ExternalIdentity.UserIdMaximumLength + 1), "new@clinic.ua", "New Person");
+
+        Assert.Equal(UserErrors.InvalidExternalIdentity, result.Error);
+        Assert.Empty(_app.Users.Users);
+        Assert.Equal(0, _app.Users.SaveCount);
     }
 
     [Fact]
@@ -137,9 +157,9 @@ public sealed class SignInCommandHandlerTests
         _app.Users.FailNextSaveWithUniqueViolation(store =>
         {
             winner = User.Create(
-                new ExternalIdentity(Issuer, "subject-1"),
+                ExternalIdentity.Create(Issuer, "subject-1").Value,
                 EmailAddress.Create("anna@clinic.ua").Value,
-                new DisplayName("Anna"),
+                DisplayName.Create("Anna").Value,
                 TestApplication.Now);
             store.Users.Add(winner);
         });
@@ -156,9 +176,9 @@ public sealed class SignInCommandHandlerTests
     public async Task Concurrent_insert_of_the_same_email_by_another_identity_is_an_email_conflict()
     {
         _app.Users.FailNextSaveWithUniqueViolation(store => store.Users.Add(User.Create(
-            new ExternalIdentity(Issuer, "someone-else"),
+            ExternalIdentity.Create(Issuer, "someone-else").Value,
             EmailAddress.Create("anna@clinic.ua").Value,
-            new DisplayName("Other"),
+            DisplayName.Create("Other").Value,
             TestApplication.Now)));
 
         var result = await SignInAsync("subject-1", "anna@clinic.ua", "Anna");

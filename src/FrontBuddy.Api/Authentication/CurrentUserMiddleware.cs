@@ -1,18 +1,21 @@
 using FrontBuddy.Api.Endpoints;
 using FrontBuddy.Application.Users.SignIn;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 
 namespace FrontBuddy.Api.Authentication;
 
 /// <summary>
 /// Runs sign-in for every authenticated request: finds or creates the user, rejects
-/// suspended or deleted users, and fills <see cref="CurrentUser"/>.
+/// suspended or deleted users, and fills <see cref="CurrentUser"/>. Anonymous endpoints
+/// (e.g. the status check) skip it, so a token sent there has no side effects.
 /// </summary>
 internal sealed class CurrentUserMiddleware(RequestDelegate next)
 {
     public async Task InvokeAsync(HttpContext context, ISender sender, CurrentUser currentUser)
     {
-        if (context.User.Identity?.IsAuthenticated != true)
+        if (context.User.Identity?.IsAuthenticated != true ||
+            context.GetEndpoint()?.Metadata.GetMetadata<IAllowAnonymous>() is not null)
         {
             await next(context);
             return;

@@ -32,9 +32,9 @@ internal sealed class InMemoryUserStore : IUserRepository, IUnitOfWork
     {
         var now = DateTime.UtcNow;
         var user = User.Create(
-            new ExternalIdentity(TestAuthHandler.Issuer, subject),
+            ExternalIdentity.Create(TestAuthHandler.Issuer, subject).Value,
             EmailAddress.Create(email).Value,
-            new DisplayName(subject),
+            DisplayName.Create(subject).Value,
             now);
 
         if (status == UserStatus.Suspended)

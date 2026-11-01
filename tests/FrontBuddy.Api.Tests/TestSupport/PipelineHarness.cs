@@ -5,6 +5,7 @@ using FrontBuddy.Application;
 using FrontBuddy.Application.Abstractions.Authentication;
 using FrontBuddy.Application.Abstractions.Data;
 using FrontBuddy.Domain.Users;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,7 +21,11 @@ internal sealed class PipelineHarness
 
     public FakeUserMembershipReader Memberships { get; } = new();
 
-    public HttpContext CreateContext(bool clinicScoped = true, string? clinicHeader = null, ClaimsPrincipal? user = null)
+    public HttpContext CreateContext(
+        bool clinicScoped = true,
+        string? clinicHeader = null,
+        ClaimsPrincipal? user = null,
+        bool allowAnonymous = false)
     {
         var services = new ServiceCollection();
         services.AddLogging();
@@ -50,8 +55,18 @@ internal sealed class PipelineHarness
             context.Request.Headers[TenantContextMiddleware.HeaderName] = clinicHeader;
         }
 
-        var metadata = clinicScoped ? new EndpointMetadataCollection(RequireClinicMetadata.Instance) : new EndpointMetadataCollection();
-        context.SetEndpoint(new Endpoint(_ => Task.CompletedTask, metadata, "test endpoint"));
+        List<object> metadata = [];
+        if (clinicScoped)
+        {
+            metadata.Add(RequireClinicMetadata.Instance);
+        }
+
+        if (allowAnonymous)
+        {
+            metadata.Add(new AllowAnonymousAttribute());
+        }
+
+        context.SetEndpoint(new Endpoint(_ => Task.CompletedTask, new EndpointMetadataCollection(metadata), "test endpoint"));
 
         return context;
     }

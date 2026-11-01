@@ -21,9 +21,21 @@ internal sealed class SignInCommandHandler(
             return emailResult.Error;
         }
 
+        var externalIdentityResult = ExternalIdentity.Create(request.Identity.Issuer, request.Identity.Subject);
+        if (externalIdentityResult.IsFailure)
+        {
+            return externalIdentityResult.Error;
+        }
+
+        var displayNameResult = DisplayName.Create(request.Identity.DisplayName);
+        if (displayNameResult.IsFailure)
+        {
+            return displayNameResult.Error;
+        }
+
         var email = emailResult.Value;
-        var externalIdentity = new ExternalIdentity(request.Identity.Issuer, request.Identity.Subject);
-        var displayName = new DisplayName(request.Identity.DisplayName);
+        var externalIdentity = externalIdentityResult.Value;
+        var displayName = displayNameResult.Value;
         var utcNow = timeProvider.GetUtcNow().UtcDateTime;
 
         var user = await userRepository.GetByExternalIdentityAsync(externalIdentity, cancellationToken);

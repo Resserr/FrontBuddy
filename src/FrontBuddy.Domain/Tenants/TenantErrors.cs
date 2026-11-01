@@ -23,4 +23,9 @@ public static class TenantErrors
         "Tenant.ClinicHeaderInvalid",
         "The X-Clinic-Id header is missing or invalid.",
         ErrorType.Validation);
+
+    public static readonly Error InvalidName = new(
+        "Tenant.InvalidName",
+        "The clinic name is empty or too long.",
+        ErrorType.Validation);
 }

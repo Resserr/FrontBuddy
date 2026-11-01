@@ -15,9 +15,9 @@ internal sealed class TenantConfiguration : IEntityTypeConfiguration<Tenant>
         builder.Property(x => x.Id).ValueGeneratedNever();
 
         builder.Property(x => x.Name)
-            .HasMaxLength(100)
+            .HasMaxLength(Name.MaximumLength)
             .IsRequired()
-            .HasConversion(name => name.Value, value => new Name(value));
+            .HasConversion(name => name.Value, value => Name.Create(value).Value);
 
         builder.Property(x => x.Status)
             .HasConversion<string>()
