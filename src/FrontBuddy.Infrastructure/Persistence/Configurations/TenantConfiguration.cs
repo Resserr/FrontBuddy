@@ -1,4 +1,3 @@
-using FrontBuddy.Domain.TenantMemberships;
 using FrontBuddy.Domain.Tenants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -13,11 +12,15 @@ internal sealed class TenantConfiguration : IEntityTypeConfiguration<Tenant>
 
         builder.HasKey(x => x.Id);
 
+        builder.Property(x => x.Id).ValueGeneratedNever();
+
         builder.Property(x => x.Name)
             .HasMaxLength(100)
+            .IsRequired()
             .HasConversion(name => name.Value, value => new Name(value));
 
         builder.Property(x => x.Status)
-            .HasConversion<int>();
+            .HasConversion<string>()
+            .HasMaxLength(20);
     }
 }

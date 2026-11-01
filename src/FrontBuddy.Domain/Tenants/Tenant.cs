@@ -31,21 +31,25 @@ public sealed class Tenant : Entity
 
     public static Tenant Create(Name name, DateTime createdOnUtc)
     {
-        var tenant = new Tenant(
-            Guid.NewGuid(),
-            name,
-            TenantStatus.Active,
-            createdOnUtc
-        );
+        return Create(Guid.NewGuid(), name, createdOnUtc);
+    }
 
-        return tenant;
+    public static Tenant Create(Guid id, Name name, DateTime createdOnUtc)
+    {
+        return new Tenant(id, name, TenantStatus.Active, createdOnUtc);
+    }
+
+    public void BeginOnboarding(DateTime utcNow)
+    {
+        Status = TenantStatus.InProgress;
+        UpdatedOnUtc = utcNow;
     }
 
     public Result AddMember(Guid userId, MembershipRole role, DateTime createdOnUtc)
     {
-        if (_members.Any(user => user.Id == userId))
+        if (_members.Any(member => member.UserId == userId))
         {
-            return Result.Failure(TenantErrors.MemberAlreadyExists);
+            return TenantErrors.MemberAlreadyExists;
         }
 
         var member = TenantMembership.Create(
@@ -56,6 +60,34 @@ public sealed class Tenant : Entity
         );
 
         _members.Add(member);
+
+        return Result.Success();
+    }
+
+    public Result ActivateMember(Guid userId, DateTime utcNow)
+    {
+        var member = _members.SingleOrDefault(member => member.UserId == userId);
+
+        if (member is null)
+        {
+            return TenantErrors.MemberNotFound;
+        }
+
+        member.Activate(utcNow);
+
+        return Result.Success();
+    }
+
+    public Result DeactivateMember(Guid userId, DateTime utcNow)
+    {
+        var member = _members.SingleOrDefault(member => member.UserId == userId);
+
+        if (member is null)
+        {
+            return TenantErrors.MemberNotFound;
+        }
+
+        member.Deactivate(utcNow);
 
         return Result.Success();
     }

@@ -14,12 +14,12 @@ UI designs: `docs/design/` (screen map in `README.md`, tokens in `tokens.md`). U
 - Run API: `dotnet run --project src/FrontBuddy.Api` → http://localhost:5028, health check `GET /api/v1/status`
   - Currently always errors: debug `Task.Delay` in `Endpoints/StatusEndpoint.cs`. Don't treat that as "API is down"
 - Local DB: `docker run -d --name frontbuddy-sql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD='<pwd>' -p 1433:1433 mcr.microsoft.com/mssql/server:2025-latest`
-- DB connection: env var `Database__ConnectionString` (appsettings value is empty on purpose; no UserSecretsId yet)
+- DB connection: `dotnet user-secrets set "Database:ConnectionString" "<conn>" --project src/FrontBuddy.Api` or env var `Database__ConnectionString` (appsettings value is empty on purpose)
+- Development startup applies migrations and seeds a fixed dev user + two clinics (`Database:InitializeOnStartup`). Auth is JwtBearer: in Development get a token with `dotnet user-jwts create --project src/FrontBuddy.Api --name dev-admin --claim email=admin@frontbuddy.dev --claim "name=Dev Admin" --output token` and send it as `Authorization: Bearer`; paste tokens into `src/FrontBuddy.Api/FrontBuddy.Api.http`. No or invalid token = 401. Entra External ID later changes only `Authentication:Schemes:Bearer` config (Authority, ValidAudiences)
 - Build / typecheck: `dotnet build FrontBuddy.sln` (`TreatWarningsAsErrors` is on, so warnings fail the build)
 - Lint: `dotnet format FrontBuddy.sln --verify-no-changes` (fix with `dotnet format FrontBuddy.sln`)
-- Test: `dotnet test FrontBuddy.sln`. No test projects exist yet; add them under `tests/FrontBuddy.<Layer>.Tests` and to the .sln
+- Test: `dotnet test --solution FrontBuddy.sln` (native Microsoft.Testing.Platform mode via `global.json`; xUnit v3). Projects live under `tests/FrontBuddy.<Layer>.Tests` and must be in the .sln. One project: `dotnet test --project tests/FrontBuddy.Api.Tests`
 - Migrations: `dotnet ef migrations add <Name> --project src/FrontBuddy.Infrastructure --startup-project src/FrontBuddy.Api`
-  - Fails until `Microsoft.EntityFrameworkCore.Design` is referenced by `FrontBuddy.Api`
   - Never edit an applied migration; add a new one
 - Terraform: `az login`, then `terraform -chdir=deployment/terraform init` / `plan`. State is local for now; never commit `terraform.tfstate`
 
@@ -59,7 +59,7 @@ UI designs: `docs/design/` (screen map in `README.md`, tokens in `tokens.md`). U
 ## Before finishing a task
 For UI changes, follow the checklist in `src/FrontBuddy.UI/CLAUDE.md`. For backend changes:
 1. `dotnet build FrontBuddy.sln` passes with zero warnings
-2. `dotnet test FrontBuddy.sln` passes. New handlers and domain logic get tests. Prompt, tool or model changes must pass the conversation eval suite with zero safety failures (suite not built yet: until then, say the change is unevaluated)
+2. `dotnet test --solution FrontBuddy.sln` passes. New handlers and domain logic get tests. Prompt, tool or model changes must pass the conversation eval suite with zero safety failures (suite not built yet: until then, say the change is unevaluated)
 3. `dotnet format FrontBuddy.sln --verify-no-changes` is clean for files you touched
 4. A schema change has a migration. A new clinic-owned table has `TenantId` plus retention/`/delete` coverage
 5. If you didn't run something, or it failed, say so

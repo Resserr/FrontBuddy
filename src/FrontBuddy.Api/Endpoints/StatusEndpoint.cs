@@ -21,6 +21,7 @@ internal static class StatusEndpoint
                 }
             }
         )
+            .AllowAnonymous()
             .WithName("GetApiStatus")
             .WithSummary("Reports whether the API is running.");
 

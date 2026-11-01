@@ -1,0 +1,90 @@
+using FrontBuddy.Application.Abstractions.Data;
+using FrontBuddy.Application.Abstractions.Messaging;
+using FrontBuddy.Domain.Abstractions;
+using FrontBuddy.Domain.Users;
+using Microsoft.Extensions.Logging;
+
+namespace FrontBuddy.Application.Users.SignIn;
+
+internal sealed class SignInCommandHandler(
+    IUserRepository userRepository,
+    IUnitOfWork unitOfWork,
+    TimeProvider timeProvider,
+    ILogger<SignInCommandHandler> logger)
+    : ICommandHandler<SignInCommand, SignedInUserResponse>
+{
+    public async Task<Result<SignedInUserResponse>> Handle(SignInCommand request, CancellationToken cancellationToken)
+    {
+        var emailResult = EmailAddress.Create(request.Identity.Email);
+        if (emailResult.IsFailure)
+        {
+            return emailResult.Error;
+        }
+
+        var email = emailResult.Value;
+        var externalIdentity = new ExternalIdentity(request.Identity.Issuer, request.Identity.Subject);
+        var displayName = new DisplayName(request.Identity.DisplayName);
+        var utcNow = timeProvider.GetUtcNow().UtcDateTime;
+
+        var user = await userRepository.GetByExternalIdentityAsync(externalIdentity, cancellationToken);
+
+        if (user is null)
+        {
+            return await CreateUserAsync(externalIdentity, email, displayName, utcNow, cancellationToken);
+        }
+
+        var signInResult = user.RecordSignIn(displayName, utcNow);
+        if (signInResult.IsFailure)
+        {
+            logger.LogInformation("Sign-in rejected for user {UserId}: account not active", user.Id);
+            return signInResult.Error;
+        }
+
+        if (user.Email != email)
+        {
+            logger.LogWarning("Identity provider email differs from the stored email for user {UserId}", user.Id);
+        }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return new SignedInUserResponse(user.Id, user.PlatformRole);
+    }
+
+    private async Task<Result<SignedInUserResponse>> CreateUserAsync(
+        ExternalIdentity externalIdentity,
+        EmailAddress email,
+        DisplayName displayName,
+        DateTime utcNow,
+        CancellationToken cancellationToken)
+    {
+        if (await userRepository.EmailExistsAsync(email, cancellationToken))
+        {
+            logger.LogInformation("First sign-in rejected: email already belongs to another user");
+            return UserErrors.EmailInUse;
+        }
+
+        var user = User.Create(externalIdentity, email, displayName, utcNow);
+        user.RecordSignIn(displayName, utcNow);
+        userRepository.Add(user);
+
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (UniqueConstraintException)
+        {
+            // A concurrent first sign-in won the race. Use its user if it is the same identity.
+            var existing = await userRepository.GetByExternalIdentityAsync(externalIdentity, cancellationToken);
+            if (existing is null)
+            {
+                return UserErrors.EmailInUse;
+            }
+
+            return new SignedInUserResponse(existing.Id, existing.PlatformRole);
+        }
+
+        logger.LogInformation("Created user {UserId} on first sign-in", user.Id);
+
+        return new SignedInUserResponse(user.Id, user.PlatformRole);
+    }
+}

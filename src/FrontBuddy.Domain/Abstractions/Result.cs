@@ -6,12 +6,12 @@ public class Result
 {
     protected internal Result(bool isSuccess, Error error)
     {
-        if(isSuccess && error != Error.None)
+        if (isSuccess && error != Error.None)
         {
             throw new InvalidOperationException();
         }
 
-        if(!isSuccess && error == Error.None)
+        if (!isSuccess && error == Error.None)
         {
             throw new InvalidOperationException();
         }
@@ -33,8 +33,10 @@ public class Result
 
     public static Result<TValue> Failure<TValue>(Error error) => new(default, false, error);
 
-    public static Result<TValue> Create<TValue>(TValue? value) => 
+    public static Result<TValue> Create<TValue>(TValue? value) =>
         value is not null ? Success(value) : Failure<TValue>(Error.NullValue);
+
+    public static implicit operator Result(Error error) => Failure(error);
 }
 
 public class Result<TValue> : Result
@@ -47,9 +49,11 @@ public class Result<TValue> : Result
         _value = value;
     }
 
-    public TValue Value => IsSuccess 
+    public TValue Value => IsSuccess
         ? _value!
         : throw new InvalidOperationException("The value of a failed result can't be accessed");
 
     public static implicit operator Result<TValue>(TValue? value) => Create(value);
+
+    public static implicit operator Result<TValue>(Error error) => Failure<TValue>(error);
 }

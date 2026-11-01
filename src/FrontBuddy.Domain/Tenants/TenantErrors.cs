@@ -4,8 +4,23 @@ namespace FrontBuddy.Domain.Tenants;
 
 public static class TenantErrors
 {
-    public static Error MemberAlreadyExists = new(
+    public static readonly Error MemberAlreadyExists = new(
         "Tenant.Membership",
-        "The user is already a member of this tenant");
+        "The user is already a member of this tenant",
+        ErrorType.Conflict);
 
+    public static readonly Error MemberNotFound = new(
+        "Tenant.MemberNotFound",
+        "The user is not a member of this tenant",
+        ErrorType.NotFound);
+
+    public static readonly Error ClinicNotAccessible = new(
+        "Tenant.ClinicNotAccessible",
+        "The selected clinic is not accessible.",
+        ErrorType.Forbidden);
+
+    public static readonly Error ClinicHeaderInvalid = new(
+        "Tenant.ClinicHeaderInvalid",
+        "The X-Clinic-Id header is missing or invalid.",
+        ErrorType.Validation);
 }

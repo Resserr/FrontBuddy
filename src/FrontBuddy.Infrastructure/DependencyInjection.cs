@@ -1,6 +1,9 @@
+using FrontBuddy.Application.Abstractions.Data;
 using FrontBuddy.Domain.Tenants;
+using FrontBuddy.Domain.Users;
 using FrontBuddy.Infrastructure.Persistence;
 using FrontBuddy.Infrastructure.Persistence.Repositories;
+using FrontBuddy.Infrastructure.Persistence.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,17 +20,34 @@ public static class DependencyInjection
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
-        services.AddScoped<ITenantRepository, TenantRepository>();
-
         services.AddDbContext<FrontBuddyDbContext>((provider, options) =>
         {
             var databaseOptions = provider
                 .GetRequiredService<IOptions<DatabaseOptions>>()
                 .Value;
 
-           options.UseSqlServer(databaseOptions.ConnectionString);
+            options.UseSqlServer(databaseOptions.ConnectionString);
         });
 
+        services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<FrontBuddyDbContext>());
+        services.AddScoped<ITenantRepository, TenantRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserMembershipReader, UserMembershipReader>();
+        services.AddSingleton(TimeProvider.System);
+
         return services;
+    }
+
+    /// <summary>
+    /// Development only: applies pending migrations and inserts the fixed dev dataset.
+    /// </summary>
+    public static async Task InitializeDevelopmentDatabaseAsync(this IServiceProvider services, CancellationToken cancellationToken = default)
+    {
+        await using var scope = services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<FrontBuddyDbContext>();
+        var timeProvider = scope.ServiceProvider.GetRequiredService<TimeProvider>();
+
+        await context.Database.MigrateAsync(cancellationToken);
+        await DevelopmentSeeder.SeedAsync(context, timeProvider.GetUtcNow().UtcDateTime, cancellationToken);
     }
 }

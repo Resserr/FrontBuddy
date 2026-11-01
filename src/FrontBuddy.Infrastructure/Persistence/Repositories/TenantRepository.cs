@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FrontBuddy.Infrastructure.Persistence.Repositories;
 
-public class TenantRepository(FrontBuddyDbContext context) : ITenantRepository
+internal sealed class TenantRepository(FrontBuddyDbContext context) : ITenantRepository
 {
     private readonly FrontBuddyDbContext _context = context;
 

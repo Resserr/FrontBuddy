@@ -1,8 +1,8 @@
 namespace FrontBuddy.Domain.Abstractions;
 
-public record class Error(string Code, string Name)
+public sealed record Error(string Code, string Name, ErrorType Type)
 {
-    public static Error None = new(string.Empty, string.Empty);
+    public static readonly Error None = new(string.Empty, string.Empty, ErrorType.Failure);
 
-    public static Error NullValue = new("Error.NullValue", "Null value was provided");
+    public static readonly Error NullValue = new("Error.NullValue", "Null value was provided", ErrorType.Failure);
 }

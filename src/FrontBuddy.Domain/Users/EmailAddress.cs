@@ -1,35 +1,33 @@
 using System.Net.Mail;
+using FrontBuddy.Domain.Abstractions;
 
 namespace FrontBuddy.Domain.Users;
 
-public record class EmailAddress
+public sealed record EmailAddress
 {
-    private const int MaximumLength = 254; 
+    private const int MaximumLength = 254;
+
     private EmailAddress(string value)
     {
         Value = value;
     }
+
     public string Value { get; }
 
-    public static EmailAddress Create(string value)
+    public static Result<EmailAddress> Create(string? value)
     {
-        if (string.IsNullOrEmpty(value))
+        if (string.IsNullOrWhiteSpace(value))
         {
-            throw new ArgumentNullException();
+            return UserErrors.InvalidEmail;
         }
 
         var normalized = value.Trim().ToLowerInvariant();
 
         if (normalized.Length > MaximumLength ||
             !MailAddress.TryCreate(normalized, out var parsed) ||
-            !string.Equals(
-                parsed.Address,
-                normalized,
-                StringComparison.OrdinalIgnoreCase))
+            !string.Equals(parsed.Address, normalized, StringComparison.OrdinalIgnoreCase))
         {
-            throw new ArgumentException(
-                "Email address is invalid.",
-                nameof(value));
+            return UserErrors.InvalidEmail;
         }
 
         return new EmailAddress(normalized);
