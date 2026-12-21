@@ -1,0 +1,68 @@
+{
+  "app": {
+    "name": "FrontBuddy",
+    "comingSoon": "This section is coming soon."
+  },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "nav": {
+      "label": "Main navigation",
+      "inbox": "Inbox",
+      "conversations": "Conversations",
+      "knowledge": "Knowledge",
+      "telegram": "Telegram & Go-live",
+      "languages": "Languages & Retention",
+      "staff": "Staff"
+    },
+    "section": {
+      "work": "Work",
+      "setup": "Setup"
+    },
+    "clinic": {
+      "switch": "Switch clinic",
+      "meta": "{{city}} · {{role}}"
+    },
+    "count": {
+      "inbox": "New requests: {{count}}",
+      "conversations": "Need a human: {{count}}"
+    },
+    "urgent": "Urgent conversation",
+    "bot": {
+      "testTitle": "Test mode",
+      "testText": "The bot only talks to staff accounts: {{count}}.",
+      "testReady": "All required items are done.",
+      "testCta": "Go to go-live",
+      "liveText": "Bot is Live",
+      "testPill": "Test mode",
+      "livePill": "Live"
+    },
+    "conn": {
+      "connected": "Live updates on",
+      "reconnecting": "Reconnecting…",
+      "disconnected": "Offline"
+    },
+    "topbar": {
+      "search": "Search patients, requests, services…",
+      "langLabel": "Interface language",
+      "bell": "Notifications",
+      "bellCount": "Notifications: {{count}} new",
+      "account": "Account menu",
+      "signOut": "Sign out"
+    }
+  },
+  "roles": {
+    "owner": "Owner",
+    "administrator": "Administrator",
+    "receptionist": "Receptionist",
+    "viewer": "Viewer · read-only",
+    "platform": "Platform admin"
+  },
+  "pages": {
+    "bookings": { "title": "Inbox" },
+    "conversations": { "title": "Conversations" },
+    "knowledge": { "title": "Knowledge" },
+    "telegram": { "title": "Telegram & Go-live" },
+    "languages": { "title": "Languages & Retention" },
+    "staff": { "title": "Staff" }
+  }
+}

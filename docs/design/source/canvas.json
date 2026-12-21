@@ -1,0 +1,81 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-10-22T10:00:00Z"},
+  "title": "FrontBuddy Design System",
+  "launch": {"view": "canvas", "page": "foundations"},
+  "pages": [
+    {"id": "foundations", "name": "Design system"},
+    {"id": "auth", "name": "Sign in & clinic picker"},
+    {"id": "inbox", "name": "Booking inbox"},
+    {"id": "conversations", "name": "Conversations"},
+    {"id": "responsive", "name": "Tablet & mobile"},
+    {"id": "knowledge", "name": "Knowledge"},
+    {"id": "setup", "name": "Telegram, languages, staff"},
+    {"id": "admin", "name": "Platform admin & states"}
+  ],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 4700, "title": "Design system board", "page": "foundations"},
+    "Sidebar.dc.html": {"x": 1520, "y": 0, "w": 248, "h": 900, "title": "Shell · Sidebar", "page": "foundations"},
+    "Topbar.dc.html": {"x": 1848, "y": 0, "w": 1192, "h": 64, "title": "Shell · Top bar", "page": "foundations"},
+
+    "SignIn.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 900, "title": "1 · Sign in (uk)", "page": "auth", "expand": "fill"},
+    "SignInInvite.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 900, "title": "1b · Accept invitation (en)", "page": "auth", "expand": "fill"},
+    "ClinicPicker.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 900, "title": "2 · Clinic picker", "page": "auth", "expand": "fill"},
+
+    "Inbox.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 980, "title": "3 · Booking inbox", "page": "inbox", "expand": "fill"},
+    "BookingDialogs.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1000, "title": "3b · Confirm / Propose / Decline dialogs", "page": "inbox"},
+    "InboxEmpty.dc.html": {"x": 0, "y": 1120, "w": 1440, "h": 980, "title": "3c · Inbox empty state", "page": "inbox", "expand": "fill"},
+    "InboxDark.dc.html": {"x": 1520, "y": 1120, "w": 1440, "h": 980, "title": "3d · Inbox · dark", "page": "inbox", "expand": "fill"},
+
+    "Conversation.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1000, "title": "4–5 · Conversations · urgent", "page": "conversations", "expand": "fill"},
+    "ConversationHuman.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1000, "title": "5b · Needs human", "page": "conversations", "expand": "fill"},
+    "ConversationTakeover.dc.html": {"x": 0, "y": 1120, "w": 1440, "h": 1000, "title": "5c · Staff took over", "page": "conversations", "expand": "fill"},
+    "ConversationViewer.dc.html": {"x": 1520, "y": 1120, "w": 1440, "h": 1000, "title": "5d · Viewer (read-only)", "page": "conversations", "expand": "fill"},
+    "ConversationDark.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1000, "title": "5e · Takeover · dark", "page": "conversations", "expand": "fill"},
+
+    "InboxTablet.dc.html": {"x": 0, "y": 0, "w": 768, "h": 1024, "title": "Inbox · tablet", "page": "responsive"},
+    "InboxMobile.dc.html": {"x": 848, "y": 0, "w": 390, "h": 844, "title": "Inbox · mobile", "page": "responsive"},
+    "ConversationTablet.dc.html": {"x": 1318, "y": 0, "w": 768, "h": 1024, "title": "Conversation · tablet", "page": "responsive"},
+    "ConversationMobile.dc.html": {"x": 2166, "y": 0, "w": 390, "h": 844, "title": "Conversation · mobile", "page": "responsive"},
+
+    "KnowledgeProfile.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1000, "title": "6a · Clinic profile", "page": "knowledge", "expand": "fill"},
+    "KnowledgeHours.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1000, "title": "6b · Opening hours", "page": "knowledge", "expand": "fill"},
+    "KnowledgeReasons.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1000, "title": "6c · Reason categories", "page": "knowledge", "expand": "fill"},
+    "KnowledgeServices.dc.html": {"x": 0, "y": 1120, "w": 1440, "h": 1000, "title": "6d · Services & prices", "page": "knowledge", "expand": "fill"},
+    "CsvImport.dc.html": {"x": 1520, "y": 1120, "w": 1440, "h": 1000, "title": "6e · CSV import wizard", "page": "knowledge"},
+    "KnowledgeDentists.dc.html": {"x": 3040, "y": 1120, "w": 1440, "h": 1000, "title": "6f · Dentists", "page": "knowledge", "expand": "fill"},
+    "KnowledgeFaq.dc.html": {"x": 0, "y": 2240, "w": 1440, "h": 1000, "title": "6g · FAQ", "page": "knowledge", "expand": "fill"},
+    "KnowledgePolicies.dc.html": {"x": 1520, "y": 2240, "w": 1440, "h": 1000, "title": "6h · Policies", "page": "knowledge", "expand": "fill"},
+    "KnowledgeDocs.dc.html": {"x": 3040, "y": 2240, "w": 1440, "h": 1000, "title": "6i · Documents", "page": "knowledge", "expand": "fill"},
+    "DocReview.dc.html": {"x": 0, "y": 3360, "w": 1440, "h": 1000, "title": "6j · Document review", "page": "knowledge", "expand": "fill"},
+
+    "Telegram.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1300, "title": "7 · Telegram & Go-live", "page": "setup", "expand": "fill"},
+    "GoLiveSuccess.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1000, "title": "7b · Live! success state", "page": "setup", "expand": "fill"},
+    "Languages.dc.html": {"x": 0, "y": 1420, "w": 1440, "h": 1150, "title": "8 · Languages & Retention", "page": "setup", "expand": "fill"},
+    "Staff.dc.html": {"x": 1520, "y": 1420, "w": 1440, "h": 1140, "title": "9 · Staff & invites (en)", "page": "setup", "expand": "fill"},
+
+    "Admin.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 900, "title": "10 · Platform admin (en)", "page": "admin", "expand": "fill"},
+    "SystemStates.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1500, "title": "11 · System states", "page": "admin"}
+  },
+  "order": [
+    "Main.dc.html", "Sidebar.dc.html", "Topbar.dc.html",
+    "SignIn.dc.html", "SignInInvite.dc.html", "ClinicPicker.dc.html",
+    "Inbox.dc.html", "BookingDialogs.dc.html", "InboxEmpty.dc.html", "InboxDark.dc.html",
+    "Conversation.dc.html", "ConversationHuman.dc.html", "ConversationTakeover.dc.html", "ConversationViewer.dc.html", "ConversationDark.dc.html",
+    "InboxTablet.dc.html", "InboxMobile.dc.html", "ConversationTablet.dc.html", "ConversationMobile.dc.html",
+    "KnowledgeProfile.dc.html", "KnowledgeHours.dc.html", "KnowledgeReasons.dc.html", "KnowledgeServices.dc.html", "CsvImport.dc.html", "KnowledgeDentists.dc.html", "KnowledgeFaq.dc.html", "KnowledgePolicies.dc.html", "KnowledgeDocs.dc.html", "DocReview.dc.html",
+    "Telegram.dc.html", "GoLiveSuccess.dc.html", "Languages.dc.html", "Staff.dc.html",
+    "Admin.dc.html", "SystemStates.dc.html"
+  ],
+  "notes": {
+    "t_found": {"x": 0, "y": -300, "text": "FrontBuddy · Design system & app shell", "kind": "title1", "maxW": 3040, "page": "foundations"},
+    "t_auth": {"x": 0, "y": -300, "text": "Sign in, invitation, clinic picker", "kind": "title1", "maxW": 4480, "page": "auth"},
+    "t_inbox": {"x": 0, "y": -300, "text": "Booking requests inbox", "kind": "title1", "maxW": 2960, "page": "inbox"},
+    "t_conv": {"x": 0, "y": -300, "text": "Conversations & takeover", "kind": "title1", "maxW": 4480, "page": "conversations"},
+    "t_resp": {"x": 0, "y": -300, "text": "Tablet & mobile", "kind": "title1", "maxW": 2556, "page": "responsive"},
+    "t_know": {"x": 0, "y": -300, "text": "Knowledge", "kind": "title1", "maxW": 4480, "page": "knowledge"},
+    "t_setup": {"x": 0, "y": -300, "text": "Telegram & Go-live · Languages · Staff", "kind": "title1", "maxW": 2960, "page": "setup"},
+    "t_admin": {"x": 0, "y": -300, "text": "Platform admin & system states", "kind": "title1", "maxW": 2960, "page": "admin"}
+  },
+  "designSystems": []
+}

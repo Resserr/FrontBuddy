@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · Послуги й ціни</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--urgent-bg:#FDE6E6;--urgent-fg:#B41B1B;--shadow-sm:0 1px 2px rgba(16,24,32,.05)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none;text-decoration:none!important}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:#fff!important}
+.btn-secondary{background:var(--surface);color:var(--text)!important;border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost{color:var(--text-2)!important}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:500;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.rchip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;box-shadow:inset 0 0 0 1px var(--border-strong);white-space:nowrap}
+.input{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);font-size:13.5px;width:100%}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.tbl{min-width:900px;font-size:14px}
+.tr{display:grid;grid-template-columns:40px minmax(220px,2.2fr) minmax(100px,1fr) minmax(130px,1.1fr) minmax(110px,1fr) minmax(150px,1.2fr) 48px;align-items:center;border-bottom:1px solid var(--border)}
+.tr>*{padding:11px 14px;min-width:0}
+.tr.th{background:var(--surface-2)}
+.tr.th>*{font-size:12px;font-weight:500;color:var(--text-2);padding-top:10px;padding-bottom:10px;white-space:nowrap}
+.tr.ed{background:var(--tint);align-items:start}
+.check{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;border:1px solid var(--border-strong);background:var(--surface)}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px; min-width: 0">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab on" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <label class="input" style="width: 300px; max-width: 100%; height: 36px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Пошук послуги чи синоніма" aria-label="Пошук послуги" style="border: 0; outline: 0; background: none; flex: 1; min-width: 0"></label>
+        <button class="btn btn-secondary btn-sm" style="height: 36px">Категорія: усі<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="btn btn-sm" style="height: 36px; background: var(--amber-bg); color: var(--amber-fg)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--amber)"></span>3 без ціни</button>
+        <span style="flex: 1"></span>
+        <a href="CsvImport.dc.html" class="btn btn-secondary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>Імпорт CSV</a>
+        <button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Додати послугу</button>
+      </div>
+
+      <section class="card" style="overflow-x: auto">
+        <div class="tbl" role="table" aria-label="Послуги">
+          <div class="tr th" role="row"><span role="columnheader"><span class="check" aria-label="Обрати всі"></span></span><span role="columnheader">Послуга й синоніми</span><span role="columnheader">Категорія</span><span role="columnheader" style="text-align: right">Ціна</span><span role="columnheader">Тривалість</span><span role="columnheader">Причина звернення</span><span role="columnheader"></span></div>
+          
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+              <sc-if value="{{r.edit}}" hint-placeholder-val="{{ false }}">
+                <div class="tr ed" role="row">
+                  <div role="cell"><span class="check"></span></div>
+                  <div role="cell"><div style="display: flex; flex-direction: column; gap: 6px"><input class="input" value="{{r.name}}" aria-label="Назва послуги" style="font-weight: 500; border-color: var(--primary); box-shadow: 0 0 0 3px var(--tint-2)"><div class="input" style="flex-wrap: wrap; padding: 4px; gap: 4px; min-height: 30px"><span class="chip" style="background: var(--surface)">пломбування ×</span><span class="chip" style="background: var(--surface)">лікування карієсу ×</span><span class="chip" style="background: var(--surface)">реставрація ×</span><span class="muted" style="font-size: 12px; padding: 0 4px">+ синонім</span></div></div></div>
+                  <div role="cell"><div class="input" style="justify-content: space-between">{{r.cat}}<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+                  <div role="cell"><div style="display: flex; gap: 4px; align-items: center"><div class="input num" style="width: 70px; font-size: 12.5px">від</div><div class="input num" style="justify-content: flex-end">1 500 ₴</div></div></div>
+                  <div role="cell"><input class="input" value="{{r.dur}}" aria-label="Тривалість"></div>
+                  <div role="cell"><div class="input" style="justify-content: space-between">{{r.reason}}<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+                  <div role="cell"><div style="display: flex; flex-direction: column; gap: 4px"><button class="ibtn" style="background: var(--primary-strong); color: #fff" aria-label="Зберегти"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.4"><path d="M20 6 9 17l-5-5"/></svg></button><button class="ibtn" aria-label="Скасувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{r.view}}" hint-placeholder-val="{{ true }}">
+                <div class="tr" role="row">
+                  <div role="cell"><span class="check"></span></div>
+                  <div role="cell"><div style="font-weight: 500">{{r.name}}</div><div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px"><sc-for list="{{r.syn}}" as="s" hint-placeholder-count="2"><span class="chip">{{s}}</span></sc-for></div></div>
+                  <div role="cell" class="muted">{{r.cat}}</div>
+                  <div role="cell" class="num" style="text-align: right; font-weight: 600; white-space: nowrap; {{r.priceStyle}}">{{r.price}}</div>
+                  <div role="cell" class="muted num" style="font-size: 13px">{{r.dur}}</div>
+                  <div role="cell"><span class="rchip" style="{{r.reasonStyle}}">{{r.reason}}</span></div>
+                  <div role="cell"><button class="ibtn" aria-label="Редагувати {{r.name}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+                </div>
+              </sc-if>
+            </sc-for>
+          
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-size: 13px" class="muted"><span class="num">1–10 з 42 послуг</span><span style="display: flex; gap: 4px"><button class="ibtn" aria-label="Попередня сторінка"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="ibtn" aria-label="Наступна сторінка"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const urgent = 'background: var(--urgent-bg); color: var(--urgent-fg); box-shadow: none;';
+    const raw = [
+      { name: 'Професійна чистка', syn: ['чистка зубів', 'гігієна', 'Air Flow'], cat: 'Гігієна', price: '1 200 ₴', dur: '≈ 60 хв', reason: 'Чистка' },
+      { name: 'Пломба (композитна)', syn: [], cat: 'Терапія', price: 'від 1 500 ₴', dur: '40–60 хв', reason: 'Огляд', edit: true },
+      { name: 'Консультація стоматолога', syn: ['первинний огляд'], cat: 'Діагностика', price: '400 ₴', dur: '20 хв', reason: 'Консультація' },
+      { name: 'Лікування каналу (1 канал)', syn: ['пульпіт', 'ендодонтія'], cat: 'Терапія', price: '2 800–3 500 ₴', dur: '1–2 візити', reason: 'Біль / невідкладно', u: true },
+      { name: 'Видалення зуба', syn: ['екстракція'], cat: 'Хірургія', price: 'від 900 ₴', dur: '≈ 30 хв', reason: 'Біль / невідкладно', u: true },
+      { name: 'Видалення зуба мудрості', syn: ['вісімка'], cat: 'Хірургія', price: '2 500–4 000 ₴', dur: '45–90 хв', reason: 'Консультація' },
+      { name: 'Відбілювання', syn: ['whitening'], cat: 'Естетика', price: 'Ціну не вказано', dur: '≈ 90 хв', reason: 'Консультація', np: true },
+      { name: 'Брекет-система (металева)', syn: ['брекети', 'ортодонтія'], cat: 'Ортодонтія', price: 'від 18 000 ₴', dur: 'курс 12–24 міс', reason: 'Консультація' },
+      { name: 'Панорамний знімок', syn: ['ОПТГ', 'рентген'], cat: 'Діагностика', price: '450 ₴', dur: '10 хв', reason: 'Огляд' },
+      { name: 'Дитячий огляд', syn: ['для дітей'], cat: 'Дитяча', price: '350 ₴', dur: '20 хв', reason: 'Огляд' }
+    ];
+    const rows = raw.map((r) => Object.assign({}, r, {
+      view: !r.edit,
+      edit: !!r.edit,
+      reasonStyle: r.u ? urgent : '',
+      priceStyle: r.np ? 'color: var(--amber-fg); font-weight: 500; font-size: 13px;' : ''
+    }));
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

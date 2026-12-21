@@ -1,0 +1,135 @@
+<nav
+  class="sb flex flex-col gap-[18px] px-3 py-4"
+  [attr.aria-label]="'shell.nav.label' | transloco"
+>
+  <div class="flex items-center gap-2.5 px-1.5 py-0.5">
+    <svg class="sb-logo" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="8" class="sb-logo-bg" />
+      <path
+        class="sb-logo-fg"
+        d="M8 8.5h12a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-5.2L10 22v-3.5H8A2.5 2.5 0 0 1 5.5 16v-5A2.5 2.5 0 0 1 8 8.5Z"
+      />
+      <circle cx="10.8" cy="13.5" r="1.25" class="sb-logo-bg" />
+      <circle cx="14" cy="13.5" r="1.25" class="sb-logo-bg" />
+      <circle cx="17.2" cy="13.5" r="1.25" class="sb-logo-bg" />
+    </svg>
+    <span class="sb-brand">{{ 'app.name' | transloco }}</span>
+  </div>
+
+  @if (state.clinic(); as clinic) {
+    <button type="button" class="sb-clinic" data-testid="clinic-switcher">
+      <span class="sb-clinic-avatar" aria-hidden="true">{{ clinic.initials }}</span>
+      <span class="flex min-w-0 flex-1 flex-col">
+        <span class="sb-clinic-name">{{ clinic.name }}</span>
+        <span class="sb-clinic-meta">
+          @if (state.roleKey(); as roleKey) {
+            {{
+              'shell.clinic.meta' | transloco: { city: clinic.city, role: (roleKey | transloco) }
+            }}
+          } @else {
+            {{ clinic.city }}
+          }
+        </span>
+      </span>
+      <span class="sr-only">{{ 'shell.clinic.switch' | transloco }}</span>
+      <svg lucideChevronsUpDown [size]="14" class="sb-muted-icon"></svg>
+    </button>
+  }
+
+  <div class="flex flex-col gap-0.5">
+    <p class="sb-sec">{{ 'shell.section.work' | transloco }}</p>
+    <a
+      class="sb-nav"
+      routerLink="/bookings"
+      routerLinkActive="on"
+      ariaCurrentWhenActive="page"
+      data-testid="nav-inbox"
+    >
+      <svg lucideInbox></svg>
+      <span class="lbl">{{ 'shell.nav.inbox' | transloco }}</span>
+      @if (state.inboxCount() > 0) {
+        <p-badge
+          [value]="state.inboxCount()"
+          severity="info"
+          aria-hidden="true"
+          data-testid="inbox-count"
+        />
+        <span class="sr-only">{{
+          'shell.count.inbox' | transloco: { count: state.inboxCount() }
+        }}</span>
+      }
+    </a>
+    <a
+      class="sb-nav"
+      routerLink="/conversations"
+      routerLinkActive="on"
+      ariaCurrentWhenActive="page"
+      data-testid="nav-conversations"
+    >
+      <svg lucideMessageCircle></svg>
+      <span class="lbl">{{ 'shell.nav.conversations' | transloco }}</span>
+      @if (state.hasUrgent()) {
+        <span
+          class="sb-pulse"
+          [title]="'shell.urgent' | transloco"
+          aria-hidden="true"
+          data-testid="urgent-pulse"
+        ></span>
+        <span class="sr-only">{{ 'shell.urgent' | transloco }}</span>
+      }
+      @if (state.conversationCount() > 0) {
+        <p-badge
+          [value]="state.conversationCount()"
+          severity="danger"
+          aria-hidden="true"
+          data-testid="conversation-count"
+        />
+        <span class="sr-only">
+          {{ 'shell.count.conversations' | transloco: { count: state.conversationCount() } }}
+        </span>
+      }
+    </a>
+  </div>
+
+  <div class="flex flex-col gap-0.5">
+    <p class="sb-sec">{{ 'shell.section.setup' | transloco }}</p>
+    @for (item of setupNav; track item.path) {
+      <a
+        class="sb-nav"
+        [routerLink]="item.path"
+        routerLinkActive="on"
+        ariaCurrentWhenActive="page"
+        [attr.data-testid]="item.testId"
+      >
+        <svg [lucideIcon]="item.icon"></svg>
+        <span class="lbl">{{ item.labelKey | transloco }}</span>
+      </a>
+    }
+  </div>
+
+  <div class="flex-1"></div>
+
+  @if (state.botMode() === 'test') {
+    <div class="sb-card sb-card-test flex flex-col gap-2 p-3.5" data-testid="bot-test">
+      <div class="sb-card-title flex items-center gap-2">
+        <span class="sb-dot" aria-hidden="true"></span>{{ 'shell.bot.testTitle' | transloco }}
+      </div>
+      @if (state.testAccountCount() !== null) {
+        <p class="sb-card-text">
+          {{ 'shell.bot.testText' | transloco: { count: state.testAccountCount() } }}
+          @if (state.goLiveReady()) {
+            {{ 'shell.bot.testReady' | transloco }}
+          }
+        </p>
+      }
+      <a class="sb-card-link flex items-center gap-1" routerLink="/settings/telegram">
+        {{ 'shell.bot.testCta' | transloco }}
+        <svg lucideArrowRight [size]="14"></svg>
+      </a>
+    </div>
+  } @else {
+    <div class="sb-card sb-card-live flex items-center gap-2.5 px-3.5 py-3" data-testid="bot-live">
+      <span class="sb-dot" aria-hidden="true"></span>{{ 'shell.bot.liveText' | transloco }}
+    </div>
+  }
+</nav>

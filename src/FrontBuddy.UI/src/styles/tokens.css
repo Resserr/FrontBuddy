@@ -1,0 +1,117 @@
+/*
+ * FrontBuddy design tokens (docs/design/tokens.md).
+ * Values copied verbatim from the artboard CSS in docs/design/source/*.dc.html.
+ * PrimeNG components get their colours from the theme preset (core/theme/frontbuddy-preset.ts);
+ * these variables cover what the preset does not (status fills, glass, shadows, bubbles).
+ */
+:root {
+  --fb-bg: #f7f9fa;
+  --fb-surface: #ffffff;
+  --fb-surface-2: #f3f6f8;
+  --fb-surface-3: #ebeff3;
+  --fb-border: #e5eaef;
+  --fb-border-strong: #d4dbe2;
+  --fb-text: #17212b;
+  --fb-text-2: #5f6b79;
+  --fb-text-3: #8e99a5;
+  --fb-primary: #0e9f8e;
+  --fb-primary-strong: #0a7d6f;
+  --fb-on-primary: #ffffff;
+  --fb-tint: #e6f6f3;
+  --fb-tint-2: #c9ebe4;
+  --fb-glass: rgba(255, 255, 255, 0.74);
+  --fb-overlay: rgba(23, 33, 43, 0.34);
+
+  --fb-blue: #2f7bea;
+  --fb-blue-bg: #eaf2fe;
+  --fb-blue-fg: #1c5bc2;
+  --fb-green: #2e9e57;
+  --fb-green-bg: #e6f5eb;
+  --fb-green-fg: #1d743b;
+  --fb-amber: #e39b17;
+  --fb-amber-bg: #fdf1db;
+  --fb-amber-fg: #875405;
+  --fb-red: #c9524b;
+  --fb-red-bg: #fbecea;
+  --fb-red-fg: #a13a34;
+  --fb-gray: #9aa4ae;
+  --fb-gray-bg: #eef1f4;
+  --fb-gray-fg: #56616d;
+  --fb-coral: #f2754e;
+  --fb-coral-bg: #ffece5;
+  --fb-coral-fg: #ad421d;
+  --fb-urgent: #dc2626;
+  --fb-urgent-bg: #fde6e6;
+  --fb-urgent-fg: #b41b1b;
+  --fb-danger-solid: #b83a33;
+  --fb-on-solid: #ffffff;
+
+  --fb-b-patient: #f0f3f6;
+  --fb-b-ai: #e2f4f0;
+  --fb-b-staff: #1f2b37;
+  --fb-on-staff: #f3f6f9;
+
+  /* Avatar fill from the Topbar artboard */
+  --fb-avatar-from: #c9ebe4;
+  --fb-avatar-to: #9ed8cd;
+  --fb-avatar-fg: #0a5c52;
+
+  --fb-shadow-sm: 0 1px 2px rgba(16, 24, 32, 0.05);
+  --fb-shadow: 0 1px 2px rgba(16, 24, 32, 0.04), 0 6px 16px -6px rgba(16, 24, 32, 0.1);
+  --fb-shadow-pop: 0 2px 6px rgba(16, 24, 32, 0.05), 0 24px 48px -16px rgba(16, 24, 32, 0.22);
+  --fb-glass-filter: saturate(1.5) blur(14px);
+
+  --fb-font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --fb-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.fb-dark {
+  color-scheme: dark;
+  --fb-bg: #0b1116;
+  --fb-surface: #111920;
+  --fb-surface-2: #162029;
+  --fb-surface-3: #1d2832;
+  --fb-border: #202c37;
+  --fb-border-strong: #2c3a47;
+  --fb-text: #e6edf2;
+  --fb-text-2: #9dabb8;
+  --fb-text-3: #6e7c8a;
+  --fb-primary: #2ec4b0;
+  --fb-primary-strong: #27b8a5;
+  --fb-on-primary: #03201c;
+  --fb-tint: rgba(46, 196, 176, 0.12);
+  --fb-tint-2: rgba(46, 196, 176, 0.28);
+  --fb-glass: rgba(17, 25, 32, 0.72);
+  --fb-overlay: rgba(0, 0, 0, 0.55);
+
+  --fb-blue: #5b9bff;
+  --fb-blue-bg: rgba(91, 155, 255, 0.15);
+  --fb-blue-fg: #9cc2ff;
+  --fb-green: #4cc481;
+  --fb-green-bg: rgba(76, 196, 129, 0.15);
+  --fb-green-fg: #8cddae;
+  --fb-amber: #f0aa32;
+  --fb-amber-bg: rgba(240, 170, 50, 0.15);
+  --fb-amber-fg: #f5c875;
+  --fb-red: #e6645c;
+  --fb-red-bg: rgba(230, 100, 92, 0.15);
+  --fb-red-fg: #f4a7a1;
+  --fb-gray: #7d8a97;
+  --fb-gray-bg: rgba(150, 165, 180, 0.14);
+  --fb-gray-fg: #b0bbc6;
+  --fb-coral: #ff805a;
+  --fb-coral-bg: rgba(255, 128, 90, 0.16);
+  --fb-coral-fg: #ffb196;
+  --fb-urgent: #e53e3e;
+  --fb-urgent-bg: rgba(239, 68, 68, 0.16);
+  --fb-urgent-fg: #ffa3a3;
+
+  --fb-b-patient: #1a252f;
+  --fb-b-ai: rgba(46, 196, 176, 0.14);
+  --fb-b-staff: #dde6ec;
+  --fb-on-staff: #0f1820;
+
+  --fb-shadow-sm: none;
+  --fb-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  --fb-shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 24px 56px -12px rgba(0, 0, 0, 0.7);
+}

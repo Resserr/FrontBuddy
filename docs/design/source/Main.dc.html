@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>FrontBuddy design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--on-primary:#FFFFFF;--tint:#E6F6F3;--tint-2:#C9EBE4;--glass:rgba(255,255,255,.74);--overlay:rgba(23,33,43,.34);--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--blue:#2F7BEA;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-bg:#FBECEA;--red-fg:#A13A34;--red:#C9524B;--gray-bg:#EEF1F4;--gray-fg:#56616D;--gray:#9AA4AE;--coral-bg:#FFECE5;--coral-fg:#AD421D;--coral:#F2754E;--urgent-bg:#FDE6E6;--urgent-fg:#B41B1B;--urgent:#DC2626;--b-patient:#F0F3F6;--b-ai:#E2F4F0;--b-staff:#1F2B37;--on-staff:#F3F6F9;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow:0 1px 2px rgba(16,24,32,.04),0 6px 16px -6px rgba(16,24,32,.10);--shadow-pop:0 2px 6px rgba(16,24,32,.05),0 24px 48px -16px rgba(16,24,32,.22)}
+.fb-dark{color-scheme:dark;--bg:#0B1116;--surface:#111920;--surface-2:#162029;--surface-3:#1D2832;--border:#202C37;--border-strong:#2C3A47;--text:#E6EDF2;--text-2:#9DABB8;--text-3:#6E7C8A;--primary:#2EC4B0;--primary-strong:#27B8A5;--on-primary:#03201C;--tint:rgba(46,196,176,.12);--tint-2:rgba(46,196,176,.28);--glass:rgba(17,25,32,.72);--overlay:rgba(0,0,0,.55);--blue-bg:rgba(91,155,255,.15);--blue-fg:#9CC2FF;--blue:#5B9BFF;--green-bg:rgba(76,196,129,.15);--green-fg:#8CDDAE;--green:#4CC481;--amber-bg:rgba(240,170,50,.15);--amber-fg:#F5C875;--amber:#F0AA32;--red-bg:rgba(230,100,92,.15);--red-fg:#F4A7A1;--red:#E6645C;--gray-bg:rgba(150,165,180,.14);--gray-fg:#B0BBC6;--gray:#7D8A97;--coral-bg:rgba(255,128,90,.16);--coral-fg:#FFB196;--coral:#FF805A;--urgent-bg:rgba(239,68,68,.16);--urgent-fg:#FFA3A3;--urgent:#E53E3E;--b-patient:#1A252F;--b-ai:rgba(46,196,176,.14);--b-staff:#DDE6EC;--on-staff:#0F1820;--shadow-sm:none;--shadow:0 8px 20px -8px rgba(0,0,0,.6);--shadow-pop:0 0 0 1px rgba(255,255,255,.03),0 24px 56px -12px rgba(0,0,0,.7)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input,.fb select,.fb textarea{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}.fb a:hover{text-decoration:underline}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none!important;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-lg{height:46px;padding:0 22px;font-size:15px;border-radius:12px}
+.btn-primary{background:var(--primary-strong);color:var(--on-primary)!important;box-shadow:0 1px 2px rgba(10,125,111,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn-secondary{background:var(--surface);color:var(--text)!important;border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost{color:var(--text-2)!important}
+.btn-danger{background:var(--surface);color:var(--red-fg)!important;border-color:var(--border-strong)}
+.btn-danger-solid{background:#B83A33;color:#fff!important}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text-2);cursor:pointer;position:relative;padding:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;line-height:1}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.t-new{background:var(--blue-bg);color:var(--blue-fg)}.t-ok{background:var(--green-bg);color:var(--green-fg)}.t-alt{background:var(--amber-bg);color:var(--amber-fg)}.t-dec{background:var(--red-bg);color:var(--red-fg)}.t-can{background:var(--gray-bg);color:var(--gray-fg)}.t-human{background:var(--coral-bg);color:var(--coral-fg)}.t-urgent{background:var(--urgent);color:#fff}.t-teal{background:var(--tint);color:var(--primary-strong)}.t-line{background:var(--surface);color:var(--text-2);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.fchip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.fchip.on{background:var(--tint);border-color:var(--tint-2);color:var(--primary-strong)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:600;background:var(--surface-3);color:var(--text-2);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.pop{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-pop)}
+.input{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);width:100%;font-size:14px}
+textarea.input{padding:10px 12px;resize:vertical;line-height:1.5}
+.focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--tint)}
+.label{display:block;font-size:13px;font-weight:500;color:var(--text);margin-bottom:6px}
+.help{font-size:12px;color:var(--text-2);margin:6px 0 0}
+.h1{font-size:24px;line-height:1.25;font-weight:650;letter-spacing:-.02em;margin:0}
+.h2{font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.01em;margin:0}
+.h3{font-size:14px;font-weight:600;margin:0}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0}
+.pulse{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--urgent);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--urgent);animation:fbp 1.6s ease-out infinite}
+.t-urgent .pulse,.t-urgent .pulse::after{background:#fff}
+@keyframes fbp{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.sw{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border-strong);border:0;padding:0;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw.on{background:var(--primary-strong)}.sw.on::after{left:18px}
+.bub{max-width:78%;padding:9px 12px 8px;border-radius:16px;font-size:14px;line-height:1.45}
+.b-pat{background:var(--b-patient);border-bottom-left-radius:5px}
+.b-ai{background:var(--b-ai);border-bottom-right-radius:5px}
+.b-staff{background:var(--b-staff);color:var(--on-staff);border-bottom-right-radius:5px}
+.b-tpl{background:var(--b-ai);border-bottom-right-radius:5px;box-shadow:inset 0 0 0 1px var(--tint-2)}
+.bmeta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-2);margin-top:4px}
+.ava{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:12px;font-weight:600;flex:none;background:var(--surface-3);color:var(--text-2)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{text-align:left;font-size:12px;font-weight:500;color:var(--text-2);padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2);border:0;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
+.tab.on{color:var(--text);border-bottom-color:var(--primary)}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);gap:2px}
+.seg button{border:0;background:none;height:26px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer}
+.seg .on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.check{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;border:1px solid var(--border-strong);background:var(--surface);flex:none}
+.check.on{background:var(--primary-strong);border-color:var(--primary-strong);color:#fff}
+.sk{background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:200% 100%;border-radius:6px;animation:fbsk 1.4s linear infinite}
+@keyframes fbsk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.divider{height:1px;background:var(--border);border:0;margin:0}
+.ds-sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding:56px 0;border-top:1px solid var(--border)}
+.ds-cap{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--text-2)}
+.ds-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+</style>
+</helmet>
+<div class="fb" style="width: 1440px; padding: 64px 64px 96px; background: var(--bg)">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 48px">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="36" height="36" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0E9F8E"/><path d="M8 8.5h12a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-5.2L10 22v-3.5H8A2.5 2.5 0 0 1 5.5 16v-5A2.5 2.5 0 0 1 8 8.5Z" fill="#fff"/><circle cx="10.8" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="14" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="17.2" cy="13.5" r="1.25" fill="#0E9F8E"/></svg>
+        <span style="font-size: 20px; font-weight: 650; letter-spacing: -0.02em">FrontBuddy</span>
+        <span class="tag t-line">Design system v1.0</span>
+      </div>
+      <h1 style="margin: 0; font-size: 48px; line-height: 1.08; font-weight: 650; letter-spacing: -0.035em; max-width: 820px">Спокійний інтерфейс для рецепції, де термінове неможливо пропустити.</h1>
+      <p class="muted" style="margin: 0; font-size: 16px; max-width: 700px">Токени, типографіка та компоненти для веб-застосунку FrontBuddy. Компоненти відповідають PrimeNG (позначки <span class="mono">p-…</span>), тож дизайн переходить у код без перекладу.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 560px; flex: none">
+      <div class="card" style="padding: 16px"><p class="eyebrow">01</p><p class="h3" style="margin-top: 8px">Тихо за замовчуванням</p><p class="muted" style="margin: 4px 0 0; font-size: 13px">Нейтральні поверхні, колір лише там, де є сенс.</p></div>
+      <div class="card" style="padding: 16px"><p class="eyebrow" style="color: var(--urgent-fg)">02</p><p class="h3" style="margin-top: 8px">Термінове — гучно</p><p class="muted" style="margin: 4px 0 0; font-size: 13px">Червоний з пульсом лише для «Терміново».</p></div>
+      <div class="card" style="padding: 16px"><p class="eyebrow">03</p><p class="h3" style="margin-top: 8px">Щільно, де працюють</p><p class="muted" style="margin: 4px 0 0; font-size: 13px">Списки по 14px, налаштування — просторі.</p></div>
+    </div>
+  </header>
+
+  <!-- COLORS -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Foundations</p><h2 class="h1" style="margin-top: 8px">Кольори</h2><p class="muted" style="margin: 8px 0 0">Світла тема першочергова. Темна — для вечірніх змін. Кнопки використовують <span class="mono">primary-strong</span> для контрасту AA з білим текстом.</p></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="h2">Light</span><span class="ds-cap">body · default</span></div>
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <p class="eyebrow">{{g.name}}</p>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{g.light}}" as="s" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <div style="height: 48px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(16,24,32,.08); background: {{s.hex}}"></div>
+                  <div style="font-size: 12px; font-weight: 500">{{s.name}}</div>
+                  <div class="ds-cap">{{s.tok}} · {{s.hex}}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="fb fb-dark ds-box" style="display: flex; flex-direction: column; gap: 20px; background: var(--bg)">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="h2">Dark</span><span class="ds-cap">.fb-dark</span></div>
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <p class="eyebrow">{{g.name}}</p>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{g.dark}}" as="s" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <div style="height: 48px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); background: {{s.hex}}"></div>
+                  <div style="font-size: 12px; font-weight: 500">{{s.name}}</div>
+                  <div class="ds-cap">{{s.tok}} · {{s.hex}}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Foundations</p><h2 class="h1" style="margin-top: 8px">Типографіка</h2><p class="muted" style="margin: 8px 0 0">Inter з повною кирилицею. Табличні цифри для цін, часу й дат. Українські рядки на 20–30% довші — заголовки переносяться, кнопки не обрізаються.</p></div>
+    <div class="ds-box" style="padding: 8px 24px">
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border)"><span class="ds-cap">Display · 40/44 · 650</span><span style="font-size: 40px; line-height: 1.1; font-weight: 650; letter-spacing: -0.03em">Добрий ранок, Ірино</span><span class="ds-cap">Sign in, success</span></div>
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border)"><span class="ds-cap">H1 · 24/30 · 650</span><span class="h1">Вхідні запити на запис</span><span class="ds-cap">Page title</span></div>
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border)"><span class="ds-cap">H2 · 16/22 · 600</span><span class="h2">Бажані часові вікна</span><span class="ds-cap">Section header</span></div>
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border)"><span class="ds-cap">H3 · 14/20 · 600</span><span class="h3">Андрій · Повторний пацієнт</span><span class="ds-cap">List title</span></div>
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border)"><span class="ds-cap">Body · 14/20 · 400</span><span>Хочу планово перевіритись, минулого разу був у лікаря Коваленка.</span><span class="ds-cap">Lists, forms</span></div>
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border)"><span class="ds-cap">Small · 13/18 · 400</span><span class="muted" style="font-size: 13px">Пацієнт отримає це повідомлення в Telegram</span><span class="ds-cap">Help, meta</span></div>
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border)"><span class="ds-cap">Eyebrow · 11.5 · caps</span><span class="eyebrow">Джерела відповіді</span><span class="ds-cap">Panel labels</span></div>
+      <div style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 24px; align-items: baseline; padding: 18px 0"><span class="ds-cap">Numerals · tnum</span><span class="num" style="font-size: 20px; font-weight: 600">1 200 ₴ · від 1 500 ₴ · 09:30–12:00 · 27.10.2026</span><span class="ds-cap">Prices, times</span></div>
+    </div>
+  </section>
+
+  <!-- SPACING -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Foundations</p><h2 class="h1" style="margin-top: 8px">Відступи, радіуси, тіні</h2><p class="muted" style="margin: 8px 0 0">Сітка 4 px. Щільні списки — 12/16, налаштування — 24/32. Скло лише на верхній панелі та плаваючих панелях дій.</p></div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 10px">
+        <p class="eyebrow">Spacing</p>
+        <sc-for list="{{spaces}}" as="sp" hint-placeholder-count="10">
+          <div style="display: flex; align-items: center; gap: 12px"><span class="ds-cap" style="width: 52px">{{sp.n}}</span><span style="height: 10px; border-radius: 3px; background: var(--primary); opacity: .8; width: {{sp.px}}"></span></div>
+        </sc-for>
+      </div>
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 16px">
+        <p class="eyebrow">Radius</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border: 1.5px solid var(--primary); background: var(--tint); border-radius: 8px"></div><span class="ds-cap">8 · chips, sm</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border: 1.5px solid var(--primary); background: var(--tint); border-radius: 10px"></div><span class="ds-cap">10 · inputs</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border: 1.5px solid var(--primary); background: var(--tint); border-radius: 12px"></div><span class="ds-cap">12 · buttons lg</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border: 1.5px solid var(--primary); background: var(--tint); border-radius: 14px"></div><span class="ds-cap">14 · cards</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border: 1.5px solid var(--primary); background: var(--tint); border-radius: 18px"></div><span class="ds-cap">18 · dialogs</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border: 1.5px solid var(--primary); background: var(--tint); border-radius: 999px"></div><span class="ds-cap">pill · tags</span></div>
+        </div>
+      </div>
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 16px; background: linear-gradient(135deg, #E6F6F3, #EAF2FE)">
+        <p class="eyebrow">Elevation</p>
+        <div style="height: 48px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; align-items: center; padding: 0 14px" class="ds-cap">shadow-sm · cards, rows</div>
+        <div style="height: 48px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; align-items: center; padding: 0 14px" class="ds-cap">shadow · menus</div>
+        <div style="height: 48px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-pop); display: flex; align-items: center; padding: 0 14px" class="ds-cap">shadow-pop · drawers, dialogs</div>
+        <div style="height: 48px; border-radius: 12px; background: rgba(255,255,255,.62); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(255,255,255,.8); display: flex; align-items: center; padding: 0 14px" class="ds-cap">glass · top bar, action dock</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Components</p><h2 class="h1" style="margin-top: 8px">Кнопки</h2><p class="muted" style="margin: 8px 0 0">Одна основна дія на екран. Деструктивні — завжди з підтвердженням. <span class="mono">p-button</span></p></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Підтвердити</button><button class="btn btn-secondary">Запропонувати інший час</button><button class="btn btn-ghost">Скасувати</button><button class="btn btn-danger">Відхилити</button></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="btn btn-primary" disabled>Запустити бота</button><button class="btn btn-secondary" disabled>Перевірити</button><button class="btn btn-danger-solid"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Видалити дані</button></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="btn btn-primary btn-lg">Перейти в Live</button><button class="btn btn-primary">Medium · 36</button><button class="btn btn-secondary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Small · 30</button></div>
+        <span class="ds-cap">primary · secondary · ghost · danger · disabled · lg 46 / md 36 / sm 30</span>
+      </div>
+      <div class="fb fb-dark ds-box" style="display: flex; flex-direction: column; gap: 18px; background: var(--bg)">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Підтвердити</button><button class="btn btn-secondary">Запропонувати інший час</button><button class="btn btn-ghost">Скасувати</button><button class="btn btn-danger">Відхилити</button></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="ibtn" aria-label="Пошук" style="border-color: var(--border-strong)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="ibtn" aria-label="Сповіщення" style="border-color: var(--border-strong)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button class="ibtn" aria-label="Ще" style="border-color: var(--border-strong)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button><span class="ds-cap">icon buttons · 36 · aria-label</span></div>
+        <span class="ds-cap">dark · primary flips to #27B8A5 with dark ink</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INPUTS -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Components</p><h2 class="h1" style="margin-top: 8px">Поля, вибір, дата й час</h2><p class="muted" style="margin: 8px 0 0">Мітки завжди над полем. Помилки — під полем, людською мовою. <span class="mono">p-inputText · p-select · p-datepicker · p-chips · p-toggleswitch</span></p></div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start">
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 18px">
+        <div><label class="label" for="ds1">Назва клініки</label><input id="ds1" class="input" value="Стоматологія Посмішка"></div>
+        <div><label class="label" for="ds2">Телефон</label><input id="ds2" class="input focus num" value="+380 352 52 14 70"><p class="help">Фокус · кільце 3 px mint</p></div>
+        <div><label class="label" for="ds3">Токен бота</label><input id="ds3" class="input mono" value="7712:AAH-xk3…" style="border-color: var(--red)"><p class="help" style="color: var(--red-fg)">Токен не пройшов перевірку. Скопіюйте його з @BotFather ще раз.</p></div>
+        <div><label class="label" for="ds4">Пошук</label><div class="input"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="ds4" placeholder="Пацієнт, телефон, №" style="border: 0; outline: 0; background: none; flex: 1; min-width: 0"></div></div>
+      </div>
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 18px">
+        <div><span class="label">Лікар</span>
+          <button class="input" style="justify-content: space-between; cursor: pointer; border-color: var(--primary); box-shadow: 0 0 0 3px var(--tint)"><span style="display: flex; align-items: center; gap: 8px"><span class="ava" style="width: 22px; height: 22px; font-size: 10px; background: var(--tint); color: var(--primary-strong)">ОК</span>Д-р Олег Коваленко</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="pop" style="margin-top: 6px; padding: 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; background: var(--tint); color: var(--primary-strong); font-weight: 500">Д-р Олег Коваленко<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div style="padding: 8px 10px; border-radius: 8px">Д-р Анна Шевчук <span class="muted" style="font-size: 12px">· ортодонт</span></div>
+            <div style="padding: 8px 10px; border-radius: 8px">Д-р Мирослав Бондар <span class="muted" style="font-size: 12px">· хірург</span></div>
+          </div>
+        </div>
+        <div><span class="label">Синоніми</span><div class="input" style="flex-wrap: wrap; padding: 6px; gap: 6px"><span class="chip">чистка зубів<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="chip">гігієна<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="chip">Air Flow<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="muted" style="font-size: 13px; padding: 0 4px">Додати…</span></div></div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; justify-content: space-between"><span>Лікар активний</span><button class="sw on" aria-label="Лікар активний" aria-pressed="true"></button></div>
+          <div style="display: flex; align-items: center; justify-content: space-between"><span>Приймає дітей</span><button class="sw" aria-label="Приймає дітей" aria-pressed="false"></button></div>
+          <label style="display: flex; align-items: center; gap: 10px"><span class="check on"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Українська (uk)</label>
+          <label style="display: flex; align-items: center; gap: 10px"><span class="check"></span>Русский (ru)</label>
+        </div>
+      </div>
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 14px">
+        <span class="label" style="margin: 0">Дата й час прийому</span>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 8px"><div class="input num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Ср, 28.10.2026</div><div class="input num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>17:30</div></div>
+        <div class="pop" style="padding: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span class="h3">Жовтень 2026</span><span style="display: flex; gap: 2px"><button class="ibtn" style="width: 28px; height: 28px" aria-label="Попередній місяць"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="ibtn" style="width: 28px; height: 28px" aria-label="Наступний місяць"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
+          <div class="num" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; font-size: 12px">
+            <span class="muted">Пн</span><span class="muted">Вт</span><span class="muted">Ср</span><span class="muted">Чт</span><span class="muted">Пт</span><span class="muted">Сб</span><span class="muted">Нд</span>
+            <sc-for list="{{cal}}" as="d" hint-placeholder-count="35"><span style="height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 8px; {{d.st}}">{{d.n}}</span></sc-for>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border)"><span class="fchip" style="height: 28px">16:30</span><span class="fchip" style="height: 28px">17:00</span><span class="fchip on num" style="height: 28px">17:30</span><span class="fchip" style="height: 28px">18:00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAGS -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Components</p><h2 class="h1" style="margin-top: 8px">Статуси й мітки</h2><p class="muted" style="margin: 8px 0 0">Пігулки з крапкою. Колір + текст, ніколи лише колір. <span class="mono">p-tag · p-chip</span></p></div>
+    <div class="ds-box" style="display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; flex-direction: column; gap: 10px"><p class="eyebrow">Статус запису</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tag t-new"><span class="dot"></span>Новий</span><span class="tag t-ok"><span class="dot"></span>Підтверджено</span><span class="tag t-alt"><span class="dot"></span>Запропоновано інший час</span><span class="tag t-dec"><span class="dot"></span>Відхилено</span><span class="tag t-can"><span class="dot"></span>Скасовано</span></div></div>
+      <div style="display: flex; flex-direction: column; gap: 10px"><p class="eyebrow">Увага</p><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="tag t-human"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Потрібна людина</span><span class="tag t-urgent"><span class="pulse"></span>Терміново</span><span class="tag t-teal"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>Бот</span><span class="tag t-line"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Персонал</span></div></div>
+      <div style="display: flex; flex-direction: column; gap: 10px"><p class="eyebrow">Стан бота</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tag t-alt"><span class="dot"></span>Тестовий режим</span><span class="tag t-ok"><span class="dot"></span>Live</span><span class="tag t-dec"><span class="dot"></span>Вебхук: помилка</span></div></div>
+      <div style="display: flex; flex-direction: column; gap: 10px"><p class="eyebrow">Метадані</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">Новий пацієнт</span><span class="chip">Повторний</span><span class="chip">Огляд</span><span class="chip">Чистка</span><span class="chip">Д-р Коваленко</span><span class="chip mono" style="font-size: 11px">uk</span><span class="chip mono" style="font-size: 11px">en</span></div></div>
+      <div style="display: flex; flex-direction: column; gap: 10px"><p class="eyebrow">Фільтри</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="fchip on">Потрібна людина <span class="cnt" style="background: var(--coral); color: #fff">3</span></button><button class="fchip"><span class="pulse"></span>Терміново <span class="cnt">1</span></button><button class="fchip">Веде бот <span class="cnt">12</span></button><button class="fchip">Веде персонал <span class="cnt">2</span></button><button class="fchip">Усі</button></div></div>
+    </div>
+  </section>
+
+  <!-- BUBBLES -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Components</p><h2 class="h1" style="margin-top: 8px">Повідомлення</h2><p class="muted" style="margin: 8px 0 0">Чотири автори, які не сплутати. Пацієнт ліворуч; бот і клініка праворуч, як у Telegram з боку клініки.</p></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+      <div class="ds-box" style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; align-items: flex-start"><div class="bub b-pat">Добрий день! Скільки коштує професійна чистка?</div><div class="bmeta num">Пацієнт · 09:41</div></div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end"><div class="bub b-ai"><span class="tag t-teal" style="height: 18px; padding: 0 6px; font-size: 10.5px; font-weight: 700; margin-right: 6px">AI</span>Професійна чистка коштує <span class="num">1 200 ₴</span> і триває близько 60 хвилин. Зібрати для вас запит на запис?</div><div class="bmeta num">Бот · 09:41 · 2 джерела</div></div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end"><div class="bub b-tpl"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11.5px; font-weight: 600; color: var(--primary-strong)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон</div>Якщо у вас сильний біль, набряк або висока температура — зателефонуйте нам: <span class="num">+380 352 52 14 70</span>. Якщо є загроза життю, телефонуйте <b>103</b>.</div><div class="bmeta">Надіслано дослівно, без AI</div></div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end"><div style="font-size: 11px; font-weight: 600; color: var(--text-2); margin-bottom: 4px">Команда клініки · Ірина</div><div class="bub b-staff">Олено, можемо прийняти вас сьогодні о <span class="num">15:30</span> у д-ра Коваленка. Підходить?</div><div class="bmeta num">Через Telegram · 09:52 · ✓✓</div></div>
+      </div>
+      <div class="fb fb-dark ds-box" style="display: flex; flex-direction: column; gap: 14px; background: var(--bg)">
+        <div style="display: flex; flex-direction: column; align-items: flex-start"><div class="bub b-pat">Добрий день! Скільки коштує професійна чистка?</div><div class="bmeta num">Пацієнт · 09:41</div></div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end"><div class="bub b-ai"><span class="tag t-teal" style="height: 18px; padding: 0 6px; font-size: 10.5px; font-weight: 700; margin-right: 6px">AI</span>Професійна чистка коштує <span class="num">1 200 ₴</span> і триває близько 60 хвилин.</div><div class="bmeta num">Бот · 09:41 · 2 джерела</div></div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end"><div class="bub b-tpl"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11.5px; font-weight: 600; color: var(--primary)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон</div>Якщо є загроза життю, телефонуйте <b>103</b>.</div><div class="bmeta">Надіслано дослівно, без AI</div></div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end"><div style="font-size: 11px; font-weight: 600; color: var(--text-2); margin-bottom: 4px">Команда клініки · Ірина</div><div class="bub b-staff">Можемо прийняти вас сьогодні о <span class="num">15:30</span>.</div><div class="bmeta num">Через Telegram · 09:52</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATTERNS -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Patterns</p><h2 class="h1" style="margin-top: 8px">Рядки, панелі, діалоги</h2><p class="muted" style="margin: 8px 0 0"><span class="mono">p-table · p-drawer · p-dialog · p-toast · p-fileupload · p-stepper</span></p></div>
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <div class="card" style="overflow: hidden">
+            <table class="tbl"><thead><tr><th>Послуга</th><th>Категорія</th><th style="text-align: right">Ціна</th><th></th></tr></thead>
+            <tbody><tr><td><div style="font-weight: 500">Професійна чистка</div><div style="display: flex; gap: 4px; margin-top: 4px"><span class="chip" style="height: 20px; font-size: 11px">гігієна</span><span class="chip" style="height: 20px; font-size: 11px">Air Flow</span></div></td><td><span class="chip">Чистка</span></td><td class="num" style="text-align: right; font-weight: 500">1 200 ₴</td><td style="text-align: right"><button class="ibtn" aria-label="Редагувати"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></td></tr></tbody></table>
+            <div class="ds-cap" style="padding: 8px 16px">table row · 56 · hover surface-2</div>
+          </div>
+          <div class="card" style="padding: 4px">
+            <div style="display: flex; gap: 12px; padding: 12px; border-radius: 10px; background: var(--tint); box-shadow: inset 3px 0 0 var(--primary)">
+              <span class="ava" style="background: #DCEBFF; color: #1C5BC2">А</span>
+              <div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 8px"><span class="h3">Андрій <span class="chip" style="height: 20px; font-size: 11px; margin-left: 4px">Повторний</span></span><span class="muted num" style="font-size: 12px">12 хв</span></div><div style="display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap"><span class="chip">Огляд</span><span class="chip num">Ср 28.10 · після 17:00</span><span class="chip num">+2</span></div></div>
+            </div>
+            <div class="ds-cap" style="padding: 6px 12px">list row · selected · mint + 3 px rail</div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <div class="pop" style="padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start"><span class="ava" style="width: 28px; height: 28px; background: var(--blue-bg); color: var(--blue-fg)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div style="flex: 1"><div class="h3">Новий запит від Олени</div><div class="muted" style="font-size: 13px">Чистка · Пн 26.10, 09:00–12:00</div></div><button class="ibtn" style="width: 24px; height: 24px" aria-label="Закрити"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+            <div class="pop" style="padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; box-shadow: var(--shadow-pop), inset 3px 0 0 var(--coral)"><span class="ava" style="width: 28px; height: 28px; background: var(--coral-bg); color: var(--coral-fg)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><div style="flex: 1"><div class="h3">Розмова потребує людини</div><div class="muted" style="font-size: 13px">Андрій · клінічне питання</div></div></div>
+          </div>
+          <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; align-items: center; gap: 12px"><span style="width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M20 6 9 17l-5-5"/></svg></span><span style="flex: 1; font-weight: 500">Години роботи</span><span class="muted" style="font-size: 13px">Пн–Сб заповнено</span></div>
+            <div style="display: flex; align-items: center; gap: 12px"><span style="width: 22px; height: 22px; border-radius: 50%; background: var(--amber-bg); color: var(--amber-fg); display: flex; align-items: center; justify-content: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16h.01"/></svg></span><span style="flex: 1; font-weight: 500">Лікарі</span><a href="#">Додати</a></div>
+            <div style="display: flex; align-items: center; gap: 12px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--border-strong)"></span><span style="flex: 1; font-weight: 500" class="muted">Токен бота</span><span class="muted" style="font-size: 13px">Обовʼязково</span></div>
+            <span class="ds-cap">checklist item · done / optional warning / required pending</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <div class="pop" style="padding: 0; overflow: hidden">
+            <div style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border)"><span class="h2">Підтвердити запис</span><button class="ibtn" style="width: 28px; height: 28px" aria-label="Закрити"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+            <div style="padding: 20px; display: flex; flex-direction: column; gap: 10px"><p class="muted" style="margin: 0">Dialog · radius 18 · header / body / footer. Ширина 560 (форма) або 720 (з превʼю).</p><div class="sk" style="height: 12px; width: 80%"></div><div class="sk" style="height: 12px; width: 60%"></div></div>
+            <div style="padding: 14px 20px; display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-2); border-top: 1px solid var(--border)"><button class="btn btn-ghost">Скасувати</button><button class="btn btn-primary">Підтвердити й надіслати</button></div>
+          </div>
+          <div class="pop" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; justify-content: space-between"><span class="eyebrow">Side panel</span><span class="ds-cap">p-drawer · 400</span></div>
+            <div style="display: flex; gap: 12px; align-items: center"><span class="ava" style="width: 40px; height: 40px; background: #DCEBFF; color: #1C5BC2">А</span><div><div class="h2">Андрій</div><div class="muted num" style="font-size: 13px">+380 67 412 58 93</div></div><button class="btn btn-secondary btn-sm" style="margin-left: auto"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Копіювати</button></div>
+            <hr class="divider">
+            <div style="display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 13px"><span class="muted">Причина</span><span>Огляд</span><span class="muted">Лікар</span><span>Будь-який</span><span class="muted">Мова</span><span>Українська</span></div>
+          </div>
+          <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <span class="eyebrow">Stepper</span>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 22px; height: 22px; border-radius: 50%; background: var(--primary-strong); color: #fff; display: flex; align-items: center; justify-content: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M20 6 9 17l-5-5"/></svg></span>Файл</span>
+              <span style="flex: 1; height: 1.5px; background: var(--primary)"></span>
+              <span style="display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary-strong); display: flex; align-items: center; justify-content: center; font-size: 11px">2</span>Колонки</span>
+              <span style="flex: 1; height: 1.5px; background: var(--border-strong)"></span>
+              <span class="muted" style="display: flex; align-items: center; gap: 6px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 11px">3</span>Перевірка</span>
+            </div>
+          </div>
+          <div style="border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--surface); text-align: center">
+            <span class="ava" style="background: var(--tint); color: var(--primary-strong)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+            <span style="font-weight: 500">Перетягніть файли або <a href="#">оберіть</a></span>
+            <span class="muted" style="font-size: 12px">PDF, DOCX, TXT · до 10 МБ · <span class="num">18/50</span> файлів</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICONS -->
+  <section class="ds-sec">
+    <div><p class="eyebrow">Foundations</p><h2 class="h1" style="margin-top: 8px">Іконки</h2><p class="muted" style="margin: 8px 0 0">Контурні, 24-сітка, штрих 1.75, малюються 16/14 px. Набір сумісний з Lucide / PrimeIcons.</p></div>
+    <div class="ds-box" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="ds-cap">inbox</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="ds-cap">chat</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="ds-cap">knowledge</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="ds-cap">telegram</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="ds-cap">languages</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="ds-cap">staff</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg><span class="ds-cap">bot</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg><span class="ds-cap">take over</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="ds-cap">template</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg><span class="ds-cap">urgent</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="ds-cap">calendar</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="ds-cap">clock</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ds-cap">phone</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="ds-cap">copy</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span class="ds-cap">upload</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span class="ds-cap">document</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><span class="ds-cap">sources</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span class="ds-cap">privacy</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span class="ds-cap">qr</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0"><svg class="i" style="width: 22px; height: 22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="ds-cap">address</span></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const groups = [
+      { name: 'Нейтральні', light: [
+        { name: 'Background', tok: '--bg', hex: '#F7F9FA' }, { name: 'Surface', tok: '--surface', hex: '#FFFFFF' },
+        { name: 'Surface 2', tok: '--surface-2', hex: '#F3F6F8' }, { name: 'Border', tok: '--border', hex: '#E5EAEF' },
+        { name: 'Border strong', tok: '--border-strong', hex: '#D4DBE2' }, { name: 'Text', tok: '--text', hex: '#17212B' },
+        { name: 'Text muted', tok: '--text-2', hex: '#5F6B79' }, { name: 'Clinic bubble', tok: '--b-staff', hex: '#1F2B37' } ],
+        dark: [
+        { name: 'Background', tok: '--bg', hex: '#0B1116' }, { name: 'Surface', tok: '--surface', hex: '#111920' },
+        { name: 'Surface 2', tok: '--surface-2', hex: '#162029' }, { name: 'Border', tok: '--border', hex: '#202C37' },
+        { name: 'Border strong', tok: '--border-strong', hex: '#2C3A47' }, { name: 'Text', tok: '--text', hex: '#E6EDF2' },
+        { name: 'Text muted', tok: '--text-2', hex: '#9DABB8' }, { name: 'Clinic bubble', tok: '--b-staff', hex: '#DDE6EC' } ] },
+      { name: 'Бренд', light: [
+        { name: 'Primary', tok: '--primary', hex: '#0E9F8E' }, { name: 'Primary strong', tok: '--primary-strong', hex: '#0A7D6F' },
+        { name: 'Mint · selected', tok: '--tint', hex: '#E6F6F3' }, { name: 'Mint 2', tok: '--tint-2', hex: '#C9EBE4' } ],
+        dark: [
+        { name: 'Primary', tok: '--primary', hex: '#2EC4B0' }, { name: 'Primary strong', tok: '--primary-strong', hex: '#27B8A5' },
+        { name: 'Mint · selected', tok: '--tint', hex: '#13302E' }, { name: 'Mint 2', tok: '--tint-2', hex: '#1A4943' } ] },
+      { name: 'Статуси й увага', light: [
+        { name: 'Новий', tok: '--blue', hex: '#2F7BEA' }, { name: 'Підтверджено', tok: '--green', hex: '#2E9E57' },
+        { name: 'Інший час', tok: '--amber', hex: '#E39B17' }, { name: 'Відхилено', tok: '--red', hex: '#C9524B' },
+        { name: 'Скасовано', tok: '--gray', hex: '#9AA4AE' }, { name: 'Потрібна людина', tok: '--coral', hex: '#F2754E' },
+        { name: 'Терміново', tok: '--urgent', hex: '#DC2626' }, { name: 'Пацієнт bubble', tok: '--b-patient', hex: '#F0F3F6' } ],
+        dark: [
+        { name: 'Новий', tok: '--blue', hex: '#5B9BFF' }, { name: 'Підтверджено', tok: '--green', hex: '#4CC481' },
+        { name: 'Інший час', tok: '--amber', hex: '#F0AA32' }, { name: 'Відхилено', tok: '--red', hex: '#E6645C' },
+        { name: 'Скасовано', tok: '--gray', hex: '#7D8A97' }, { name: 'Потрібна людина', tok: '--coral', hex: '#FF805A' },
+        { name: 'Терміново', tok: '--urgent', hex: '#E53E3E' }, { name: 'Пацієнт bubble', tok: '--b-patient', hex: '#1A252F' } ] }
+    ];
+    const spaces = [4, 8, 12, 16, 20, 24, 32, 40, 48, 64].map((n) => ({ n: n + ' px', px: (n * 3) + 'px' }));
+    const cal = [];
+    for (let i = 0; i < 3; i++) cal.push({ n: '', st: '' });
+    for (let d = 1; d <= 31; d++) {
+      let st = '';
+      if (d === 28) st = 'background: var(--primary-strong); color: #fff; font-weight: 600;';
+      else if (d === 22) st = 'box-shadow: inset 0 0 0 1px var(--primary); color: var(--primary-strong); font-weight: 600;';
+      else if (d < 22) st = 'color: var(--text-3);';
+      else if ((d + 3) % 7 === 0) st = 'color: var(--text-3); text-decoration: line-through;';
+      cal.push({ n: String(d), st });
+    }
+    return { groups, spaces, cal };
+  }
+}
+</script>
+</body>
+</html>

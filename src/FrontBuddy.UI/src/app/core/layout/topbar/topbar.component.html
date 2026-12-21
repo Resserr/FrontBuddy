@@ -1,0 +1,103 @@
+<header class="tb flex min-h-[60px] flex-wrap items-center gap-2.5 px-6 py-2.5">
+  <div class="tb-search">
+    <label for="global-search" class="sr-only">{{ 'shell.topbar.search' | transloco }}</label>
+    <p-iconfield>
+      <p-inputicon>
+        <svg lucideSearch></svg>
+      </p-inputicon>
+      <input
+        pInputText
+        id="global-search"
+        type="search"
+        class="w-full"
+        [placeholder]="'shell.topbar.search' | transloco"
+      />
+    </p-iconfield>
+  </div>
+
+  <div class="flex-1"></div>
+
+  <span class="tb-conn flex items-center gap-2 px-1.5" role="status" data-testid="connection">
+    <span class="tb-conn-dot" [class]="'tb-conn-' + state.connection()" aria-hidden="true"></span>
+    {{ 'shell.conn.' + state.connection() | transloco }}
+  </span>
+
+  <a class="tb-pill-link" routerLink="/settings/telegram" data-testid="bot-mode">
+    @if (state.botMode() === 'test') {
+      <p-tag severity="warn" [value]="'shell.bot.testPill' | transloco">
+        <span class="tb-dot" aria-hidden="true"></span>
+      </p-tag>
+    } @else {
+      <p-tag severity="success" [value]="'shell.bot.livePill' | transloco">
+        <span class="tb-dot" aria-hidden="true"></span>
+      </p-tag>
+    }
+  </a>
+
+  <span id="ui-lang-label" class="sr-only">{{ 'shell.topbar.langLabel' | transloco }}</span>
+  <p-selectbutton
+    size="small"
+    ariaLabelledBy="ui-lang-label"
+    [options]="languageOptions"
+    optionLabel="label"
+    optionValue="value"
+    [allowEmpty]="false"
+    [ngModel]="language.lang()"
+    (ngModelChange)="setLanguage($event)"
+    data-testid="ui-lang"
+  />
+
+  @if (state.notificationCount() > 0) {
+    <p-overlaybadge [value]="state.notificationCount()" severity="danger" badgeSize="small">
+      <button
+        pButton
+        type="button"
+        [text]="true"
+        severity="secondary"
+        [iconOnly]="true"
+        [attr.aria-label]="
+          'shell.topbar.bellCount' | transloco: { count: state.notificationCount() }
+        "
+        data-testid="bell"
+      >
+        <svg lucideBell [size]="18"></svg>
+      </button>
+    </p-overlaybadge>
+  } @else {
+    <button
+      pButton
+      type="button"
+      [text]="true"
+      severity="secondary"
+      [iconOnly]="true"
+      [attr.aria-label]="'shell.topbar.bell' | transloco"
+      data-testid="bell"
+    >
+      <svg lucideBell [size]="18"></svg>
+    </button>
+  }
+
+  @if (state.user(); as user) {
+    <button
+      pButton
+      type="button"
+      [text]="true"
+      severity="secondary"
+      class="tb-account"
+      aria-haspopup="menu"
+      (click)="accountPopup.toggle($event)"
+      data-testid="account"
+    >
+      <span class="tb-avatar" aria-hidden="true">{{ user.initials }}</span>
+      <span class="flex flex-col text-left leading-[1.2]">
+        <span class="tb-user">{{ user.name }}</span>
+        @if (state.roleKey(); as roleKey) {
+          <span class="tb-role">{{ roleKey | transloco }}</span>
+        }
+      </span>
+      <span class="sr-only">{{ 'shell.topbar.account' | transloco }}</span>
+      <svg lucideChevronDown [size]="14" class="tb-muted"></svg>
+    </button>
+    <p-menu #accountPopup [model]="accountMenu()" [popup]="true" appendTo="body" />
+  }
+</header>

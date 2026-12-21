@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Перевірка документа</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-fg:#A13A34;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow:0 1px 2px rgba(16,24,32,.04),0 10px 24px -10px rgba(16,24,32,.16)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong)}
+.btn-ghost{color:var(--text-2)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.frag{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.frag-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:12px}
+.frag-b{padding:12px 14px;font-size:14px;line-height:1.6}
+.paper{background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(16,24,32,.12),0 12px 32px -12px rgba(16,24,32,.2);padding:48px 52px;font-family:Georgia,'Times New Roman',serif;color:#2A333C;font-size:13px;line-height:1.7}
+.hl{background:rgba(14,159,142,.14);box-shadow:0 0 0 2px rgba(14,159,142,.14);border-radius:2px}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 28px; background: var(--surface); border-bottom: 1px solid var(--border)">
+      <a href="KnowledgeDocs.dc.html" class="ibtn" aria-label="Назад до документів"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <div style="flex: 1; min-width: 240px"><div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 18px; font-weight: 650">Памʼятка_після_видалення.pdf</h1><span class="tag" style="background: var(--amber-bg); color: var(--amber-fg)"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>Потрібна перевірка</span></div><div class="muted" style="font-size: 12.5px">3 сторінки · 4 фрагменти · бот почне використовувати документ після схвалення</div></div>
+      <button class="btn btn-ghost">Відхилити</button>
+      <button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.2"><path d="M20 6 9 17l-5-5"/></svg>Схвалити й проіндексувати</button>
+    </div>
+    <div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 0">
+      <section aria-label="Оригінал файлу" style="flex: 1 1 460px; min-width: 0; background: #E9EDF1; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px" class="muted"><span>Оригінал</span><span style="flex: 1"></span><button class="ibtn" aria-label="Зменшити"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="num">100%</span><button class="ibtn" aria-label="Збільшити"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="num">Стор. 1 / 3</span></div>
+        <div class="paper">
+          <div style="font-family: Inter, sans-serif; font-size: 10px; letter-spacing: .1em; color: #0A7D6F; font-weight: 700; margin-bottom: 18px">СТОМАТОЛОГІЯ ПОСМІШКА · ТЕРНОПІЛЬ</div>
+          <div style="font-size: 20px; font-weight: 700; margin-bottom: 14px; color: #17212B">Памʼятка пацієнту після видалення зуба</div>
+          <p style="margin: 0 0 10px"><span class="hl">Не їжте 2 години після процедури. Протягом першої доби уникайте гарячої, гострої та твердої їжі.</span></p>
+          <p style="margin: 0 0 10px">Не полощіть рот активно в перший день, не пийте через трубочку, не паліть щонайменше 48 годин.</p>
+          <p style="margin: 0 0 10px">Прикладайте холод до щоки по 10–15 хвилин з перервами в перші 6 годин.</p>
+          <p style="margin: 0 0 10px">Знеболювальні приймайте лише ті, які призначив лікар, у вказаному дозуванні.</p>
+          <p style="margin: 0">Негайно зверніться до клініки, якщо кровотеча не зупиняється понад 1 годину, зʼявився набряк, що збільшується, або температура вище 38 °C.</p>
+          <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 8px; opacity: .5"><span style="height: 7px; width: 90%; background: #D4DBE2; border-radius: 3px"></span><span style="height: 7px; width: 76%; background: #D4DBE2; border-radius: 3px"></span><span style="height: 7px; width: 82%; background: #D4DBE2; border-radius: 3px"></span></div>
+        </div>
+      </section>
+      <section aria-label="Витягнутий текст" style="flex: 1 1 460px; min-width: 0; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; background: var(--bg)">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px" class="muted"><span>Витягнутий текст</span><span style="flex: 1"></span><span>Редагуйте, якщо щось розпізнано неправильно</span></div>
+        <div class="frag" style="border-color: var(--primary); box-shadow: 0 0 0 3px var(--tint)">
+          <div class="frag-h"><span class="mono" style="color: var(--primary-strong); font-weight: 500">doc-0214 · #1</span><span class="muted">стор. 1</span><span style="flex: 1"></span><button class="ibtn" style="width: 24px; height: 24px" aria-label="Редагувати фрагмент"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+          <div class="frag-b">Не їжте 2 години після процедури. Протягом першої доби уникайте гарячої, гострої та твердої їжі.</div>
+        </div>
+        <div class="frag"><div class="frag-h"><span class="mono">doc-0214 · #2</span><span class="muted">стор. 1</span></div><div class="frag-b">Не полощіть рот активно в перший день, не пийте через трубочку, не паліть щонайменше 48 годин. Прикладайте холод до щоки по 10–15 хвилин з перервами в перші 6 годин.</div></div>
+        <div class="frag" style="border-color: rgba(227,155,23,.5)">
+          <div class="frag-h" style="background: var(--amber-bg)"><span class="mono">doc-0214 · #3</span><span class="muted">стор. 1</span><span style="flex: 1"></span><span style="color: var(--amber-fg); font-weight: 600; display: flex; align-items: center; gap: 6px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg>Про ліки</span></div>
+          <div class="frag-b">Знеболювальні приймайте лише ті, які призначив лікар, у вказаному дозуванні.<div style="margin-top: 8px; font-size: 12.5px; color: var(--amber-fg)">Бот не радить щодо ліків: питання про препарати все одно передаються людині.</div></div>
+        </div>
+        <div class="frag"><div class="frag-h"><span class="mono">doc-0214 · #4</span><span class="muted">стор. 1</span><span style="flex: 1"></span><span style="color: var(--red-fg); font-weight: 600">Термінові симптоми</span></div><div class="frag-b">Негайно зверніться до клініки, якщо кровотеча не зупиняється понад 1 годину, зʼявився набряк, що збільшується, або температура вище <span class="num">38 °C</span>.</div></div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

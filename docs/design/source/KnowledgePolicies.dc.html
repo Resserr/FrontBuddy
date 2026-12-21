@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · Політики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--shadow-sm:0 1px 2px rgba(16,24,32,.05)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-ghost{color:var(--text-2)}
+.tb{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;border:0;background:none;color:var(--text-2);cursor:pointer;font-weight:600;font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.pt{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:0;background:none;text-align:left;cursor:pointer;color:var(--text-2);font-weight:500}
+.pt.on{background:var(--tint);color:var(--primary-strong)}
+.pt .st{margin-left:auto;width:7px;height:7px;border-radius:50%}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab on" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <nav aria-label="Теми політик" class="card" style="flex: 0 1 240px; min-width: 200px; padding: 8px; display: flex; flex-direction: column; gap: 2px">
+          <button class="pt on">Скасування й перенесення<span class="st" style="background: var(--green)"></span></button>
+          <button class="pt">Оплата<span class="st" style="background: var(--green)"></span></button>
+          <button class="pt">Діти<span class="st" style="background: var(--green)"></span></button>
+          <button class="pt">Паркування<span class="st" style="background: var(--green)"></span></button>
+          <button class="pt">Гарантія<span class="st" style="background: var(--border-strong)"></span></button>
+          <button class="pt" style="color: var(--primary-strong)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Нова тема</button>
+        </nav>
+        <section class="card" style="flex: 1 1 460px; min-width: 0; overflow: hidden">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border)"><h2 style="margin: 0; font-size: 16px; font-weight: 600; flex: 1">Скасування й перенесення</h2><span class="muted" style="font-size: 12.5px">Оновлено 18 жовтня · Наталія Г.</span></div>
+          <div role="toolbar" aria-label="Форматування" style="display: flex; gap: 2px; padding: 6px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2)">
+            <button class="tb" aria-label="Жирний">B</button><button class="tb" aria-label="Курсив" style="font-style: italic; font-family: Georgia, serif">I</button>
+            <span style="width: 1px; background: var(--border-strong); margin: 6px 4px"></span>
+            <button class="tb" aria-label="Маркований список"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+            <button class="tb" aria-label="Посилання"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+          </div>
+          <div style="padding: 20px 22px; font-size: 14.5px; line-height: 1.65; min-height: 300px">
+            <p style="margin: 0 0 12px">Перенести або скасувати візит можна <b>безкоштовно не пізніше ніж за 24 години</b> — просто напишіть боту в Telegram або зателефонуйте.</p>
+            <ul style="margin: 0 0 12px; padding-left: 20px">
+              <li>Якщо скасовуєте пізніше ніж за 24 години двічі поспіль, наступний запис потребує передоплати <span class="num">300 ₴</span>.</li>
+              <li>Якщо запізнюєтесь більше ніж на 15 хвилин, візит можуть перенести.</li>
+              <li>Клініка може перенести прийом через хворобу лікаря — ми повідомимо щонайменше за 12 годин.</li>
+            </ul>
+            <p style="margin: 0; color: var(--text-2)">Передоплату повертаємо повністю при скасуванні вчасно.</p>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; background: var(--surface-2); border-top: 1px solid var(--border)"><span class="muted" style="font-size: 12.5px; margin-right: auto; align-self: center"><span class="num">612</span> / 2 000 символів</span><button class="btn btn-ghost btn-sm">Скасувати зміни</button><button class="btn btn-primary btn-sm">Зберегти</button></div>
+        </section>
+        <aside class="card" style="flex: 1 1 260px; max-width: 320px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <p class="eyebrow">Перевірка: як відповість бот</p>
+          <div style="border-radius: 14px; background: #E9EFF3; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+            <div style="align-self: flex-end; max-width: 85%; background: #DDF3D8; padding: 8px 11px; border-radius: 14px; border-bottom-right-radius: 4px; font-size: 13px">Можна перенести запис на завтра? Він сьогодні о 18:00</div>
+            <div style="align-self: flex-start; max-width: 92%; background: #fff; padding: 9px 12px; border-radius: 14px; border-bottom-left-radius: 4px; font-size: 13px; line-height: 1.45"><b style="font-size: 10px; color: var(--primary-strong); margin-right: 4px">AI</b>Безкоштовно перенести можна не пізніше ніж за 24 години. До вашого візиту менше доби, тому я передам запит адміністратору — вам напишуть тут.</div>
+          </div>
+          <div style="padding: 10px 12px; border-radius: 10px; background: var(--amber-bg); color: var(--amber-fg); font-size: 12.5px">Тема «Гарантія» порожня — бот відповідатиме, що уточнить у команди.</div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+@FrontBuddy.Api_HostAddress = http://localhost:5028
+
+# Tokens come from `dotnet user-jwts` (signing key in your user secrets, Development only).
+# Paste each command's output into the variable below it; tokens expire after 3 months.
+# Seeded identity: src/FrontBuddy.Infrastructure/Persistence/Seeding/DevSeedData.cs
+
+# dotnet user-jwts create --project src/FrontBuddy.Api --name dev-admin --claim email=admin@frontbuddy.dev --claim "name=Dev Admin" --output token
+@devAdminToken = <paste token>
+
+# dotnet user-jwts create --project src/FrontBuddy.Api --name dev-new --claim email=new@frontbuddy.dev --claim "name=New Person" --output token
+@devNewToken = <paste token>
+
+# dotnet user-jwts create --project src/FrontBuddy.Api --name other --claim email=admin@frontbuddy.dev --claim "name=Clash" --output token
+@emailClashToken = <paste token>
+
+@clinicTernopil = c0000000-0000-0000-0000-000000000001
+@clinicLviv = c0000000-0000-0000-0000-000000000002
+
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/status
+Accept: application/json
+
+###
+
+# Seeded admin: 200, platformRole "Admin", Dev Clinic Lviv (Receptionist) and Dev Clinic Ternopil (Owner)
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/me
+Accept: application/json
+Authorization: Bearer {{devAdminToken}}
+
+###
+
+# No token: 401
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/me
+Accept: application/json
+
+###
+
+# New identity: created on first request, platformRole "None", no memberships
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/me
+Accept: application/json
+Authorization: Bearer {{devNewToken}}
+
+###
+
+# Email already used by the seeded admin under another identity: 409 User.EmailInUse
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/me
+Accept: application/json
+Authorization: Bearer {{emailClashToken}}
+
+###
+
+# Clinic-scoped endpoints (none yet) take the selected clinic in X-Clinic-Id:
+# GET {{FrontBuddy.Api_HostAddress}}/api/v1/clinic/...
+# Authorization: Bearer {{devAdminToken}}
+# X-Clinic-Id: {{clinicTernopil}}

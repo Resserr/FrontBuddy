@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--on-primary:#FFFFFF;--tint:#E6F6F3;--tint-2:#C9EBE4;--glass:rgba(255,255,255,.74);--overlay:rgba(23,33,43,.34);--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--blue:#2F7BEA;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-bg:#FBECEA;--red-fg:#A13A34;--red:#C9524B;--gray-bg:#EEF1F4;--gray-fg:#56616D;--gray:#9AA4AE;--coral-bg:#FFECE5;--coral-fg:#AD421D;--coral:#F2754E;--urgent-bg:#FDE6E6;--urgent-fg:#B41B1B;--urgent:#DC2626;--b-patient:#F0F3F6;--b-ai:#E2F4F0;--b-staff:#1F2B37;--on-staff:#F3F6F9;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow:0 1px 2px rgba(16,24,32,.04),0 6px 16px -6px rgba(16,24,32,.10);--shadow-pop:0 2px 6px rgba(16,24,32,.05),0 24px 48px -16px rgba(16,24,32,.22)}
+.fb-dark{color-scheme:dark;--bg:#0B1116;--surface:#111920;--surface-2:#162029;--surface-3:#1D2832;--border:#202C37;--border-strong:#2C3A47;--text:#E6EDF2;--text-2:#9DABB8;--text-3:#6E7C8A;--primary:#2EC4B0;--primary-strong:#27B8A5;--on-primary:#03201C;--tint:rgba(46,196,176,.12);--tint-2:rgba(46,196,176,.28);--glass:rgba(17,25,32,.72);--overlay:rgba(0,0,0,.55);--blue-bg:rgba(91,155,255,.15);--blue-fg:#9CC2FF;--blue:#5B9BFF;--green-bg:rgba(76,196,129,.15);--green-fg:#8CDDAE;--green:#4CC481;--amber-bg:rgba(240,170,50,.15);--amber-fg:#F5C875;--amber:#F0AA32;--red-bg:rgba(230,100,92,.15);--red-fg:#F4A7A1;--red:#E6645C;--gray-bg:rgba(150,165,180,.14);--gray-fg:#B0BBC6;--gray:#7D8A97;--coral-bg:rgba(255,128,90,.16);--coral-fg:#FFB196;--coral:#FF805A;--urgent-bg:rgba(239,68,68,.16);--urgent-fg:#FFA3A3;--urgent:#E53E3E;--b-patient:#1A252F;--b-ai:rgba(46,196,176,.14);--b-staff:#DDE6EC;--on-staff:#0F1820;--shadow-sm:none;--shadow:0 8px 20px -8px rgba(0,0,0,.6);--shadow-pop:0 0 0 1px rgba(255,255,255,.03),0 24px 56px -12px rgba(0,0,0,.7)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.pulse{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--urgent);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--urgent);animation:fbp 1.6s ease-out infinite}
+@keyframes fbp{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.sb-nav{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:9px;color:var(--text-2);font-size:14px;font-weight:500;text-decoration:none!important;white-space:nowrap}
+.sb-nav:hover{background:var(--surface-2);color:var(--text)}
+.sb-nav.on{background:var(--tint);color:var(--primary-strong)}
+.sb-nav .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sb-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.sb-sec{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);padding:0 10px;margin:0 0 4px}
+</style>
+</helmet>
+<nav class="fb {{darkCls}}" aria-label="Головна навігація" style="width: 100%; min-height: 100%; display: flex; flex-direction: column; gap: 18px; padding: 16px 12px; background: var(--surface); border-right: 1px solid var(--border)">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 2px 6px">
+    <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0E9F8E"/><path d="M8 8.5h12a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-5.2L10 22v-3.5H8A2.5 2.5 0 0 1 5.5 16v-5A2.5 2.5 0 0 1 8 8.5Z" fill="#fff"/><circle cx="10.8" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="14" cy="13.5" r="1.25" fill="#0E9F8E"/><circle cx="17.2" cy="13.5" r="1.25" fill="#0E9F8E"/></svg>
+    <span style="font-size: 16px; font-weight: 650; letter-spacing: -0.02em; flex: 1">FrontBuddy</span>
+  </div>
+
+  <button aria-label="{{t.switch}}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); text-align: left; cursor: pointer">
+    <span style="width: 32px; height: 32px; border-radius: 9px; background: var(--tint); color: var(--primary-strong); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none">СП</span>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+      <span style="font-size: 13px; font-weight: 600; line-height: 1.25">{{t.clinic}}</span>
+      <span style="font-size: 12px; color: var(--text-2)">{{t.meta}}</span>
+    </span>
+    <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+  </button>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <p class="sb-sec">{{t.work}}</p>
+    <a href="Inbox.dc.html" class="{{n.inbox}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="lbl">{{t.inbox}}</span><span class="sb-cnt" style="background: var(--blue-bg); color: var(--blue-fg)">7</span></a>
+    <a href="Conversation.dc.html" class="{{n.conv}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="lbl">{{t.conv}}</span><span class="pulse" title="{{t.urgent}}"></span><span class="sb-cnt" style="background: var(--coral); color: #fff">3</span></a>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <p class="sb-sec">{{t.setup}}</p>
+    <a href="KnowledgeProfile.dc.html" class="{{n.know}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="lbl">{{t.know}}</span></a>
+    <a href="Telegram.dc.html" class="{{n.tg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="lbl">{{t.tg}}</span></a>
+    <a href="Languages.dc.html" class="{{n.lang}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="lbl">{{t.lang}}</span></a>
+    <a href="Staff.dc.html" class="{{n.staff}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lbl">{{t.staff}}</span></a>
+  </div>
+
+  <div style="flex: 1"></div>
+
+  <sc-if value="{{test}}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 14px; border-radius: 12px; background: var(--amber-bg); display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--amber-fg)"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{t.testTitle}}</div>
+      <div style="font-size: 12px; color: var(--text); line-height: 1.4">{{t.testText}}</div>
+      <div style="height: 5px; border-radius: 99px; background: rgba(135,84,5,.15); overflow: hidden"><div style="width: 100%; height: 100%; background: var(--amber)"></div></div>
+      <a href="Telegram.dc.html" style="font-size: 12.5px; font-weight: 600; color: var(--amber-fg); text-decoration: none; display: flex; align-items: center; gap: 4px">{{t.testCta}}<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </sc-if>
+  <sc-if value="{{live}}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 12px 14px; border-radius: 12px; background: var(--green-bg); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--green-fg); font-weight: 600"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{t.liveText}}</div>
+  </sc-if>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["inbox","conv","know","tg","lang","staff","none"],"default":"inbox"},"lang":{"editor":"enum","options":["uk","en"],"default":"uk"},"bot":{"editor":"enum","options":["test","live"],"default":"test"},"role":{"editor":"enum","options":["owner","receptionist","viewer"],"default":"owner"},"dark":{"editor":"boolean","default":false},"$preview":{"width":248,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lang = this.props.lang ?? 'uk';
+    const a = this.props.active ?? 'inbox';
+    const role = this.props.role ?? 'owner';
+    const roles = {
+      uk: { owner: 'Власник', receptionist: 'Рецепція', viewer: 'Перегляд' },
+      en: { owner: 'Owner', receptionist: 'Receptionist', viewer: 'Viewer' }
+    };
+    const L = {
+      uk: { work: 'Робота', setup: 'Налаштування', inbox: 'Вхідні запити', conv: 'Розмови', know: 'Знання', tg: 'Telegram і запуск', lang: 'Мови та зберігання', staff: 'Команда', clinic: 'Стоматологія Посмішка', city: 'Тернопіль', switch: 'Змінити клініку', urgent: 'Є термінова розмова', testTitle: 'Тестовий режим', testText: 'Бот відповідає лише 3 акаунтам персоналу. Усе обовʼязкове готово.', testCta: 'Перейти до запуску', liveText: 'Бот у Live' },
+      en: { work: 'Work', setup: 'Setup', inbox: 'Inbox', conv: 'Conversations', know: 'Knowledge', tg: 'Telegram & Go-live', lang: 'Languages & Retention', staff: 'Staff', clinic: 'Стоматологія Посмішка', city: 'Ternopil', switch: 'Switch clinic', urgent: 'Urgent conversation', testTitle: 'Test mode', testText: 'The bot only talks to 3 staff accounts. All required items are done.', testCta: 'Go to go-live', liveText: 'Bot is Live' }
+    };
+    const t = Object.assign({}, L[lang] || L.uk);
+    t.meta = t.city + ' · ' + (roles[lang] || roles.uk)[role];
+    const c = (k) => (k === a ? 'sb-nav on' : 'sb-nav');
+    const bot = this.props.bot ?? 'test';
+    return {
+      t,
+      n: { inbox: c('inbox'), conv: c('conv'), know: c('know'), tg: c('tg'), lang: c('lang'), staff: c('staff') },
+      test: bot === 'test',
+      live: bot === 'live',
+      darkCls: this.props.dark ? 'fb-dark' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · FAQ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow-pop:0 2px 6px rgba(16,24,32,.05),0 18px 36px -14px rgba(16,24,32,.22)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input,.fb textarea{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-ghost{color:var(--text-2)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.input{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);width:100%;font-size:14px}
+textarea.input{padding:10px 12px;line-height:1.55;resize:vertical}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--text-2);white-space:nowrap;cursor:pointer}
+.fchip.on{background:var(--tint);border-color:var(--tint-2);color:var(--primary-strong)}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.qa{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.grip{color:var(--text-3);padding-top:2px;cursor:grab}
+.q{font-weight:600}
+.a{color:var(--text-2);font-size:13.5px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.used{font-size:12px;color:var(--text-2);white-space:nowrap}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab on" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <label class="input" style="width: 320px; max-width: 100%"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Пошук у питаннях і відповідях" aria-label="Пошук у FAQ" style="border: 0; outline: 0; background: none; flex: 1; min-width: 0"></label>
+        <button class="fchip on">Усі <span class="cnt">18</span></button><button class="fchip">Оплата</button><button class="fchip">Перший візит</button><button class="fchip">Після лікування</button>
+        <span style="flex: 1"></span>
+        <button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Додати питання</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 920px">
+        <div class="qa"><svg class="i grip" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div style="flex: 1; min-width: 0"><div class="q">Чи можна оплатити карткою?</div><div class="a">Так, приймаємо картки Visa і Mastercard, Apple Pay та Google Pay. Також можлива оплата частинами від ПриватБанку для лікування від 3 000 ₴.</div></div><span class="used num">34× цього тижня</span><button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+
+        <div class="qa" style="flex-direction: column; gap: 14px; border-color: var(--primary); box-shadow: 0 0 0 3px var(--tint), var(--shadow-pop)">
+          <div style="display: flex; gap: 12px; width: 100%; align-items: flex-start"><svg class="i grip" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+              <div><label for="fq" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px">Питання</label><input id="fq" class="input" value="Що можна їсти після видалення зуба?" style="font-weight: 600"></div>
+              <div><label for="fa" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px">Відповідь</label><textarea id="fa" class="input" rows="3">Перші 2 години після видалення краще не їсти. Протягом доби уникайте гарячого, гострого й твердого, не пийте через трубочку. Якщо кровотеча не зупиняється або біль посилюється — зателефонуйте нам.</textarea></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="muted" style="font-size: 12.5px">Схожі формулювання:</span><span class="fchip" style="height: 26px; font-size: 12px">їжа після видалення</span><span class="fchip" style="height: 26px; font-size: 12px">коли можна їсти</span><span class="fchip" style="height: 26px; font-size: 12px; border-style: dashed">+ додати</span></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-self: flex-end"><button class="btn btn-ghost btn-sm">Скасувати</button><button class="btn btn-primary btn-sm">Зберегти</button></div>
+        </div>
+
+        <div class="qa"><svg class="i grip" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div style="flex: 1; min-width: 0"><div class="q">Чи є у вас паркування?</div><div class="a">Безкоштовне паркування для пацієнтів у дворі будинку — заїзд з вулиці Князя Острозького. Є 4 місця, тож у години пік радимо приїздити трохи раніше.</div></div><span class="used num">12× цього тижня</span><button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        <div class="qa" style="transform: translateY(-2px) rotate(-0.4deg); box-shadow: var(--shadow-pop); border-color: var(--tint-2)"><svg class="i grip" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary-strong)"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div style="flex: 1; min-width: 0"><div class="q">Чи лікуєте ви під наркозом?</div><div class="a">Ми працюємо з місцевою анестезією. Для складних хірургічних втручань доступна седація — її призначає лікар після консультації.</div></div><span class="used num">5× цього тижня</span><button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        <div style="height: 4px; border-radius: 99px; background: var(--primary); margin: -4px 40px"></div>
+        <div class="qa"><svg class="i grip" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div style="flex: 1; min-width: 0"><div class="q">Скільки триває перший візит?</div><div class="a">Перший візит займає 30–40 хвилин: огляд, знімок за потреби та план лікування з орієнтовною вартістю.</div></div><span class="used num">9× цього тижня</span><button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        <div class="qa"><svg class="i grip" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div style="flex: 1; min-width: 0"><div class="q">Чи даєте ви гарантію на пломби?</div><div class="a">Так, гарантія на композитні пломби — 1 рік за умови профілактичного огляду раз на 6 місяців.</div></div><span class="used num">3× цього тижня</span><button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Розмови · FrontBuddy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--on-primary:#FFFFFF;--tint:#E6F6F3;--tint-2:#C9EBE4;--glass:rgba(255,255,255,.74);--overlay:rgba(23,33,43,.34);--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--blue:#2F7BEA;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-bg:#FBECEA;--red-fg:#A13A34;--red:#C9524B;--gray-bg:#EEF1F4;--gray-fg:#56616D;--gray:#9AA4AE;--coral-bg:#FFECE5;--coral-fg:#AD421D;--coral:#F2754E;--urgent-bg:#FDE6E6;--urgent-fg:#B41B1B;--urgent:#DC2626;--b-patient:#F0F3F6;--b-ai:#E2F4F0;--b-staff:#1F2B37;--on-staff:#F3F6F9;--slate-banner:#1F2B37;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow:0 1px 2px rgba(16,24,32,.04),0 6px 16px -6px rgba(16,24,32,.10);--shadow-pop:0 2px 6px rgba(16,24,32,.05),0 24px 48px -16px rgba(16,24,32,.22)}
+.fb-dark{color-scheme:dark;--bg:#0B1116;--surface:#111920;--surface-2:#162029;--surface-3:#1D2832;--border:#202C37;--border-strong:#2C3A47;--text:#E6EDF2;--text-2:#9DABB8;--text-3:#6E7C8A;--primary:#2EC4B0;--primary-strong:#27B8A5;--on-primary:#03201C;--tint:rgba(46,196,176,.12);--tint-2:rgba(46,196,176,.28);--glass:rgba(17,25,32,.72);--overlay:rgba(0,0,0,.55);--blue-bg:rgba(91,155,255,.15);--blue-fg:#9CC2FF;--blue:#5B9BFF;--green-bg:rgba(76,196,129,.15);--green-fg:#8CDDAE;--green:#4CC481;--amber-bg:rgba(240,170,50,.15);--amber-fg:#F5C875;--amber:#F0AA32;--red-bg:rgba(230,100,92,.15);--red-fg:#F4A7A1;--red:#E6645C;--gray-bg:rgba(150,165,180,.14);--gray-fg:#B0BBC6;--gray:#7D8A97;--coral-bg:rgba(255,128,90,.16);--coral-fg:#FFB196;--coral:#FF805A;--urgent-bg:rgba(239,68,68,.16);--urgent-fg:#FFA3A3;--urgent:#E53E3E;--b-patient:#1A252F;--b-ai:rgba(46,196,176,.14);--b-staff:#DDE6EC;--on-staff:#0F1820;--slate-banner:#22303D;--shadow-sm:none;--shadow:0 8px 20px -8px rgba(0,0,0,.6);--shadow-pop:0 0 0 1px rgba(255,255,255,.03),0 24px 56px -12px rgba(0,0,0,.7)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input,.fb textarea{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}.fb a:hover{text-decoration:underline}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none!important;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:var(--on-primary)!important;box-shadow:0 1px 2px rgba(10,125,111,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn-secondary{background:var(--surface);color:var(--text)!important;border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost{color:var(--text-2)!important}
+.btn-danger{background:transparent;color:var(--red-fg)!important;border-color:var(--border-strong)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;border:1px solid transparent;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;line-height:1}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.t-new{background:var(--blue-bg);color:var(--blue-fg)}.t-ok{background:var(--green-bg);color:var(--green-fg)}.t-human{background:var(--coral-bg);color:var(--coral-fg)}.t-urgent{background:var(--urgent);color:#fff}.t-teal{background:var(--tint);color:var(--primary-strong)}.t-line{background:var(--surface);color:var(--text-2);box-shadow:inset 0 0 0 1px var(--border-strong)}.t-staff{background:var(--b-staff);color:var(--on-staff)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.lang{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;font-weight:500;color:var(--text-2);box-shadow:inset 0 0 0 1px var(--border-strong);text-transform:uppercase}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.fchip.on{background:var(--tint);border-color:var(--tint-2);color:var(--primary-strong)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2);font-variant-numeric:tabular-nums}
+.pulse{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--urgent);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--urgent);animation:fbp 1.6s ease-out infinite}
+.t-urgent .pulse,.t-urgent .pulse::after,.wp,.wp::after{background:#fff}
+@keyframes fbp{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.cv{display:flex;gap:10px;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--border);background:var(--surface);cursor:pointer;align-items:flex-start}
+.cv:hover{background:var(--surface-2)}
+.cv.sel{background:var(--tint);box-shadow:inset 3px 0 0 var(--primary)}
+.cv.urg{background:var(--urgent-bg);box-shadow:inset 3px 0 0 var(--urgent)}
+.cv.urg.sel{box-shadow:inset 3px 0 0 var(--urgent),inset 0 0 0 1px rgba(220,38,38,.25)}
+.cv-ava{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;flex:none}
+.cv-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cv-top{display:flex;align-items:center;gap:6px}
+.cv-name{font-weight:600}
+.cv-time{margin-left:auto;font-size:11.5px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.cv-prev{font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bub{max-width:76%;padding:9px 12px 8px;border-radius:16px;font-size:14px;line-height:1.5}
+.b-pat{background:var(--b-patient);border-bottom-left-radius:5px}
+.b-ai{background:var(--b-ai);border-bottom-right-radius:5px}
+.b-staff{background:var(--b-staff);color:var(--on-staff);border-bottom-right-radius:5px}
+.b-tpl{background:var(--b-ai);border-bottom-right-radius:5px;box-shadow:inset 0 0 0 1px var(--tint-2)}
+.m-l{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.m-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bmeta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-2)}
+.ai{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:5px;background:var(--surface);color:var(--primary-strong);font-size:10px;font-weight:700;letter-spacing:.04em;margin-right:6px;vertical-align:1px}
+.sys{align-self:center;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--text-2);font-size:12px;text-align:center}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0}
+.src{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;background:var(--surface-2);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--text)}
+.panel-sec{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+</style>
+</helmet>
+<div class="fb {{darkCls}}" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg)">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="conv" role="{{role}}" hint-size="100%,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" hint-size="100%,60px"></dc-import>
+
+    <div style="flex: 1; display: flex; flex-wrap: wrap; min-width: 0; min-height: 0">
+
+      <!-- LIST -->
+      <section aria-label="Список розмов" style="flex: 1 1 300px; max-width: 340px; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)">
+        <div style="padding: 16px 14px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--border)">
+          <div style="display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.015em">Розмови</h1><span class="muted num" style="font-size: 12px">28 активних</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <button class="fchip {{f.human}}">Потрібна людина <span class="cnt" style="background: var(--coral); color: #fff">2</span></button>
+            <button class="fchip"><span class="pulse"></span>Терміново <span class="cnt">1</span></button>
+            <button class="fchip">Веде бот <span class="cnt">22</span></button>
+            <button class="fchip">Веде персонал <span class="cnt">{{staffCount}}</span></button>
+            <button class="fchip {{f.all}}">Усі</button>
+          </div>
+        </div>
+        <div style="padding: 8px 14px 6px; display: flex; align-items: center; gap: 6px" class="eyebrow"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>Закріплено</div>
+
+        <button class="{{rc.olena}}">
+          <span class="cv-ava" style="background: #FCE7F0; color: #A1356A">О</span>
+          <span class="cv-main">
+            <span class="cv-top"><span class="cv-name">Олена</span><span class="lang">uk</span><span class="cv-time">{{olenaTime}}</span></span>
+            <span class="cv-prev">{{olenaPrev}}</span>
+            <span style="display: flex; gap: 6px">
+              <sc-if value="{{olenaUrgent}}" hint-placeholder-val="{{ true }}"><span class="tag t-urgent" style="height: 20px; font-size: 11px"><span class="pulse"></span>Терміново</span></sc-if>
+              <sc-if value="{{olenaStaff}}" hint-placeholder-val="{{ false }}"><span class="tag t-staff" style="height: 20px; font-size: 11px">Персонал · Ірина</span><span class="tag t-urgent" style="height: 20px; font-size: 11px; background: var(--urgent-bg); color: var(--urgent-fg)">Терміново</span></sc-if>
+            </span>
+          </span>
+        </button>
+
+        <div style="padding: 10px 14px 6px" class="eyebrow">Останні</div>
+        <button class="{{rc.igor}}">
+          <span class="cv-ava" style="background: #FDF1DB; color: #875405">І</span>
+          <span class="cv-main">
+            <span class="cv-top"><span class="cv-name">Ігор</span><span class="lang">uk</span><span class="cv-time">10:29</span></span>
+            <span class="cv-prev">Добре, чекаю</span>
+            <span><span class="tag t-human" style="height: 20px; font-size: 11px">Потрібна людина · 4 хв</span></span>
+          </span>
+        </button>
+        <button class="cv">
+          <span class="cv-ava" style="background: #EEEAFB; color: #5B45B0">K</span>
+          <span class="cv-main">
+            <span class="cv-top"><span class="cv-name">Kateryna</span><span class="lang">en</span><span class="cv-time">10:21</span></span>
+            <span class="cv-prev">Do you accept foreign travel insurance?</span>
+            <span><span class="tag t-human" style="height: 20px; font-size: 11px">Потрібна людина · 12 хв</span></span>
+          </span>
+        </button>
+        <button class="cv">
+          <span class="cv-ava" style="background: #E6F5EB; color: #1D743B">Т</span>
+          <span class="cv-main">
+            <span class="cv-top"><span class="cv-name">Тарас</span><span class="lang">uk</span><span class="cv-time">09:58</span></span>
+            <span class="cv-prev">Ви: Добре, тоді чекаємо в четвер о 18:00</span>
+            <span><span class="tag t-staff" style="height: 20px; font-size: 11px">Персонал · Ірина</span></span>
+          </span>
+        </button>
+        <button class="cv">
+          <span class="cv-ava" style="background: #EEEAFB; color: #5B45B0">М</span>
+          <span class="cv-main">
+            <span class="cv-top"><span class="cv-name">Марія</span><span class="lang">uk</span><span class="cv-time">09:41</span></span>
+            <span class="cv-prev">Бот: Ваш запит передано адміністратору…</span>
+            <span><span class="tag t-teal" style="height: 20px; font-size: 11px">Бот</span></span>
+          </span>
+        </button>
+        <button class="cv">
+          <span class="cv-ava" style="background: #FDF1DB; color: #875405">С</span>
+          <span class="cv-main">
+            <span class="cv-top"><span class="cv-name">Софія</span><span class="lang">uk</span><span class="cv-time">09:12</span></span>
+            <span class="cv-prev">А скільки коштує пломба на передньому?</span>
+            <span><span class="tag t-teal" style="height: 20px; font-size: 11px">Бот</span></span>
+          </span>
+        </button>
+        <button class="cv">
+          <span class="cv-ava" style="background: #E3F4F1; color: #0A7D6F">Б</span>
+          <span class="cv-main">
+            <span class="cv-top"><span class="cv-name">Богдан</span><span class="lang">uk</span><span class="cv-time">08:47</span></span>
+            <span class="cv-prev">Бот: Чекайте на підтвердження від клініки</span>
+            <span><span class="tag t-teal" style="height: 20px; font-size: 11px">Бот</span></span>
+          </span>
+        </button>
+      </section>
+
+      <!-- TRANSCRIPT -->
+      <section aria-label="Розмова" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; background: var(--bg)">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 20px; background: var(--glass); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border)">
+          <span class="cv-ava" style="width: 38px; height: 38px; font-size: 14px; {{p.avaStyle}}">{{p.initial}}</span>
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 16px; font-weight: 650">{{p.name}}</span><span class="lang">uk</span><span class="chip">{{p.kind}}</span></div>
+            <span class="muted num" style="font-size: 12px">{{p.meta}}</span>
+          </div>
+          <sc-if value="{{canTake}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>Перейняти розмову</button></sc-if>
+          <sc-if value="{{canReturn}}" hint-placeholder-val="{{ false }}"><button class="btn btn-secondary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>Повернути боту</button></sc-if>
+          <sc-if value="{{isViewer}}" hint-placeholder-val="{{ false }}"><span class="tag t-line"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Лише перегляд</span></sc-if>
+          <button class="ibtn" aria-label="Ще дії"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+        </div>
+
+        <sc-if value="{{bUrgent}}" hint-placeholder-val="{{ true }}">
+          <div role="alert" style="margin: 14px 20px 0; padding: 14px 16px; border-radius: 14px; background: var(--urgent); color: #fff; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 10px 24px -12px rgba(220,38,38,.6)">
+            <span style="width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="pulse wp"></span>ТЕРМІНОВО: надіслано шаблон невідкладної допомоги (телефон клініки + 103)</span>
+              <span style="font-size: 13px; opacity: .92">Пацієнтка повідомила про набряк щоки й температуру 38,2 °C. Зателефонуйте їй або перейміть розмову зараз.</span>
+            </div>
+            <a href="#" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 9px; background: #fff; color: #B41B1B; font-weight: 600; font-size: 13px; white-space: nowrap; text-decoration: none"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="num">+380 96 118 40 27</span></a>
+          </div>
+        </sc-if>
+        <sc-if value="{{bHuman}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="margin: 14px 20px 0; padding: 12px 16px; border-radius: 14px; background: var(--coral-bg); color: var(--text); display: flex; gap: 12px; align-items: center; box-shadow: inset 0 0 0 1px rgba(242,117,78,.35)">
+            <span style="width: 30px; height: 30px; border-radius: 9px; background: var(--coral); color: #fff; display: flex; align-items: center; justify-content: center; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 650; color: var(--coral-fg)">Потрібна людина: клінічне питання</span><span class="muted" style="font-size: 13px">Бот не радить щодо ліків і діагнозів. Пацієнт чекає <span class="num">4 хв</span>.</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{bStaff}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="margin: 14px 20px 0; padding: 12px 16px; border-radius: 14px; background: var(--slate-banner); color: #F3F6F9; display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+            <span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 650">Розмову веде персонал: бот мовчить</span><span style="font-size: 13px; color: #B9C4CE">Ірина Мельник з 10:43 · автоповернення боту через <b class="num" style="color: #fff">23 год 12 хв</b></span></div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(220,38,38,.22); color: #FFB4B4; font-size: 12px; font-weight: 600">Терміново · шаблон надіслано</span>
+          </div>
+        </sc-if>
+
+        <div style="flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+          <span class="sys">Сьогодні</span>
+
+          <sc-if value="{{isOlena}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="m-l"><div class="bub b-pat">Добрий день. З учора болить зуб знизу справа, а сьогодні щока опухла</div><span class="bmeta num">10:36</span></div>
+              <div class="m-r"><div class="bub b-ai"><span class="ai">AI</span>Мені шкода, що вам боляче. Скажіть, будь ласка: чи є температура, чи важко ковтати або відкривати рот?</div><span class="bmeta num">Бот · 10:36 · <a href="#" style="font-size: 11px">2 джерела</a></span></div>
+              <div class="m-l"><div class="bub b-pat">Температура <span class="num">38,2</span>. Ковтати трохи боляче</div><span class="bmeta num">10:38</span></div>
+              <div class="m-r"><div class="bub b-tpl"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11.5px; font-weight: 600; color: var(--urgent-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон · Терміново</div>Ваші симптоми можуть потребувати невідкладної допомоги. Зателефонуйте нам зараз: <b class="num">+380 352 52 14 70</b>. Якщо важко дихати чи ковтати або набряк швидко росте — телефонуйте <b>103</b>.</div><span class="bmeta num"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Надіслано дослівно · 10:38</span></div>
+              <span class="sys"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--urgent)"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Позначено як термінове · команду сповіщено в Telegram-групі · <span class="num">10:38</span></span>
+              <div class="m-l"><div class="bub b-pat">Зателефонувала, але зайнято. Можна прийти просто зараз?</div><span class="bmeta num">10:41</span></div>
+              <sc-if value="{{showTakeover}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 12px">
+                  <span class="sys">Ірина Мельник перейняла розмову · бот мовчить · <span class="num">10:43</span></span>
+                  <div class="m-r"><span style="font-size: 11px; font-weight: 600; color: var(--text-2)">Команда клініки · Ірина</span><div class="bub b-staff">Олено, це Ірина з клініки. Приходьте зараз — д-р Бондар прийме вас без черги. Ми на вул. Руська, 18, другий поверх.</div><span class="bmeta num">Через Telegram · 10:43 · прочитано</span></div>
+                  <div class="m-l"><div class="bub b-pat">Дякую! Буду за 20 хвилин</div><span class="bmeta num">10:44</span></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{showWaiting}}" hint-placeholder-val="{{ true }}">
+                <span class="sys" style="background: var(--urgent-bg); color: var(--urgent-fg)"><span class="pulse"></span>Бот більше не відповідає — чекає на людину · <span class="num">1 хв</span></span>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isIgor}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="m-l"><div class="bub b-pat">Добрий день! Скільки заживає лунка після видалення?</div><span class="bmeta num">10:24</span></div>
+              <div class="m-r"><div class="bub b-ai"><span class="ai">AI</span>Зазвичай ясна загоюється за 7–10 днів, повністю кістка відновлюється за кілька місяців. Точніше скаже ваш лікар на контрольному огляді.</div><span class="bmeta num">Бот · 10:24 · <a href="#" style="font-size: 11px">1 джерело</a></span></div>
+              <div class="m-l"><div class="bub b-pat">Мені вчора видалили зуб мудрості, призначили амоксицилін. Чи можна разом з ним пити ібупрофен від болю?</div><span class="bmeta num">10:27</span></div>
+              <div class="m-r"><div class="bub b-tpl"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11.5px; font-weight: 600; color: var(--primary-strong)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон · Передача людині</div>Це питання краще обговорити з лікарем. Я передав його команді клініки — вам відповідять тут найближчим часом.</div><span class="bmeta num">Надіслано дослівно · 10:27</span></div>
+              <span class="sys"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--coral)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Позначено «Потрібна людина» · клінічне питання · <span class="num">10:27</span></span>
+              <div class="m-l"><div class="bub b-pat">Добре, чекаю</div><span class="bmeta num">10:29</span></div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="padding: 0 20px 18px">
+          <sc-if value="{{composerOn}}" hint-placeholder-val="{{ false }}">
+            <div style="background: var(--surface); border: 1px solid var(--primary); border-radius: 16px; box-shadow: 0 0 0 4px var(--tint), var(--shadow); overflow: hidden">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--tint); color: var(--primary-strong); font-size: 12.5px; font-weight: 600"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Відповідь від команди клініки через Telegram<span style="margin-left: auto; font-weight: 500; color: var(--text-2)">Бот мовчить</span></div>
+              <label style="display: block; padding: 12px 14px 4px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Повідомлення</span><textarea rows="2" style="width: 100%; border: 0; outline: 0; resize: none; background: none; font-size: 14px; line-height: 1.5">Якщо набряк збільшиться дорогою або стане важко ковтати — одразу телефонуйте 103.</textarea></label>
+              <div style="display: flex; align-items: center; gap: 6px; padding: 6px 10px 10px">
+                <button class="btn btn-sm btn-ghost"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблони</button>
+                <button class="btn btn-sm btn-ghost"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Знання</button>
+                <span style="flex: 1"></span>
+                <span class="muted" style="font-size: 12px">Enter — надіслати</span>
+                <button class="btn btn-primary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Надіслати</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{composerOff}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--border-strong); background: var(--surface)">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span class="muted" style="flex: 1; font-size: 13px">Зараз відповідає бот. Перейміть розмову, щоб написати пацієнту від імені клініки.</span>
+              <button class="btn btn-sm btn-secondary">Перейняти</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{isViewer}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2)">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="muted" style="flex: 1; font-size: 13px">У вас роль «Перегляд». Писати пацієнтам і переймати розмови можуть Рецепція, Адміністратор і Власник.</span>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+
+      <!-- SIDE PANEL -->
+      <aside aria-label="Про пацієнта" style="flex: 1 1 280px; max-width: 310px; min-width: 0; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column">
+        <div class="panel-sec">
+          <p class="eyebrow">Пацієнт</p>
+          <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; font-size: 13px">
+            <span class="muted">Імʼя</span><span style="font-weight: 600">{{p.name}}</span>
+            <span class="muted">Мова</span><span>Українська <span class="lang">uk</span></span>
+            <span class="muted">Статус</span><span>{{p.kind}}</span>
+            <span class="muted">Телефон</span><span class="num" style="display: flex; align-items: center; gap: 4px">{{p.phone}}<button class="ibtn" style="width: 24px; height: 24px" aria-label="Копіювати телефон"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span>
+          </div>
+        </div>
+        <div class="panel-sec">
+          <p class="eyebrow">Запити на запис</p>
+          <sc-if value="{{isOlena}}" hint-placeholder-val="{{ true }}">
+            <a href="Inbox.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); color: var(--text); text-decoration: none"><span class="mono" style="color: var(--text-2)">#1051</span><span style="flex: 1">Чистка · Пн 26.10</span><span class="tag t-new" style="height: 20px; font-size: 11px">Новий</span></a>
+          </sc-if>
+          <sc-if value="{{isIgor}}" hint-placeholder-val="{{ false }}">
+            <a href="Inbox.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); color: var(--text); text-decoration: none"><span class="mono" style="color: var(--text-2)">#1032</span><span style="flex: 1">Інше · Ср 21.10</span><span class="tag t-ok" style="height: 20px; font-size: 11px">Підтверджено</span></a>
+          </sc-if>
+        </div>
+        <div class="panel-sec" style="flex: 1">
+          <div style="display: flex; align-items: center; justify-content: space-between"><p class="eyebrow">Джерела відповідей</p><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+          <p class="muted" style="margin: 0; font-size: 12px">З чого бот склав кожну відповідь. Нічого не вигадується.</p>
+          <sc-if value="{{isOlena}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; font-weight: 600; display: flex; gap: 6px; align-items: center"><span class="ai" style="margin: 0; background: var(--tint)">AI</span>Відповідь · <span class="num">10:36</span></span><span class="src"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>faq/pain-symptoms#q12</span><span class="src"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>reason/pain-emergency</span></div>
+              <div style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; font-weight: 600; display: flex; gap: 6px; align-items: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary-strong)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон · <span class="num">10:38</span></span><span class="src"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>tpl/urgent.uk · v3</span><span class="src"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>profile/emergency-text</span></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{isIgor}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; font-weight: 600; display: flex; gap: 6px; align-items: center"><span class="ai" style="margin: 0; background: var(--tint)">AI</span>Відповідь · <span class="num">10:24</span></span><span class="src"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>doc/pamyatka-pislya-vydalennya.pdf · p.1</span></div>
+              <div style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; font-weight: 600; display: flex; gap: 6px; align-items: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary-strong)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Шаблон · <span class="num">10:27</span></span><span class="src"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>tpl/handoff.uk · v2</span></div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="panel-sec" style="border-bottom: 0">
+          <p class="eyebrow">Видалення даних</p>
+          <p class="muted" style="margin: 0; font-size: 12.5px">Запитів на видалення не було. Повідомлення зберігаються 6 місяців.</p>
+          <sc-if value="{{canDelete}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm btn-danger" style="align-self: flex-start"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Видалити дані пацієнта</button></sc-if>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["urgent","human","takeover","viewer"],"default":"urgent"},"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'urgent';
+    const olena = mode !== 'human';
+    const staffMode = mode === 'takeover' || mode === 'viewer';
+    const olenaP = { name: 'Олена', initial: 'О', avaStyle: 'background: #FCE7F0; color: #A1356A', kind: 'Новий пацієнт', meta: 'Telegram · перше звернення сьогодні о 10:36', phone: '+380 96 118 40 27' };
+    const igorP = { name: 'Ігор', initial: 'І', avaStyle: 'background: #FDF1DB; color: #875405', kind: 'Повторний пацієнт', meta: 'Telegram · пацієнт з березня 2025', phone: '+380 50 734 22 61' };
+    return {
+      darkCls: this.props.dark ? 'fb-dark' : '',
+      role: mode === 'viewer' ? 'viewer' : 'receptionist',
+      p: olena ? olenaP : igorP,
+      isOlena: olena,
+      isIgor: !olena,
+      rc: {
+        olena: 'cv urg' + (olena ? ' sel' : ''),
+        igor: 'cv' + (!olena ? ' sel' : '')
+      },
+      f: { human: mode === 'human' ? 'on' : '', all: mode === 'human' ? '' : 'on' },
+      staffCount: staffMode ? 2 : 1,
+      olenaUrgent: !staffMode,
+      olenaStaff: staffMode,
+      olenaTime: staffMode ? '10:44' : '10:41',
+      olenaPrev: staffMode ? 'Дякую! Буду за 20 хвилин' : 'Зателефонувала, але зайнято. Можна прийти…',
+      bUrgent: mode === 'urgent',
+      bHuman: mode === 'human',
+      bStaff: staffMode,
+      canTake: mode === 'urgent' || mode === 'human',
+      canReturn: mode === 'takeover',
+      isViewer: mode === 'viewer',
+      showTakeover: staffMode,
+      showWaiting: mode === 'urgent',
+      composerOn: mode === 'takeover',
+      composerOff: mode === 'urgent' || mode === 'human',
+      canDelete: mode !== 'viewer'
+    };
+  }
+}
+</script>
+</body>
+</html>

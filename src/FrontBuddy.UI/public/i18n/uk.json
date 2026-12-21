@@ -1,0 +1,68 @@
+{
+  "app": {
+    "name": "FrontBuddy",
+    "comingSoon": "Цей розділ ще в розробці."
+  },
+  "shell": {
+    "skipToContent": "Перейти до вмісту",
+    "nav": {
+      "label": "Головна навігація",
+      "inbox": "Вхідні запити",
+      "conversations": "Розмови",
+      "knowledge": "Знання",
+      "telegram": "Telegram і запуск",
+      "languages": "Мови та зберігання",
+      "staff": "Команда"
+    },
+    "section": {
+      "work": "Робота",
+      "setup": "Налаштування"
+    },
+    "clinic": {
+      "switch": "Змінити клініку",
+      "meta": "{{city}} · {{role}}"
+    },
+    "count": {
+      "inbox": "Нові запити: {{count}}",
+      "conversations": "Потребують людини: {{count}}"
+    },
+    "urgent": "Є термінова розмова",
+    "bot": {
+      "testTitle": "Тестовий режим",
+      "testText": "Бот відповідає лише акаунтам персоналу: {{count}}.",
+      "testReady": "Усе обовʼязкове готово.",
+      "testCta": "Перейти до запуску",
+      "liveText": "Бот у Live",
+      "testPill": "Тестовий режим",
+      "livePill": "Live"
+    },
+    "conn": {
+      "connected": "Оновлюється наживо",
+      "reconnecting": "Перепідключаємось…",
+      "disconnected": "Немає звʼязку"
+    },
+    "topbar": {
+      "search": "Пошук пацієнтів, запитів, послуг…",
+      "langLabel": "Мова інтерфейсу",
+      "bell": "Сповіщення",
+      "bellCount": "Сповіщення: {{count}} нових",
+      "account": "Меню акаунта",
+      "signOut": "Вийти"
+    }
+  },
+  "roles": {
+    "owner": "Власник",
+    "administrator": "Адміністратор",
+    "receptionist": "Рецепція",
+    "viewer": "Лише перегляд",
+    "platform": "Адмін платформи"
+  },
+  "pages": {
+    "bookings": { "title": "Вхідні запити" },
+    "conversations": { "title": "Розмови" },
+    "knowledge": { "title": "Знання" },
+    "telegram": { "title": "Telegram і запуск" },
+    "languages": { "title": "Мови та зберігання" },
+    "staff": { "title": "Команда" }
+  }
+}

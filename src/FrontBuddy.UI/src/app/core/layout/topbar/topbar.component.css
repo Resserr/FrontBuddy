@@ -1,0 +1,126 @@
+/* Top bar artboard: docs/design/source/Topbar.dc.html */
+:host {
+  display: block;
+}
+
+.tb {
+  background: var(--fb-glass);
+  backdrop-filter: var(--fb-glass-filter);
+  -webkit-backdrop-filter: var(--fb-glass-filter);
+  border-bottom: 1px solid var(--fb-border);
+}
+
+.tb-search {
+  flex: 1 1 260px;
+  max-width: 440px;
+}
+
+.tb-search input {
+  height: 36px;
+  background: var(--fb-surface-2);
+  border-color: var(--fb-border);
+}
+
+.tb-conn {
+  font-size: 12.5px;
+  color: var(--fb-text-2);
+}
+
+.tb-conn-dot {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.tb-conn-connected {
+  background: var(--fb-green);
+}
+
+.tb-conn-connected::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--fb-green);
+  animation: tb-live 2.4s ease-out infinite;
+}
+
+.tb-conn-reconnecting {
+  background: var(--fb-amber);
+}
+
+.tb-conn-disconnected {
+  background: var(--fb-gray);
+}
+
+@keyframes tb-live {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-conn-connected::after {
+    animation: none;
+  }
+}
+
+.tb-pill-link {
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.tb-pill-link:focus-visible {
+  outline: 2px solid var(--fb-primary-strong);
+  outline-offset: 2px;
+}
+
+.tb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tb-account {
+  height: 40px;
+  gap: 10px;
+  padding: 0 8px 0 4px;
+  border-radius: 12px;
+  color: var(--fb-text);
+}
+
+.tb-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fb-avatar-from), var(--fb-avatar-to));
+  color: var(--fb-avatar-fg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tb-user {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tb-role {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--fb-text-2);
+}
+
+.tb-muted {
+  color: var(--fb-text-2);
+}

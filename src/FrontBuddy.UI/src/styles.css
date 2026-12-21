@@ -1,0 +1,63 @@
+/* PrimeNG renders into the `primeng` layer so Tailwind utilities win and preflight doesn't reset it. */
+@layer theme, base, primeng, components, utilities;
+
+@import 'tailwindcss';
+@plugin 'tailwindcss-primeui';
+@import './styles/tokens.css';
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--fb-bg);
+    color: var(--fb-text);
+    font-family: var(--fb-font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    font-feature-settings: 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .fb-muted {
+    color: var(--fb-text-2);
+  }
+
+  .fb-eyebrow {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fb-text-2);
+  }
+
+  .fb-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fb-mono {
+    font-family: var(--fb-font-mono);
+  }
+}

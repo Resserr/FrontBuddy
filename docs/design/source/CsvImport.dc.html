@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Імпорт послуг з CSV</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-bg:#FBECEA;--red-fg:#A13A34;--red:#C9524B;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow-pop:0 2px 6px rgba(16,24,32,.06),0 28px 56px -16px rgba(16,24,32,.30)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong)}
+.btn-ghost{color:var(--text-2)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:6px;height:34px;padding:0 10px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);font-size:13px}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.pv{display:grid;grid-template-columns:44px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);align-items:center;border-bottom:1px solid var(--border);font-size:13px}
+.pv>span{padding:9px 10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv.h{background:var(--surface-2)}.pv.h>span{font-size:11.5px;font-weight:600;color:var(--text-2)}
+.pv.err{background:var(--red-bg)}
+.pv.warn{background:var(--amber-bg)}
+.bad{color:var(--red-fg);font-weight:600;text-decoration:underline wavy var(--red);text-underline-offset:3px}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.sd{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;flex:none}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0}
+</style>
+</helmet>
+<div class="fb" style="width: 1440px; height: 1000px; position: relative; overflow: hidden; background: #E8EDF1">
+  <div aria-hidden="true" style="position: absolute; inset: 0; padding: 24px; display: flex; gap: 18px; filter: blur(2px); opacity: .5"><div style="width: 232px; background: #fff; border-radius: 12px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 10px"><div style="height: 44px; background: #fff; border-radius: 12px"></div><div style="flex: 1; background: #fff; border-radius: 12px"></div></div></div>
+  <div style="position: absolute; inset: 0; background: rgba(23,33,43,.34)"></div>
+
+  <div role="dialog" aria-labelledby="csvh" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1160px; max-height: 920px; background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; overflow: hidden">
+    <div style="padding: 20px 24px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border)">
+      <div style="flex: 1"><h2 id="csvh" style="margin: 0; font-size: 18px; font-weight: 650">Імпорт послуг з CSV</h2><p class="muted" style="margin: 2px 0 0; font-size: 13px">Нові послуги додаються, наявні з тією ж назвою оновлюються.</p></div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span class="step"><span class="sd" style="background: var(--primary-strong); color: #fff"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.6"><path d="M20 6 9 17l-5-5"/></svg></span>Файл</span>
+        <span style="width: 32px; height: 1.5px; background: var(--primary)"></span>
+        <span class="step"><span class="sd" style="background: var(--primary-strong); color: #fff"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.6"><path d="M20 6 9 17l-5-5"/></svg></span>Колонки</span>
+        <span style="width: 32px; height: 1.5px; background: var(--primary)"></span>
+        <span class="step" style="font-weight: 600"><span class="sd" style="border: 2px solid var(--primary); color: var(--primary-strong)">3</span>Перевірка</span>
+        <span style="width: 32px; height: 1.5px; background: var(--border-strong)"></span>
+        <span class="step muted"><span class="sd" style="border: 1.5px solid var(--border-strong)">4</span>Імпорт</span>
+      </div>
+      <button class="ibtn" aria-label="Закрити"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+
+    <div style="display: flex; flex: 1; min-height: 0">
+      <aside style="width: 360px; flex: none; border-right: 1px solid var(--border); padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; background: var(--surface)">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2)">
+          <span style="width: 36px; height: 36px; border-radius: 9px; background: var(--green-bg); color: var(--green-fg); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700">CSV</span>
+          <div style="flex: 1; min-width: 0"><div style="font-weight: 500; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">posluhy_posmishka_2026.csv</div><div class="muted num" style="font-size: 12px">42 рядки · 6 КБ · UTF-8 · роздільник «;»</div></div>
+          <button class="ibtn" aria-label="Замінити файл"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom: 4px">Відповідність колонок</p>
+          <div class="map"><span class="mono" style="font-size: 12px">Назва</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="sel">Назва послуги<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+          <div class="map"><span class="mono" style="font-size: 12px">Інші назви</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="sel">Синоніми<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+          <div class="map"><span class="mono" style="font-size: 12px">Розділ</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="sel">Категорія<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+          <div class="map"><span class="mono" style="font-size: 12px">Ціна, грн</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="sel">Ціна або діапазон<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+          <div class="map"><span class="mono" style="font-size: 12px">Час</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="sel">Тривалість<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+          <div class="map" style="border-bottom: 0"><span class="mono" style="font-size: 12px">Код 1С</span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="sel" style="color: var(--text-2); border-style: dashed">Не імпортувати<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+        </div>
+        <div style="padding: 12px; border-radius: 12px; background: var(--tint); font-size: 12.5px; display: flex; gap: 10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary-strong); margin-top: 1px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Причину звернення можна призначити після імпорту — пакетно, у таблиці послуг.</span></div>
+      </aside>
+
+      <section style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; gap: 8px; padding: 16px 20px; flex-wrap: wrap; align-items: center">
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 99px; background: var(--green-bg); color: var(--green-fg); font-size: 12.5px; font-weight: 600"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="num">38</span> готові</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 99px; background: var(--amber-bg); color: var(--amber-fg); font-size: 12.5px; font-weight: 600"><span class="num">2</span> попередження</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 99px; background: var(--red-bg); color: var(--red-fg); font-size: 12.5px; font-weight: 600"><span class="num">2</span> з помилками</span>
+          <span style="flex: 1"></span>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 18px; height: 18px; border-radius: 5px; background: var(--primary-strong); color: #fff; display: flex; align-items: center; justify-content: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.6"><path d="M20 6 9 17l-5-5"/></svg></span>Показати лише проблемні</label>
+        </div>
+        <div style="margin: 0 20px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden">
+          <div class="pv h"><span>Рядок</span><span>Назва послуги</span><span>Категорія</span><span>Ціна</span><span>Тривалість</span><span>Стан</span></div>
+          <div class="pv err"><span class="mono">#7</span><span>Відбілювання Opalescence</span><span>Естетика</span><span class="bad num">4 5OO</span><span class="num">90 хв</span><span style="color: var(--red-fg); white-space: normal; font-size: 12px">Ціна містить літеру «O» замість нуля</span></div>
+          <div class="pv err"><span class="mono">#19</span><span class="bad">—</span><span>Хірургія</span><span class="num">1 800 ₴</span><span>45 хв</span><span style="color: var(--red-fg); white-space: normal; font-size: 12px">Порожня назва — рядок буде пропущено</span></div>
+          <div class="pv warn"><span class="mono">#23</span><span>Професійна чистка</span><span>Гігієна</span><span class="num">1 300 ₴</span><span>60 хв</span><span style="color: var(--amber-fg); white-space: normal; font-size: 12px">Оновить ціну: 1 200 → 1 300 ₴</span></div>
+          <div class="pv warn"><span class="mono">#31</span><span>Шинування зубів</span><span>Пародонтологія</span><span class="num">від 2 000 ₴</span><span>—</span><span style="color: var(--amber-fg); white-space: normal; font-size: 12px">Нова категорія буде створена</span></div>
+          <div class="pv"><span class="mono muted">#1</span><span>Консультація стоматолога</span><span>Діагностика</span><span class="num">400 ₴</span><span class="num">20 хв</span><span style="color: var(--green-fg); font-size: 12px">Без змін</span></div>
+          <div class="pv"><span class="mono muted">#2</span><span>Пломба (композитна)</span><span>Терапія</span><span class="num">від 1 500 ₴</span><span>40–60 хв</span><span style="color: var(--green-fg); font-size: 12px">Без змін</span></div>
+          <div class="pv"><span class="mono muted">#3</span><span>Лікування каналу (1 канал)</span><span>Терапія</span><span class="num">2 800–3 500 ₴</span><span>1–2 візити</span><span style="color: var(--green-fg); font-size: 12px">Без змін</span></div>
+          <div class="pv" style="border-bottom: 0"><span class="mono muted">#4</span><span>Металокераміка (коронка)</span><span>Протезування</span><span class="num">5 200 ₴</span><span>2 візити</span><span style="color: var(--primary-strong); font-size: 12px; font-weight: 500">Нова</span></div>
+        </div>
+        <p class="muted" style="margin: 12px 20px 0; font-size: 12.5px">Рядки з помилками буде пропущено. Виправте файл і завантажте ще раз або продовжіть без них.</p>
+      </section>
+    </div>
+
+    <div style="padding: 16px 24px; display: flex; align-items: center; gap: 10px; background: var(--surface-2); border-top: 1px solid var(--border)">
+      <span class="muted" style="flex: 1; font-size: 13px">Буде додано <b class="num" style="color: var(--text)">31</b>, оновлено <b class="num" style="color: var(--text)">9</b>, пропущено <b class="num" style="color: var(--red-fg)">2</b></span>
+      <button class="btn btn-ghost">Назад</button>
+      <button class="btn btn-primary">Імпортувати 40 послуг</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

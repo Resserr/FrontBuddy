@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · Причини звернень</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--urgent-bg:#FDE6E6;--urgent-fg:#B41B1B;--urgent:#DC2626;--shadow-sm:0 1px 2px rgba(16,24,32,.05)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.sw{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border-strong);border:0;padding:0;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw.on{background:var(--primary-strong)}.sw.on::after{left:18px}
+.sw.lock{opacity:.5}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.rr{display:grid;grid-template-columns:24px minmax(0,1.2fr) minmax(0,1.6fr) 90px 44px 30px;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
+.rr .nm{font-weight:600}
+.rr .en{font-size:12px;color:var(--text-2)}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab on" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section class="card" style="flex: 1 1 600px; min-width: 0; overflow: hidden">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--border)">
+            <div style="flex: 1; min-width: 220px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Причини звернень</h2><p class="muted" style="margin: 2px 0 0; font-size: 13px">Бот просить пацієнта обрати одну з них, коли збирає запит на запис.</p></div>
+            <button class="btn btn-primary btn-sm"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Додати причину</button>
+          </div>
+          <div class="rr" style="background: var(--surface-2); padding-top: 9px; padding-bottom: 9px"><span></span><span class="eyebrow">Назва</span><span class="eyebrow">Підказка для бота</span><span class="eyebrow">Послуги</span><span class="eyebrow">Активна</span><span></span></div>
+          <div class="rr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div><div class="nm">Огляд</div><div class="en">en · Check-up</div></div><span class="muted" style="font-size: 13px">Плановий огляд, профілактика, «хочу перевіритись»</span><span class="num">6</span><button class="sw on" aria-label="Огляд активна" aria-pressed="true"></button><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+          <div class="rr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div><div class="nm">Чистка</div><div class="en">en · Cleaning</div></div><span class="muted" style="font-size: 13px">Професійна гігієна, Air Flow, зняття каменю</span><span class="num">4</span><button class="sw on" aria-label="Чистка активна" aria-pressed="true"></button><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+          <div class="rr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div><div class="nm">Консультація</div><div class="en">en · Consultation</div></div><span class="muted" style="font-size: 13px">Брекети, імплантація, план лікування, друга думка</span><span class="num">9</span><button class="sw on" aria-label="Консультація активна" aria-pressed="true"></button><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+          <div class="rr" style="background: var(--urgent-bg)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--urgent-fg)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><div class="nm" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">Біль / невідкладно</div><div class="en">en · Pain / emergency</div></div><span style="font-size: 13px; display: flex; flex-direction: column; gap: 4px"><span class="tag" style="background: var(--urgent); color: #fff; align-self: flex-start; height: 20px; font-size: 11px">Запускає термінову гілку</span><span class="muted">Бот одразу надсилає шаблон з телефоном клініки й 103 та кличе людину</span></span><span class="num">3</span><button class="sw on lock" aria-label="Завжди активна" aria-pressed="true" disabled></button><span title="Системна причина: не можна видалити" style="display: flex; justify-content: center; color: var(--text-3)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="rr" style="border-bottom: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div><div class="nm">Інше</div><div class="en">en · Other</div></div><span class="muted" style="font-size: 13px">Усе, що не підходить вище. Бот попросить коротко описати</span><span class="num">—</span><button class="sw on" aria-label="Інше активна" aria-pressed="true"></button><button class="ibtn" aria-label="Редагувати"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+        </section>
+        <aside class="card" style="flex: 1 1 280px; max-width: 340px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <p class="eyebrow">Пацієнт бачить</p>
+          <div style="border-radius: 14px; background: #E9EFF3; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+            <div style="background: #fff; padding: 9px 12px; border-radius: 14px; border-bottom-left-radius: 4px; font-size: 13px">З якого питання бажаєте записатися?</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 12.5px; font-weight: 500; color: #1C5BC2; text-align: center"><span style="padding: 8px; border-radius: 9px; background: rgba(255,255,255,.7)">Огляд</span><span style="padding: 8px; border-radius: 9px; background: rgba(255,255,255,.7)">Чистка</span><span style="padding: 8px; border-radius: 9px; background: rgba(255,255,255,.7)">Консультація</span><span style="padding: 8px; border-radius: 9px; background: rgba(255,255,255,.7)">Біль / невідкладно</span><span style="padding: 8px; border-radius: 9px; background: rgba(255,255,255,.7); grid-column: 1 / -1">Інше</span></div>
+          </div>
+          <p class="muted" style="margin: 0; font-size: 12.5px">Перетягніть рядки, щоб змінити порядок кнопок. «Біль / невідкладно» — системна причина: її не можна вимкнути чи видалити.</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · FrontBuddy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--red-fg:#A13A34;--violet-bg:#EEEAFB;--violet-fg:#5B45B0;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow-pop:0 2px 6px rgba(16,24,32,.06),0 28px 56px -16px rgba(16,24,32,.30)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost{color:var(--text-2)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.r-owner{background:#17212B;color:#fff}.r-admin{background:var(--violet-bg);color:var(--violet-fg)}.r-rec{background:var(--tint);color:var(--primary-strong)}.r-view{background:var(--surface-2);color:var(--text-2);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.mr{display:grid;grid-template-columns:minmax(240px,2fr) 150px 110px 130px 44px;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border)}
+.mr.h{background:var(--surface-2);padding-top:9px;padding-bottom:9px}
+.mr.h span{font-size:12px;font-weight:500;color:var(--text-2)}
+.ava{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.mi{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;border:0;background:none;text-align:left;font-size:13.5px;cursor:pointer}
+.own{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 6px;border-radius:5px;background:#17212B;color:#fff;font-size:10.5px;font-weight:600;margin-left:auto}
+.mx{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));font-size:12.5px;border-bottom:1px solid var(--border)}
+.mx>span{padding:7px 8px;text-align:center}.mx>span:first-child{text-align:left}
+.y{color:var(--green-fg);font-weight:700}.n{color:var(--text-3)}.v{color:var(--blue-fg);font-weight:500}
+.rc{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);flex:1;cursor:pointer;text-align:left;background:var(--surface)}
+.rc.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--tint);background:var(--surface)}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1140px; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="staff" lang="en" role="owner" hint-size="100%,1140px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" lang="en" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 32px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1200px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px"><div style="flex: 1; min-width: 260px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Staff</h1><p class="muted" style="margin: 2px 0 0">Who can confirm bookings, take over chats and change what the bot knows.</p></div><button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Invite member</button></div>
+
+      <section class="card" style="overflow-x: auto">
+        <div style="min-width: 720px">
+          <div class="mr h"><span>Member</span><span>Role</span><span>Status</span><span>Last active</span><span></span></div>
+          <div class="mr"><div style="display: flex; gap: 12px; align-items: center; min-width: 0"><span class="ava" style="background: linear-gradient(135deg, #C9EBE4, #9ED8CD); color: #0A5C52">NH</span><div style="min-width: 0"><div style="font-weight: 600">Nataliia Hnatiuk <span class="muted" style="font-weight: 400">(you)</span></div><div class="muted" style="font-size: 12.5px">nataliia@posmishka.ua</div></div></div><span><span class="tag r-owner"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zM5 20h14"/></svg>Owner</span></span><span class="tag" style="background: var(--green-bg); color: var(--green-fg); justify-self: start"><span class="dot"></span>Active</span><span class="muted num" style="font-size: 13px">Now</span><span></span></div>
+          <div class="mr"><div style="display: flex; gap: 12px; align-items: center; min-width: 0"><span class="ava" style="background: #DCEBFF; color: #1C5BC2">IM</span><div style="min-width: 0"><div style="font-weight: 600">Iryna Melnyk</div><div class="muted" style="font-size: 12.5px">iryna.melnyk@posmishka.ua</div></div></div><span><span class="tag r-rec">Receptionist</span></span><span class="tag" style="background: var(--green-bg); color: var(--green-fg); justify-self: start"><span class="dot"></span>Active</span><span class="muted num" style="font-size: 13px">2 min ago</span><button class="ibtn" aria-label="Actions for Iryna Melnyk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+          <div class="mr" style="background: var(--surface-2); position: relative"><div style="display: flex; gap: 12px; align-items: center; min-width: 0"><span class="ava" style="background: #FCE7F0; color: #A1356A">OT</span><div style="min-width: 0"><div style="font-weight: 600">Oksana Tkachuk</div><div class="muted" style="font-size: 12.5px">oksana.t@posmishka.ua</div></div></div><span><span class="tag r-rec">Receptionist</span></span><span class="tag" style="background: var(--green-bg); color: var(--green-fg); justify-self: start"><span class="dot"></span>Active</span><span class="muted num" style="font-size: 13px">Yesterday</span><button class="ibtn" aria-label="Actions for Oksana Tkachuk" aria-expanded="true" style="background: var(--surface-3); color: var(--text)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+            <div role="menu" style="position: absolute; right: 18px; top: 50px; z-index: 2; width: 250px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-pop); padding: 6px">
+              <button class="mi" role="menuitem"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Change role<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-left: auto; color: var(--text-3)"><path d="m9 18 6-6-6-6"/></svg></button>
+              <button class="mi" role="menuitem"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zM5 20h14"/></svg>Transfer ownership<span class="own">Owner only</span></button>
+              <div style="height: 1px; background: var(--border); margin: 6px 4px"></div>
+              <button class="mi" role="menuitem" style="color: var(--red-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Remove from clinic</button>
+            </div>
+          </div>
+          <div class="mr"><div style="display: flex; gap: 12px; align-items: center; min-width: 0"><span class="ava" style="background: var(--violet-bg); color: var(--violet-fg)">OK</span><div style="min-width: 0"><div style="font-weight: 600">Oleh Kovalenko</div><div class="muted" style="font-size: 12.5px">dr.kovalenko@posmishka.ua</div></div></div><span><span class="tag r-admin">Administrator</span></span><span class="tag" style="background: var(--green-bg); color: var(--green-fg); justify-self: start"><span class="dot"></span>Active</span><span class="muted num" style="font-size: 13px">3 days ago</span><button class="ibtn" aria-label="Actions for Oleh Kovalenko"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+          <div class="mr"><div style="display: flex; gap: 12px; align-items: center; min-width: 0"><span class="ava" style="background: var(--surface-3); color: var(--text-2)">VL</span><div style="min-width: 0"><div style="font-weight: 600">Viktor Lysenko</div><div class="muted" style="font-size: 12.5px">accounting@posmishka.ua</div></div></div><span><span class="tag r-view">Viewer</span></span><span class="tag" style="background: var(--green-bg); color: var(--green-fg); justify-self: start"><span class="dot"></span>Active</span><span class="muted num" style="font-size: 13px">Last week</span><button class="ibtn" aria-label="Actions for Viktor Lysenko"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+          <div class="mr" style="border-bottom: 0"><div style="display: flex; gap: 12px; align-items: center; min-width: 0"><span class="ava" style="border: 1.5px dashed var(--border-strong); color: var(--text-3)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div style="min-width: 0"><div style="font-weight: 600">roman.b@posmishka.ua</div><div class="muted" style="font-size: 12.5px">Invited by Nataliia · expires in 5 days</div></div></div><span><span class="tag r-rec">Receptionist</span></span><span class="tag" style="background: var(--amber-bg); color: var(--amber-fg); justify-self: start"><span class="dot"></span>Invited</span><button class="btn btn-sm btn-ghost" style="justify-self: start; padding: 0 6px; color: var(--primary-strong)">Resend</button><button class="ibtn" aria-label="Actions for invitation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+        </div>
+      </section>
+      <p class="muted" style="margin: 0; font-size: 12.5px; display: flex; gap: 8px; align-items: center"><span class="own" style="margin: 0">Owner only</span>Actions with this mark are hidden for Administrators.</p>
+    </main>
+  </div>
+
+  <div role="dialog" aria-labelledby="invh" style="position: absolute; right: 24px; top: 480px; width: 520px; max-width: calc(100% - 32px); background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; overflow: hidden">
+    <div style="padding: 20px 22px 14px; display: flex; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--border)"><div style="flex: 1"><h2 id="invh" style="margin: 0; font-size: 18px; font-weight: 650">Invite to Стоматологія Посмішка</h2><p class="muted" style="margin: 2px 0 0; font-size: 13px">They'll sign in with Microsoft using this email.</p></div><button class="ibtn" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 16px">
+      <div><label for="ie" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px">Work email</label><input id="ie" value="sofiia.r@posmishka.ua" style="width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--primary); box-shadow: 0 0 0 3px var(--tint); border-radius: 10px; outline: 0"></div>
+      <div><span style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px">Role</span><div style="display: flex; gap: 8px"><button class="rc"><b style="font-size: 13.5px">Administrator</b><span class="muted" style="font-size: 12px">Setup &amp; knowledge</span></button><button class="rc on" aria-pressed="true"><b style="font-size: 13.5px; color: var(--primary-strong)">Receptionist</b><span class="muted" style="font-size: 12px">Inbox &amp; chats</span></button><button class="rc"><b style="font-size: 13.5px">Viewer</b><span class="muted" style="font-size: 12px">Read-only</span></button></div></div>
+      <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden">
+        <div class="mx" style="background: var(--surface-2); font-weight: 600; color: var(--text-2); font-size: 11.5px"><span>Permission</span><span>Owner</span><span>Admin</span><span style="color: var(--primary-strong); background: var(--tint)">Recep.</span><span>Viewer</span></div>
+        <div class="mx"><span>Confirm &amp; decline bookings</span><span class="y">✓</span><span class="y">✓</span><span class="y" style="background: var(--tint)">✓</span><span class="v">view</span></div>
+        <div class="mx"><span>Take over conversations</span><span class="y">✓</span><span class="y">✓</span><span class="y" style="background: var(--tint)">✓</span><span class="n">—</span></div>
+        <div class="mx"><span>Edit knowledge</span><span class="y">✓</span><span class="y">✓</span><span class="n" style="background: var(--tint)">—</span><span class="v">view</span></div>
+        <div class="mx"><span>Telegram &amp; go-live</span><span class="y">✓</span><span class="y">✓</span><span class="n" style="background: var(--tint)">—</span><span class="n">—</span></div>
+        <div class="mx"><span>Invite staff</span><span class="y">✓</span><span class="y">✓</span><span class="n" style="background: var(--tint)">—</span><span class="n">—</span></div>
+        <div class="mx" style="border-bottom: 0"><span>Delete patient data</span><span class="y">✓</span><span class="n">—</span><span class="n" style="background: var(--tint)">—</span><span class="n">—</span></div>
+      </div>
+    </div>
+    <div style="padding: 14px 22px; display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-2); border-top: 1px solid var(--border)"><button class="btn btn-ghost">Cancel</button><button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Send invitation</button></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1140}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

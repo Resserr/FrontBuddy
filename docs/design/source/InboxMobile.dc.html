@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Вхідні · мобільний</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--glass:rgba(255,255,255,.8);--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--blue:#2F7BEA;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--coral:#F2754E;--urgent:#DC2626;--shadow-sm:0 1px 2px rgba(16,24,32,.05)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.fb a{text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:500;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.win{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;border:1px solid var(--border);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--surface)}
+.card{display:flex;gap:12px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);color:var(--text)!important}
+.ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex:none}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--text-2);white-space:nowrap;flex:none}
+.fchip.on{background:var(--tint);border-color:var(--tint-2);color:var(--primary-strong)}
+.tabb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--text-2);position:relative;padding-top:8px;border:0;background:none;min-height:56px}
+.tabb.on{color:var(--primary-strong)}
+.badge{position:absolute;top:3px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;font-size:10px;font-weight:700;line-height:16px;text-align:center;color:#fff}
+.pulse{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:fbp 1.6s ease-out infinite}
+@keyframes fbp{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+</style>
+</helmet>
+<div class="fb" style="width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 10px; background: var(--glass); backdrop-filter: blur(14px)">
+    <span style="width: 34px; height: 34px; border-radius: 10px; background: var(--tint); color: var(--primary-strong); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">СП</span>
+    <div style="flex: 1; min-width: 0"><div style="font-size: 20px; font-weight: 650; letter-spacing: -0.02em">Вхідні запити</div><div class="muted" style="font-size: 12px; display: flex; align-items: center; gap: 6px">Посмішка · <span style="color: var(--amber-fg); font-weight: 600">Тестовий режим</span></div></div>
+    <button aria-label="Сповіщення" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--surface-2); display: flex; align-items: center; justify-content: center; position: relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 2px var(--surface-2)"></span></button>
+  </header>
+
+  <a href="ConversationMobile.dc.html" style="margin: 4px 16px 10px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--urgent); color: #fff; box-shadow: 0 10px 20px -10px rgba(220,38,38,.6)">
+    <span class="pulse"></span>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><b style="font-size: 13.5px">Терміново · Олена</b><span style="font-size: 12px; opacity: .9">Набряк і температура. Шаблон з 103 надіслано</span></span>
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </a>
+
+  <div style="display: flex; gap: 8px; padding: 0 16px 12px; overflow: hidden">
+    <button class="fchip on">Нові <b class="num" style="font-weight: 600">7</b></button>
+    <button class="fchip">Інший час <span class="num">3</span></button>
+    <button class="fchip">Підтверджені <span class="num">24</span></button>
+  </div>
+
+  <div style="flex: 1; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 10px">
+    <a href="#" class="card" style="box-shadow: 0 0 0 1px var(--blue-bg), var(--shadow-sm)"><span class="ava" style="background: #FCE7F0; color: #A1356A">О</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--blue)"></span><b>Олена</b><span class="num" style="margin-left: auto; font-size: 12px; color: var(--blue-fg); font-weight: 600">щойно</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip" style="background: var(--blue-bg); color: var(--blue-fg)">Новий пацієнт</span><span class="chip">Чистка</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><span class="win">Пн 26.10 · 09–12</span><span class="win">Ср 28.10 · 14–18</span></span></span></a>
+    <a href="#" class="card"><span class="ava" style="background: #DCEBFF; color: #1C5BC2">А</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 6px"><b>Андрій</b><span class="num muted" style="margin-left: auto; font-size: 12px">12 хв</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Повторний</span><span class="chip">Огляд</span><span class="chip">Будь-який лікар</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><span class="win">Ср 28.10 · після 17</span><span class="win">+2</span></span></span></a>
+    <a href="#" class="card"><span class="ava" style="background: #EEEAFB; color: #5B45B0">М</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--blue)"></span><b>Марія</b><span class="num muted" style="margin-left: auto; font-size: 12px">38 хв</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip" style="background: var(--blue-bg); color: var(--blue-fg)">Новий пацієнт</span><span class="chip">Консультація</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><span class="win">Пт 30.10 · 12–15</span></span></span></a>
+    <a href="#" class="card"><span class="ava" style="background: #E6F5EB; color: #1D743B">Т</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; align-items: center; gap: 6px"><b>Тарас</b><span class="num muted" style="margin-left: auto; font-size: 12px">1 год</span></span><span style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Повторний</span><span class="chip" style="color: var(--primary-strong); background: var(--tint)">Перенесення #1037</span></span></span></a>
+  </div>
+
+  <nav aria-label="Навігація" style="display: flex; border-top: 1px solid var(--border); background: var(--glass); backdrop-filter: blur(14px); padding-bottom: 14px">
+    <button class="tabb on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Вхідні<span class="badge" style="background: var(--blue)">7</span></button>
+    <button class="tabb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Розмови<span class="badge" style="background: var(--coral)">3</span></button>
+    <button class="tabb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Знання</button>
+    <button class="tabb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>Ще</button>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

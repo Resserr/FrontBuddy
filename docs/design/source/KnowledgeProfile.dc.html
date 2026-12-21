@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · Профіль клініки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--on-primary:#FFFFFF;--tint:#E6F6F3;--tint-2:#C9EBE4;--glass:rgba(255,255,255,.74);--blue-bg:#EAF2FE;--blue-fg:#1C5BC2;--green-bg:#E6F5EB;--green-fg:#1D743B;--green:#2E9E57;--amber-bg:#FDF1DB;--amber-fg:#875405;--amber:#E39B17;--red-bg:#FBECEA;--red-fg:#A13A34;--red:#C9524B;--urgent-bg:#FDE6E6;--urgent-fg:#B41B1B;--urgent:#DC2626;--coral:#F2754E;--b-patient:#F0F3F6;--b-ai:#E2F4F0;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow-pop:0 2px 6px rgba(16,24,32,.05),0 24px 48px -16px rgba(16,24,32,.22)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button,.fb input,.fb textarea,.fb select{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none!important;background:none}
+.btn-sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+.btn-primary{background:var(--primary-strong);color:var(--on-primary)!important;box-shadow:0 1px 2px rgba(10,125,111,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn-secondary{background:var(--surface);color:var(--text)!important;border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost{color:var(--text-2)!important}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.input{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);color:var(--text);width:100%;font-size:14px}
+textarea.input{padding:10px 12px;line-height:1.55;resize:vertical}
+.label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.help{font-size:12px;color:var(--text-2);margin:6px 0 0}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none!important}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2);font-variant-numeric:tabular-nums}
+.sec-h{display:flex;flex-direction:column;gap:2px;padding:18px 22px;border-bottom:1px solid var(--border)}
+.sec-b{padding:20px 22px;display:grid;gap:18px}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+        <span class="muted" style="font-size: 13px; display: flex; align-items: center; gap: 6px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--green)"><path d="M20 6 9 17l-5-5"/></svg>Збережено · 2 хв тому</span>
+      </div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab on" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <section class="card">
+            <div class="sec-h"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Основне</h2><p class="muted" style="margin: 0; font-size: 13px">Так клініку бачать пацієнти в Telegram.</p></div>
+            <div class="sec-b" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+              <div style="grid-column: 1 / -1"><label class="label" for="p1">Назва клініки</label><input id="p1" class="input" value="Стоматологія Посмішка"></div>
+              <div><label class="label" for="p2">Місто</label><input id="p2" class="input" value="Тернопіль"></div>
+              <div><label class="label" for="p3">Адреса</label><input id="p3" class="input" value="вул. Руська, 18, 2 поверх"></div>
+              <div style="grid-column: 1 / -1"><label class="label" for="p4">Посилання на карту</label><div class="input"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><input id="p4" value="https://maps.app.goo.gl/Posmishka-Ternopil" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none"><a href="#" aria-label="Відкрити карту" style="display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div></div>
+              <div><label class="label" for="p5">Телефон рецепції</label><input id="p5" class="input num" value="+380 352 52 14 70"></div>
+              <div><label class="label" for="p6">Додатковий телефон <span class="muted" style="font-weight: 400">· необовʼязково</span></label><input id="p6" class="input num" value="+380 67 352 14 70"></div>
+            </div>
+          </section>
+
+          <section class="card" style="border-color: rgba(220,38,38,.25)">
+            <div class="sec-h" style="flex-direction: row; align-items: center; gap: 12px"><span style="width: 32px; height: 32px; border-radius: 10px; background: var(--urgent-bg); color: var(--urgent-fg); display: flex; align-items: center; justify-content: center; flex: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></span><div style="flex: 1"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Невідкладна допомога</h2><p class="muted" style="margin: 0; font-size: 13px">Обовʼязково для запуску. Бот надсилає цей текст дослівно, коли пацієнт описує термінові симптоми.</p></div><span class="tag" style="background: var(--green-bg); color: var(--green-fg)">Готово</span></div>
+            <div class="sec-b" style="grid-template-columns: 160px minmax(0, 1fr)">
+              <div><label class="label" for="p7">Екстрений номер</label><input id="p7" class="input num" value="103" style="font-weight: 600"><p class="help">Швидка допомога в Україні</p></div>
+              <div><label class="label" for="p8" style="display: flex; align-items: center; gap: 6px">Текст термінового повідомлення <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-2)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></label><textarea id="p8" class="input" rows="3">Ваші симптоми можуть потребувати невідкладної допомоги. Зателефонуйте нам зараз: +380 352 52 14 70. Якщо важко дихати чи ковтати або набряк швидко росте — телефонуйте 103.</textarea><p class="help">Ніколи не генерується AI. Переклади — у розділі «Мови та зберігання».</p></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="sec-h"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Конфіденційність</h2><p class="muted" style="margin: 0; font-size: 13px">Бот показує це посилання на початку кожної нової розмови разом із повідомленням про AI.</p></div>
+            <div class="sec-b"><div><label class="label" for="p9">Посилання на політику конфіденційності</label><div class="input"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--text-3)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><input id="p9" value="https://posmishka.ua/privacy" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none"></div></div></div>
+          </section>
+        </div>
+
+        <aside style="flex: 1 1 300px; max-width: 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <p class="eyebrow">Як це бачить пацієнт</p>
+            <div style="border-radius: 14px; background: #E9EFF3; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <div style="align-self: flex-end; max-width: 85%; background: #DDF3D8; padding: 8px 11px; border-radius: 14px; border-bottom-right-radius: 4px; font-size: 13px">Де ви знаходитесь?</div>
+              <div style="align-self: flex-start; max-width: 92%; background: #fff; padding: 9px 12px; border-radius: 14px; border-bottom-left-radius: 4px; font-size: 13px; line-height: 1.45"><b style="font-size: 10px; color: var(--primary-strong); margin-right: 4px">AI</b>Ми у Тернополі: вул. Руська, 18, 2 поверх. <span style="color: #1C5BC2; text-decoration: underline">Відкрити на карті</span>. Телефон рецепції: <span class="num">+380 352 52 14 70</span>.</div>
+            </div>
+            <p class="muted" style="margin: 0; font-size: 12px">У Telegram бот — праворуч у пацієнта. У FrontBuddy навпаки, як з боку клініки.</p>
+          </div>
+          <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><p class="eyebrow">Повнота знань</p><span class="num" style="font-weight: 650">78%</span></div>
+            <div style="height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden"><div style="width: 78%; height: 100%; background: var(--primary)"></div></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+              <span style="display: flex; gap: 8px; align-items: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--green)"><path d="M20 6 9 17l-5-5"/></svg>Профіль і невідкладна допомога</span>
+              <span style="display: flex; gap: 8px; align-items: center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--green)"><path d="M20 6 9 17l-5-5"/></svg>Години роботи</span>
+              <span style="display: flex; gap: 8px; align-items: center; color: var(--amber-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>3 послуги без ціни</span>
+              <span style="display: flex; gap: 8px; align-items: center; color: var(--amber-fg)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>2 документи чекають перевірки</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

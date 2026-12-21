@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Знання · Лікарі</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg);--bg:#F7F9FA;--surface:#FFFFFF;--surface-2:#F3F6F8;--surface-3:#EBEFF3;--border:#E5EAEF;--border-strong:#D4DBE2;--text:#17212B;--text-2:#5F6B79;--text-3:#8E99A5;--primary:#0E9F8E;--primary-strong:#0A7D6F;--tint:#E6F6F3;--tint-2:#C9EBE4;--shadow-sm:0 1px 2px rgba(16,24,32,.05);--shadow:0 1px 2px rgba(16,24,32,.04),0 6px 16px -6px rgba(16,24,32,.10)}
+.fb{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.fb *{box-sizing:border-box}
+.fb button{font:inherit;color:inherit}
+.fb a{color:var(--primary-strong);text-decoration:none}
+.muted{color:var(--text-2)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;background:none}
+.btn-primary{background:var(--primary-strong);color:#fff}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text-2);cursor:pointer;padding:0;flex:none}
+.chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:500;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;text-transform:uppercase}
+.sw{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border-strong);border:0;padding:0;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw.on{background:var(--primary-strong)}.sw.on::after{left:18px}
+.ktabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.ktab{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:14px;font-weight:500;color:var(--text-2)!important;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ktab.on{color:var(--text)!important;border-bottom-color:var(--primary)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.dc{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.ph{height:132px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;position:relative}
+.ph .ini{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:650;box-shadow:0 4px 12px -4px rgba(16,24,32,.15)}
+.ph svg.sil{position:absolute;right:16px;top:14px;opacity:.35}
+.db{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.df{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--border);font-size:13px}
+</style>
+</helmet>
+<div class="fb" style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 232px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border)"><dc-import name="Sidebar" active="know" role="owner" hint-size="100%,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="owner" hint-size="100%,60px"></dc-import>
+    <main style="flex: 1; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1240px">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Знання</h1><p class="muted" style="margin: 0">Усе, що бот знає про клініку. Він відповідає лише з цих даних і нічого не вигадує.</p></div>
+      <nav class="ktabs" aria-label="Розділи знань">
+        <a class="ktab" href="KnowledgeProfile.dc.html">Профіль клініки</a>
+        <a class="ktab" href="KnowledgeHours.dc.html">Години роботи</a>
+        <a class="ktab" href="KnowledgeReasons.dc.html">Причини звернень <span class="cnt">5</span></a>
+        <a class="ktab" href="KnowledgeServices.dc.html">Послуги й ціни <span class="cnt">42</span></a>
+        <a class="ktab on" href="KnowledgeDentists.dc.html">Лікарі <span class="cnt">4</span></a>
+        <a class="ktab" href="KnowledgeFaq.dc.html">FAQ <span class="cnt">18</span></a>
+        <a class="ktab" href="KnowledgePolicies.dc.html">Політики</a>
+        <a class="ktab" href="KnowledgeDocs.dc.html">Документи <span class="cnt">18</span></a>
+      </nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><p class="muted" style="margin: 0; flex: 1; min-width: 260px">Пацієнти можуть обрати лікаря, коли залишають запит. Неактивних лікарів бот не пропонує.</p><button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Додати лікаря</button></div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+        <article class="dc">
+          <div class="ph" style="background: linear-gradient(140deg, #E6F6F3, #CDEDE7)"><svg class="sil" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#0A7D6F" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="ini" style="color: #0A7D6F">ОК</span><button class="ibtn" aria-label="Завантажити фото" style="background: rgba(255,255,255,.7)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button></div>
+          <div class="db"><div><div style="font-weight: 650; font-size: 15.5px">Д-р Олег Коваленко</div><div class="muted" style="font-size: 13px">Терапевт, ендодонтист</div></div><div style="display: flex; gap: 4px"><span class="chip mono">uk</span><span class="chip mono">en</span></div><p class="muted" style="margin: 0; font-size: 13px">15 років досвіду. Лікування каналів під мікроскопом, складні реставрації.</p></div>
+          <div class="df"><span>Активний</span><button class="sw on" aria-label="Активний" aria-pressed="true"></button></div>
+        </article>
+        <article class="dc">
+          <div class="ph" style="background: linear-gradient(140deg, #EEEAFB, #DCD4F7)"><svg class="sil" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#5B45B0" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="ini" style="color: #5B45B0">АШ</span><button class="ibtn" aria-label="Завантажити фото" style="background: rgba(255,255,255,.7)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button></div>
+          <div class="db"><div><div style="font-weight: 650; font-size: 15.5px">Д-р Анна Шевчук</div><div class="muted" style="font-size: 13px">Ортодонт</div></div><div style="display: flex; gap: 4px"><span class="chip mono">uk</span><span class="chip mono">en</span><span class="chip mono">pl</span></div><p class="muted" style="margin: 0; font-size: 13px">Брекети й елайнери для дорослих і підлітків. Безкоштовна перша консультація.</p></div>
+          <div class="df"><span>Активна</span><button class="sw on" aria-label="Активна" aria-pressed="true"></button></div>
+        </article>
+        <article class="dc">
+          <div class="ph" style="background: linear-gradient(140deg, #EAF2FE, #D3E3FC)"><svg class="sil" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#1C5BC2" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="ini" style="color: #1C5BC2">МБ</span><button class="ibtn" aria-label="Завантажити фото" style="background: rgba(255,255,255,.7)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button></div>
+          <div class="db"><div><div style="font-weight: 650; font-size: 15.5px">Д-р Мирослав Бондар</div><div class="muted" style="font-size: 13px">Хірург-імплантолог</div></div><div style="display: flex; gap: 4px"><span class="chip mono">uk</span></div><p class="muted" style="margin: 0; font-size: 13px">Видалення будь-якої складності, імплантація, кісткова пластика.</p></div>
+          <div class="df"><span>Активний</span><button class="sw on" aria-label="Активний" aria-pressed="true"></button></div>
+        </article>
+        <article class="dc" style="opacity: .72">
+          <div class="ph" style="background: var(--surface-2)"><svg class="sil" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#5F6B79" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="ini" style="color: #5F6B79">ХЛ</span><span class="chip" style="background: rgba(255,255,255,.9)">Неактивна</span></div>
+          <div class="db"><div><div style="font-weight: 650; font-size: 15.5px">Д-р Христина Левицька</div><div class="muted" style="font-size: 13px">Дитячий стоматолог</div></div><div style="display: flex; gap: 4px"><span class="chip mono">uk</span></div><p class="muted" style="margin: 0; font-size: 13px">Лікування дітей від 3 років, адаптаційні візити. Повертається у січні.</p></div>
+          <div class="df"><span class="muted">Бот не пропонує</span><button class="sw" aria-label="Неактивна" aria-pressed="false"></button></div>
+        </article>
+        <button style="min-height: 330px; border: 1.5px dashed var(--border-strong); border-radius: 16px; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--text-2); cursor: pointer"><span style="width: 44px; height: 44px; border-radius: 50%; background: var(--tint); color: var(--primary-strong); display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span style="font-weight: 500; color: var(--text)">Додати лікаря</span><span style="font-size: 12.5px">Імʼя, спеціалізація, мови</span></button>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
