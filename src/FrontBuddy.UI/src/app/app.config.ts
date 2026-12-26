@@ -1,4 +1,4 @@
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
   DOCUMENT,
@@ -10,7 +10,12 @@ import {
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideLucideConfig } from '@lucide/angular';
+import { MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
+import { provideAuth } from '@core/auth/auth-build';
+import { apiErrorInterceptor } from '@core/http/api-error.interceptor';
+import { authInterceptor } from '@core/http/auth.interceptor';
+import { clinicInterceptor } from '@core/http/clinic.interceptor';
 import { TranslocoHttpLoader } from '@core/i18n/transloco-loader';
 import { TranslocoTitleStrategy } from '@core/i18n/transloco-title.strategy';
 import { UiLanguageService } from '@core/i18n/ui-language.service';
@@ -25,7 +30,12 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: TitleStrategy, useClass: TranslocoTitleStrategy },
-    provideHttpClient(withFetch()),
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([authInterceptor, clinicInterceptor, apiErrorInterceptor]),
+    ),
+    ...provideAuth(),
+    MessageService,
     provideTransloco({
       config: {
         availableLangs: [...UI_LANGUAGES],
@@ -50,8 +60,9 @@ export const appConfig: ApplicationConfig = {
     provideLucideConfig({ size: 16, strokeWidth: 1.75 }),
     provideAppInitializer(() => {
       inject(UiLanguageService).restore();
-      const search = inject(DOCUMENT).defaultView?.location.search ?? '';
-      applyShellPreview(inject(ShellStateService), new URLSearchParams(search));
+      const document = inject(DOCUMENT);
+      const search = document.defaultView?.location.search ?? '';
+      applyShellPreview(inject(ShellStateService), new URLSearchParams(search), document);
     }),
   ],
 };

@@ -9,11 +9,13 @@ import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
 import { Menu } from 'primeng/menu';
+import { Skeleton } from 'primeng/skeleton';
 import { OverlayBadge } from 'primeng/overlaybadge';
 import { SelectButton } from 'primeng/selectbutton';
 import { Tag } from 'primeng/tag';
 import { UiLanguageService } from '@core/i18n/ui-language.service';
 import { UiLanguage } from '@core/i18n/ui-languages';
+import { SessionService } from '@core/session/session.service';
 import { ShellStateService } from '@core/shell/shell-state.service';
 
 @Component({
@@ -29,6 +31,7 @@ import { ShellStateService } from '@core/shell/shell-state.service';
     Menu,
     OverlayBadge,
     SelectButton,
+    Skeleton,
     Tag,
     LucideBell,
     LucideChevronDown,
@@ -40,6 +43,7 @@ import { ShellStateService } from '@core/shell/shell-state.service';
 export class TopbarComponent {
   protected readonly state = inject(ShellStateService);
   protected readonly language = inject(UiLanguageService);
+  protected readonly session = inject(SessionService);
 
   /** Language codes, not copy: shown as-is in both UI languages. */
   protected readonly languageOptions: { label: string; value: UiLanguage }[] = [
@@ -49,9 +53,8 @@ export class TopbarComponent {
 
   private readonly signOutLabel = translateSignal('shell.topbar.signOut');
 
-  /** Sign-out is a placeholder until auth exists. */
   protected readonly accountMenu = computed<MenuItem[]>(() => [
-    { label: this.signOutLabel(), disabled: true },
+    { label: this.signOutLabel(), command: () => void this.session.signOut() },
   ]);
 
   protected setLanguage(lang: UiLanguage | null): void {

@@ -16,25 +16,41 @@
     <span class="sb-brand">{{ 'app.name' | transloco }}</span>
   </div>
 
-  @if (state.clinic(); as clinic) {
-    <button type="button" class="sb-clinic" data-testid="clinic-switcher">
-      <span class="sb-clinic-avatar" aria-hidden="true">{{ clinic.initials }}</span>
-      <span class="flex min-w-0 flex-1 flex-col">
-        <span class="sb-clinic-name">{{ clinic.name }}</span>
-        <span class="sb-clinic-meta">
-          @if (state.roleKey(); as roleKey) {
+  @if (session.status() === 'loading') {
+    <p-skeleton height="50px" borderRadius="12px" data-testid="clinic-skeleton" />
+  } @else if (state.clinic(); as clinic) {
+    @if (canSwitch()) {
+      <a class="sb-clinic" routerLink="/clinics" data-testid="clinic-switcher">
+        <ng-container *ngTemplateOutlet="clinicInfo; context: { $implicit: clinic }" />
+        <span class="sr-only">{{ 'shell.clinic.switch' | transloco }}</span>
+        <svg lucideChevronsUpDown [size]="14" class="sb-muted-icon" aria-hidden="true"></svg>
+      </a>
+    } @else {
+      <div class="sb-clinic sb-clinic-static" data-testid="clinic-current">
+        <ng-container *ngTemplateOutlet="clinicInfo; context: { $implicit: clinic }" />
+      </div>
+    }
+  }
+
+  <ng-template #clinicInfo let-clinic>
+    <span class="sb-clinic-avatar" aria-hidden="true">{{ clinic.initials }}</span>
+    <span class="flex min-w-0 flex-1 flex-col">
+      <span class="sb-clinic-name" [title]="clinic.name">{{ clinic.name }}</span>
+      <span class="sb-clinic-meta">
+        @if (state.roleKey(); as roleKey) {
+          @if (clinic.city) {
             {{
               'shell.clinic.meta' | transloco: { city: clinic.city, role: (roleKey | transloco) }
             }}
           } @else {
-            {{ clinic.city }}
+            {{ roleKey | transloco }}
           }
-        </span>
+        } @else {
+          {{ clinic.city }}
+        }
       </span>
-      <span class="sr-only">{{ 'shell.clinic.switch' | transloco }}</span>
-      <svg lucideChevronsUpDown [size]="14" class="sb-muted-icon"></svg>
-    </button>
-  }
+    </span>
+  </ng-template>
 
   <div class="flex flex-col gap-0.5">
     <p class="sb-sec">{{ 'shell.section.work' | transloco }}</p>
@@ -91,21 +107,23 @@
     </a>
   </div>
 
-  <div class="flex flex-col gap-0.5">
-    <p class="sb-sec">{{ 'shell.section.setup' | transloco }}</p>
-    @for (item of setupNav; track item.path) {
-      <a
-        class="sb-nav"
-        [routerLink]="item.path"
-        routerLinkActive="on"
-        ariaCurrentWhenActive="page"
-        [attr.data-testid]="item.testId"
-      >
-        <svg [lucideIcon]="item.icon"></svg>
-        <span class="lbl">{{ item.labelKey | transloco }}</span>
-      </a>
-    }
-  </div>
+  @if (showSetup()) {
+    <div class="flex flex-col gap-0.5" data-testid="setup-nav">
+      <p class="sb-sec">{{ 'shell.section.setup' | transloco }}</p>
+      @for (item of setupNav; track item.path) {
+        <a
+          class="sb-nav"
+          [routerLink]="item.path"
+          routerLinkActive="on"
+          ariaCurrentWhenActive="page"
+          [attr.data-testid]="item.testId"
+        >
+          <svg [lucideIcon]="item.icon"></svg>
+          <span class="lbl">{{ item.labelKey | transloco }}</span>
+        </a>
+      }
+    </div>
+  }
 
   <div class="flex-1"></div>
 
@@ -127,7 +145,7 @@
         <svg lucideArrowRight [size]="14"></svg>
       </a>
     </div>
-  } @else {
+  } @else if (state.botMode() === 'live') {
     <div class="sb-card sb-card-live flex items-center gap-2.5 px-3.5 py-3" data-testid="bot-live">
       <span class="sb-dot" aria-hidden="true"></span>{{ 'shell.bot.liveText' | transloco }}
     </div>

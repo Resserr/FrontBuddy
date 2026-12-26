@@ -8,6 +8,7 @@ UI designs: `docs/design/` (screen map in `README.md`, tokens in `tokens.md`). U
 - .NET 10 (SDK pinned in `global.json`), ASP.NET Core minimal APIs, MediatR, EF Core + SQL Server (Azure SQL `VECTOR` for RAG)
 - AI: Microsoft Agent Framework over Azure OpenAI (EU deployment). `src/FrontBuddy.Ai` (Python/LangChain) is a throwaway prototype: don't extend it or call it from .NET
 - Web app: Angular 22 at `src/FrontBuddy.UI` (PrimeNG + Tailwind + Transloco, live updates via SignalR). Frontend rules and commands: `src/FrontBuddy.UI/CLAUDE.md`
+  - Local sign-in: run the API, `npm start` in `src/FrontBuddy.UI`, then paste the `dotnet user-jwts` token below into the "Development only" panel on the sign-in page
 - Azure, Poland Central, via Terraform in `deployment/terraform`. Keep it cheap: single `prod` env, no new Azure services without a measured need
 
 ## Backend commands (run from repo root)

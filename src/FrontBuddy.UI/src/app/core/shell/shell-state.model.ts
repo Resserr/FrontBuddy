@@ -7,7 +7,8 @@ export type ConnectionState = 'connected' | 'reconnecting' | 'disconnected';
 
 export interface ShellClinic {
   name: string;
-  city: string;
+  /** Not returned by the API yet; the sidebar shows only the role without it. */
+  city?: string;
   initials: string;
 }
 

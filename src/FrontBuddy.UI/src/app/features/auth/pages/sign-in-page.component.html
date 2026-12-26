@@ -1,0 +1,169 @@
+<div class="si flex min-h-dvh flex-wrap">
+  <aside class="si-brand flex flex-col justify-between gap-8 px-12 py-10">
+    <div class="flex items-center gap-2.5">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="8" class="si-logo-bg" />
+        <path
+          class="si-logo-fg"
+          d="M8 8.5h12a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-5.2L10 22v-3.5H8A2.5 2.5 0 0 1 5.5 16v-5A2.5 2.5 0 0 1 8 8.5Z"
+        />
+        <circle cx="10.8" cy="13.5" r="1.25" class="si-logo-bg" />
+        <circle cx="14" cy="13.5" r="1.25" class="si-logo-bg" />
+        <circle cx="17.2" cy="13.5" r="1.25" class="si-logo-bg" />
+      </svg>
+      <span class="si-wordmark">{{ 'app.name' | transloco }}</span>
+    </div>
+
+    <!-- Decorative product preview with sample data -->
+    <div class="si-scene" aria-hidden="true">
+      <svg
+        class="si-ill"
+        viewBox="0 0 560 400"
+        fill="none"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M10 352h540" stroke-opacity=".3" />
+        <rect
+          x="292"
+          y="30"
+          width="196"
+          height="250"
+          rx="98"
+          class="f-surface"
+          stroke-opacity=".55"
+        />
+        <path d="M390 30v250M292 170h196" stroke-opacity=".3" />
+        <circle cx="440" cy="96" r="22" class="f-sun" stroke="none" />
+        <path d="M318 236c30-22 62-30 96-18s52 8 70-6" stroke-opacity=".35" />
+        <circle cx="96" cy="96" r="28" class="f-surface" stroke-opacity=".6" />
+        <path d="M96 80v16l10 7" stroke-opacity=".7" />
+        <rect
+          x="40"
+          y="246"
+          width="246"
+          height="106"
+          rx="10"
+          class="f-surface"
+          stroke-opacity=".6"
+        />
+        <path d="M30 246h266" stroke-width="2.2" stroke-opacity=".75" />
+        <path d="M58 280h90M58 296h60" stroke-opacity=".25" />
+        <rect x="160" y="186" width="92" height="56" rx="8" class="f-tint" stroke-opacity=".7" />
+        <path d="M206 242v4M188 246h36" stroke-opacity=".7" />
+        <path d="M176 204h40M176 216h58M176 228h30" class="s-primary" stroke-opacity=".55" />
+        <rect x="476" y="292" width="46" height="60" rx="9" class="f-surface" stroke-opacity=".6" />
+        <path
+          d="M499 292c-22-30-30-62-8-94M499 292c20-28 36-52 22-90M499 292c-3-34 1-66 1-98"
+          class="s-primary"
+          stroke-opacity=".7"
+        />
+        <path
+          d="M491 198c-12 2-18-6-18-16 10 0 18 6 18 16ZM521 202c10-2 16-10 14-20-10 2-16 10-14 20ZM500 194c-8-6-8-16-2-24 8 6 8 16 2 24Z"
+          class="f-tint-2 s-primary"
+          stroke-opacity=".6"
+        />
+        <path
+          d="M330 300h86a6 6 0 0 1 6 6v10h-98v-10a6 6 0 0 1 6-6ZM338 300v-46a8 8 0 0 1 8-8h54a8 8 0 0 1 8 8v46M334 316v36M412 316v36"
+          class="f-surface"
+          stroke-opacity=".55"
+        />
+      </svg>
+
+      <div class="si-chat flex flex-col gap-2 p-3">
+        <div class="flex items-center gap-2 text-[12px] font-semibold">
+          <span class="si-chat-avatar">{{ 'auth.brand.clinicInitials' | transloco }}</span>
+          {{ 'auth.brand.botHandle' | transloco }}
+          <span class="fb-muted ml-auto font-medium">{{ 'auth.brand.channel' | transloco }}</span>
+        </div>
+        <div class="si-bub si-bub-patient">{{ 'auth.brand.chatPatient' | transloco }}</div>
+        <div class="si-bub si-bub-ai">
+          <b class="si-ai">{{ 'auth.brand.aiLabel' | transloco }}</b
+          >{{ 'auth.brand.chatAi' | transloco }}
+        </div>
+      </div>
+
+      <div class="si-notice flex items-center gap-3 px-3.5 py-3">
+        <span class="si-notice-icon"><svg lucideCalendar></svg></span>
+        <span class="flex min-w-0 flex-1 flex-col">
+          <span class="text-[13px] font-semibold">{{ 'auth.brand.noticeTitle' | transloco }}</span>
+          <span class="fb-num fb-muted text-[12px]">{{ 'auth.brand.noticeMeta' | transloco }}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex max-w-[520px] flex-col gap-2">
+      <p class="si-tagline">{{ 'auth.brand.tagline' | transloco }}</p>
+      <p class="fb-muted m-0">{{ 'auth.brand.subtitle' | transloco }}</p>
+    </div>
+  </aside>
+
+  <main class="si-main flex flex-col px-10 py-8">
+    <div class="flex justify-end">
+      <span id="si-lang-label" class="sr-only">{{ 'auth.langLabel' | transloco }}</span>
+      <p-selectbutton
+        size="small"
+        ariaLabelledBy="si-lang-label"
+        [options]="languageOptions"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        [ngModel]="language.lang()"
+        (ngModelChange)="setLanguage($event)"
+        data-testid="sign-in-lang"
+      />
+    </div>
+
+    <div class="flex flex-1 items-center justify-center py-12">
+      <div class="flex w-full max-w-[400px] flex-col gap-7">
+        @if (expired()) {
+          <p-message severity="warn" data-testid="session-expired">
+            <span role="status">{{ 'auth.expired' | transloco }}</span>
+          </p-message>
+        }
+
+        <div class="flex flex-col gap-2.5">
+          <h1 class="si-heading" appFocusOnInit>{{ 'auth.heading' | transloco }}</h1>
+          <p class="fb-muted m-0 text-[15px]">{{ 'auth.subtitle' | transloco }}</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <button
+            pButton
+            type="button"
+            severity="contrast"
+            class="si-microsoft"
+            (click)="signInWithMicrosoft()"
+            data-testid="sign-in-microsoft"
+          >
+            <img ngSrc="images/microsoft-logo.svg" width="18" height="18" alt="" />
+            {{ 'auth.microsoft' | transloco }}
+          </button>
+          @if (notAvailable()) {
+            <p-message severity="info" size="small" data-testid="sign-in-not-available">
+              <span role="status">{{ 'auth.notAvailable' | transloco }}</span>
+            </p-message>
+          }
+        </div>
+
+        <div class="si-note flex gap-3 px-4 py-3.5">
+          <svg lucideShield class="si-note-icon"></svg>
+          <span>{{ 'auth.note' | transloco }}</span>
+        </div>
+
+        @if (devPanel) {
+          <ng-container *ngComponentOutlet="devPanel" />
+        }
+      </div>
+    </div>
+
+    <footer class="fb-muted flex flex-wrap justify-between gap-3 text-[13px]">
+      <span>{{ 'auth.footer.copyright' | transloco }}</span>
+      <span class="flex gap-5">
+        <a href="#" class="si-link">{{ 'auth.footer.privacy' | transloco }}</a>
+        <a href="#" class="si-link">{{ 'auth.footer.support' | transloco }}</a>
+      </span>
+    </footer>
+  </main>
+</div>

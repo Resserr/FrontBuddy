@@ -61,3 +61,46 @@
     font-family: var(--fb-font-mono);
   }
 }
+
+/* System states: docs/design/source/SystemStates.dc.html (.card.es) */
+@layer components {
+  .fb-state-card {
+    padding: 32px 22px;
+    text-align: center;
+    background: var(--fb-surface);
+    border: 1px solid var(--fb-border);
+    border-radius: 16px;
+    box-shadow: var(--fb-shadow-sm);
+  }
+
+  .fb-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .fb-state-icon-muted {
+    background: var(--fb-surface-2);
+    color: var(--fb-text-2);
+  }
+
+  .fb-state-icon-error {
+    background: var(--fb-red-bg);
+    color: var(--fb-red-fg);
+  }
+
+  .fb-state-icon-tint {
+    background: var(--fb-tint);
+    color: var(--fb-primary-strong);
+  }
+
+  .fb-state-title {
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}

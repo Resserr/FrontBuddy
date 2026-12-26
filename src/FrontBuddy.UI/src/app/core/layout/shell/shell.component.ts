@@ -1,13 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Toast } from 'primeng/toast';
 import { SidebarComponent } from '@core/layout/sidebar/sidebar.component';
 import { TopbarComponent } from '@core/layout/topbar/topbar.component';
+import { PageAccessService } from '@core/session/page-access.service';
+import { ShellStateService } from '@core/shell/shell-state.service';
+import { NoAccessStateComponent } from '@shared/components/no-access-state.component';
 
 /** App shell from Inbox.dc.html: sidebar + (top bar over routed content). Desktop layout only for now. */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, TranslocoPipe, SidebarComponent, TopbarComponent],
+  imports: [
+    RouterOutlet,
+    TranslocoPipe,
+    Toast,
+    SidebarComponent,
+    TopbarComponent,
+    NoAccessStateComponent,
+  ],
   template: `
     <a class="shell-skip" href="#main">{{ 'shell.skipToContent' | transloco }}</a>
     <div class="flex min-h-dvh items-stretch">
@@ -19,10 +30,15 @@ import { TopbarComponent } from '@core/layout/topbar/topbar.component';
           tabindex="-1"
           class="flex min-w-0 flex-1 flex-col gap-[18px] px-7 pt-6 pb-7"
         >
-          <router-outlet />
+          @if (pageAccess.denied()) {
+            <app-no-access-state [roleKey]="shell.roleKey()" />
+          } @else {
+            <router-outlet />
+          }
         </main>
       </div>
     </div>
+    <p-toast position="bottom-right" />
   `,
   styles: `
     .shell-sidebar {
@@ -55,4 +71,7 @@ import { TopbarComponent } from '@core/layout/topbar/topbar.component';
     }
   `,
 })
-export class ShellComponent {}
+export class ShellComponent {
+  protected readonly pageAccess = inject(PageAccessService);
+  protected readonly shell = inject(ShellStateService);
+}

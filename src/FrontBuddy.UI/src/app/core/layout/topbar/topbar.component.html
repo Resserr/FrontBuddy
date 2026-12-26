@@ -17,22 +17,26 @@
 
   <div class="flex-1"></div>
 
-  <span class="tb-conn flex items-center gap-2 px-1.5" role="status" data-testid="connection">
-    <span class="tb-conn-dot" [class]="'tb-conn-' + state.connection()" aria-hidden="true"></span>
-    {{ 'shell.conn.' + state.connection() | transloco }}
-  </span>
+  @if (state.connection(); as connection) {
+    <span class="tb-conn flex items-center gap-2 px-1.5" role="status" data-testid="connection">
+      <span class="tb-conn-dot" [class]="'tb-conn-' + connection" aria-hidden="true"></span>
+      {{ 'shell.conn.' + connection | transloco }}
+    </span>
+  }
 
-  <a class="tb-pill-link" routerLink="/settings/telegram" data-testid="bot-mode">
-    @if (state.botMode() === 'test') {
-      <p-tag severity="warn" [value]="'shell.bot.testPill' | transloco">
-        <span class="tb-dot" aria-hidden="true"></span>
-      </p-tag>
-    } @else {
-      <p-tag severity="success" [value]="'shell.bot.livePill' | transloco">
-        <span class="tb-dot" aria-hidden="true"></span>
-      </p-tag>
-    }
-  </a>
+  @if (state.botMode(); as botMode) {
+    <a class="tb-pill-link" routerLink="/settings/telegram" data-testid="bot-mode">
+      @if (botMode === 'test') {
+        <p-tag severity="warn" [value]="'shell.bot.testPill' | transloco">
+          <span class="tb-dot" aria-hidden="true"></span>
+        </p-tag>
+      } @else {
+        <p-tag severity="success" [value]="'shell.bot.livePill' | transloco">
+          <span class="tb-dot" aria-hidden="true"></span>
+        </p-tag>
+      }
+    </a>
+  }
 
   <span id="ui-lang-label" class="sr-only">{{ 'shell.topbar.langLabel' | transloco }}</span>
   <p-selectbutton
@@ -77,7 +81,9 @@
     </button>
   }
 
-  @if (state.user(); as user) {
+  @if (session.status() === 'loading') {
+    <p-skeleton width="160px" height="40px" borderRadius="12px" data-testid="account-skeleton" />
+  } @else if (state.user(); as user) {
     <button
       pButton
       type="button"
@@ -90,7 +96,7 @@
     >
       <span class="tb-avatar" aria-hidden="true">{{ user.initials }}</span>
       <span class="flex flex-col text-left leading-[1.2]">
-        <span class="tb-user">{{ user.name }}</span>
+        <span class="tb-user" [title]="user.name">{{ user.name }}</span>
         @if (state.roleKey(); as roleKey) {
           <span class="tb-role">{{ roleKey | transloco }}</span>
         }

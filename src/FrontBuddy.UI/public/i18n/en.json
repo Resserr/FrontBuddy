@@ -58,11 +58,104 @@
     "platform": "Platform admin"
   },
   "pages": {
-    "bookings": { "title": "Inbox" },
-    "conversations": { "title": "Conversations" },
-    "knowledge": { "title": "Knowledge" },
-    "telegram": { "title": "Telegram & Go-live" },
-    "languages": { "title": "Languages & Retention" },
-    "staff": { "title": "Staff" }
+    "bookings": {
+      "title": "Inbox"
+    },
+    "conversations": {
+      "title": "Conversations"
+    },
+    "knowledge": {
+      "title": "Knowledge"
+    },
+    "telegram": {
+      "title": "Telegram & Go-live"
+    },
+    "languages": {
+      "title": "Languages & Retention"
+    },
+    "staff": {
+      "title": "Staff"
+    }
+  },
+  "auth": {
+    "title": "Sign in",
+    "langLabel": "Interface language",
+    "heading": "Sign in to FrontBuddy",
+    "subtitle": "Sign in with the work account your clinic sent the invitation to.",
+    "microsoft": "Sign in with Microsoft",
+    "notAvailable": "Sign-in with Microsoft is not available yet.",
+    "note": "No passwords: you sign in with Microsoft Entra. There is no self sign-up; your clinic's owner gives you access.",
+    "expired": "Your session has ended. Please sign in again.",
+    "brand": {
+      "tagline": "The bot answers patients around the clock. You confirm bookings and step in when a person is needed.",
+      "subtitle": "AI front desk for dental clinics",
+      "illustration": "A bright clinic reception: window, desk, plant",
+      "chatPatient": "Are you open on Saturday?",
+      "chatAi": "Yes, on Saturday from 09:00 to 15:00. Shall I book you in?",
+      "noticeTitle": "New request from Olena",
+      "noticeMeta": "Cleaning · Mon 26.10, 09:00–12:00",
+      "botHandle": "@posmishka_te_bot",
+      "channel": "Telegram",
+      "aiLabel": "AI",
+      "clinicInitials": "СП"
+    },
+    "footer": {
+      "copyright": "© 2026 FrontBuddy",
+      "privacy": "Privacy policy",
+      "support": "Support"
+    },
+    "microsoftLogo": "Microsoft logo"
+  },
+  "clinics": {
+    "title": "Choose a clinic",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "day": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "subtitle": "You have access to {{count}} clinics. Choose one to work in now; you can switch any time from the side menu.",
+    "listLabel": "Your clinics",
+    "lastUsed": "Last used",
+    "open": "Open",
+    "notListed": "Don't see your clinic? Ask its owner to send an invitation to this address.",
+    "signOut": "Sign out",
+    "loading": "Loading clinics"
+  },
+  "states": {
+    "title": "Account",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "noAccess": {
+      "title": "No access",
+      "sectionTitle": "This section is for the owner and administrators",
+      "text": "Your role is “{{role}}”. Ask your clinic's owner to change it if you need access.",
+      "home": "Go to the inbox"
+    },
+    "noClinics": {
+      "title": "No clinic access",
+      "text": "You're signed in as {{email}}, but this address doesn't have access to any clinic yet. Ask a clinic owner to send an invitation to it."
+    },
+    "inactive": {
+      "title": "Account not active",
+      "text": "Your FrontBuddy account is not active right now. Contact your clinic's owner."
+    },
+    "unlinked": {
+      "title": "This sign-in can't be linked to an account",
+      "text": "Contact FrontBuddy support."
+    },
+    "unavailable": {
+      "title": "Can't reach FrontBuddy",
+      "text": "The server isn't responding. Try again in a minute.",
+      "retry": "Try again",
+      "code": "Code: {{code}} · {{time}}"
+    },
+    "clinicLost": {
+      "title": "No access to the clinic",
+      "text": "You no longer have access to {{clinic}}."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "text": "Try again or reload the page."
+    }
   }
 }

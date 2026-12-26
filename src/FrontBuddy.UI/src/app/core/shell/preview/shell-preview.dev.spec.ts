@@ -15,9 +15,10 @@ describe('applyShellPreview (dev)', () => {
     apply('?role=owner&mode=live&conn=connected');
     expect(state.clinic()).toBeNull();
     expect(state.user()).toBeNull();
-    expect(state.botMode()).toBe('test');
-    expect(state.connection()).toBe('disconnected');
+    expect(state.botMode()).toBeNull();
+    expect(state.connection()).toBeNull();
     expect(state.inboxCount()).toBe(0);
+    expect(state.previewActive()).toBe(false);
   });
 
   it('applies the artboard sample data with design defaults', () => {
@@ -32,6 +33,7 @@ describe('applyShellPreview (dev)', () => {
     expect(state.hasUrgent()).toBe(true);
     expect(state.notificationCount()).toBe(4);
     expect(state.testAccountCount()).toBe(3);
+    expect(state.previewActive()).toBe(true);
   });
 
   it('applies role, mode and conn overrides', () => {
@@ -54,5 +56,12 @@ describe('applyShellPreview (dev)', () => {
     expect(state.role()).toBe('receptionist');
     expect(state.botMode()).toBe('test');
     expect(state.connection()).toBe('connected');
+  });
+
+  it('applies the dark theme with theme=dark, also without the design preview', () => {
+    const doc = document.implementation.createHTMLDocument();
+    applyShellPreview(state, new URLSearchParams('?theme=dark'), doc);
+    expect(doc.documentElement.classList.contains('fb-dark')).toBe(true);
+    expect(state.previewActive()).toBe(false);
   });
 });

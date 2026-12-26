@@ -1,0 +1,14 @@
+{
+  "signIn": {
+    "title": "Development only",
+    "hint": "Issue a token from the repo root, then paste it below:",
+    "command": "dotnet user-jwts create --project src/FrontBuddy.Api --name dev-admin --claim email=admin@frontbuddy.dev --claim \"name=Dev Admin\" --output token",
+    "tokenLabel": "Bearer token",
+    "submit": "Sign in with token",
+    "submitting": "Checking token…",
+    "errors": {
+      "malformed": "This doesn't look like a token. Paste the whole value printed by user-jwts.",
+      "rejected": "Token not accepted. It may be expired or issued for another API."
+    }
+  }
+}
