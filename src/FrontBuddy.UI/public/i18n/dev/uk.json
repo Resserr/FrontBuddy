@@ -1,0 +1,14 @@
+{
+  "signIn": {
+    "title": "Лише для розробки",
+    "hint": "Створіть токен у корені репозиторію й вставте його нижче:",
+    "command": "dotnet user-jwts create --project src/FrontBuddy.Api --name dev-admin --claim email=admin@frontbuddy.dev --claim \"name=Dev Admin\" --output token",
+    "tokenLabel": "Bearer-токен",
+    "submit": "Увійти з токеном",
+    "submitting": "Перевіряємо токен…",
+    "errors": {
+      "malformed": "Це не схоже на токен. Вставте все значення, яке вивів user-jwts.",
+      "rejected": "Токен не прийнято. Можливо, він прострочений або виданий для іншого API."
+    }
+  }
+}

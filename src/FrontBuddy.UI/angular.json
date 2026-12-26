@@ -42,7 +42,16 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public",
+                  "ignore": [
+                    "i18n/dev/**"
+                  ]
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -52,6 +61,10 @@
                 {
                   "replace": "src/app/core/shell/preview/shell-preview.ts",
                   "with": "src/app/core/shell/preview/shell-preview.dev.ts"
+                },
+                {
+                  "replace": "src/app/core/auth/auth-build.ts",
+                  "with": "src/app/core/auth/auth-build.dev.ts"
                 }
               ]
             }
@@ -68,7 +81,10 @@
               "buildTarget": "FrontBuddy.UI:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

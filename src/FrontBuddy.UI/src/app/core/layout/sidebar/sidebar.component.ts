@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
@@ -14,6 +15,8 @@ import {
   LucideUsers,
 } from '@lucide/angular';
 import { Badge } from 'primeng/badge';
+import { Skeleton } from 'primeng/skeleton';
+import { SessionService } from '@core/session/session.service';
 import { ShellStateService } from '@core/shell/shell-state.service';
 
 interface NavItem {
@@ -48,10 +51,12 @@ const SETUP_NAV: readonly NavItem[] = [
 @Component({
   selector: 'app-sidebar',
   imports: [
+    NgTemplateOutlet,
     RouterLink,
     RouterLinkActive,
     TranslocoPipe,
     Badge,
+    Skeleton,
     LucideDynamicIcon,
     LucideInbox,
     LucideMessageCircle,
@@ -63,5 +68,17 @@ const SETUP_NAV: readonly NavItem[] = [
 })
 export class SidebarComponent {
   protected readonly state = inject(ShellStateService);
+  protected readonly session = inject(SessionService);
   protected readonly setupNav = SETUP_NAV;
+
+  /** "Switch clinic" only for users with two or more clinics (US2 scenario 5). */
+  protected readonly canSwitch = computed(
+    () => this.session.hasMultipleClinics() || this.state.previewActive(),
+  );
+
+  /** Setup areas are for Owner and Administrator (permission matrix, FR-014). */
+  protected readonly showSetup = computed(() => {
+    const role = this.state.role();
+    return role === 'owner' || role === 'administrator';
+  });
 }

@@ -40,6 +40,21 @@
   cursor: pointer;
 }
 
+.sb-clinic {
+  text-decoration: none;
+}
+
+.sb-clinic-static {
+  cursor: default;
+}
+
+.sb-clinic-name,
+.sb-clinic-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .sb-clinic-avatar {
   display: flex;
   flex: none;

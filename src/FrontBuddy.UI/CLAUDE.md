@@ -16,7 +16,9 @@ Staff web app for FrontBuddy (clinic receptionists, admins, owners). Backend rul
 - Screens are in `docs/design/` (screen map in `README.md`). Match them; don't invent layouts or styles
 
 ## Commands (run from `src/FrontBuddy.UI`)
-- Dev server: `npm start` → http://localhost:4200 (API runs at http://localhost:5028)
+- Dev server: `npm start` → http://localhost:4200. It proxies `/api` to the API at http://localhost:5028 (`proxy.conf.json`); call the API with relative `/api/...` URLs only
+- Sign in (dev builds only): paste a `dotnet user-jwts` token (command in the root `CLAUDE.md`) into the "Development only" panel on `/sign-in`. Production builds have no dev sign-in: dev-only code lives in `*.dev.ts` files swapped in by `angular.json` `fileReplacements`, and dev texts in `public/i18n/dev/` (not shipped)
+- Design review (dev builds only): `?preview=design` fills the shell with artboard sample data (`role`, `mode`, `conn` overrides); `?theme=dark` switches any page to dark
 - Build: `npm run build`
 - Test: `npm test -- --watch=false`
 - Format check: `npx prettier --check src` (fix with `npx prettier --write src`)
@@ -26,6 +28,7 @@ Staff web app for FrontBuddy (clinic receptionists, admins, owners). Backend rul
 - Never send a tenant ID in a request body or query string; the API resolves the tenant from the selected membership
 - Show or hide actions by role (Owner, Administrator, Receptionist, Viewer) per the permission matrix in `docs/product.md`, but the API is the real check
 - Don't log or persist patient data (names, phones, message text) in the browser: no `console.log` of it, no localStorage
+- Sign-in goes through `AuthProvider` (`core/auth`) only; the session, selected clinic and role come from `SessionService` (`core/session`). Browser storage holds only the token, clinic ids with the internal user id, and the UI language
 
 ## TypeScript Best Practices
 

@@ -6,6 +6,7 @@ import { BotMode, ConnectionState, MembershipRole, ShellUser } from '@core/shell
  * comparing the shell with the artboards: http://localhost:4200/?preview=design
  * Overrides: role=owner|receptionist|viewer|platform, mode=test|live,
  * conn=connected|reconnecting|disconnected. All names are fictional sample data.
+ * theme=dark adds `.fb-dark` on any page, sign-in and picker included, for design review.
  */
 
 type PreviewRole = MembershipRole | 'platform';
@@ -34,11 +35,19 @@ function pick<T extends string>(value: string | null, allowed: readonly T[], fal
   return allowed.includes(value as T) ? (value as T) : fallback;
 }
 
-export function applyShellPreview(state: ShellStateService, params: URLSearchParams): void {
+export function applyShellPreview(
+  state: ShellStateService,
+  params: URLSearchParams,
+  document?: Document,
+): void {
+  if (params.get('theme') === 'dark') {
+    document?.documentElement.classList.add('fb-dark');
+  }
   if (params.get('preview') !== 'design') {
     return;
   }
 
+  state.previewActive.set(true);
   const role = pick(params.get('role'), ROLES, 'receptionist');
   const user = SAMPLE_USERS[role];
 
