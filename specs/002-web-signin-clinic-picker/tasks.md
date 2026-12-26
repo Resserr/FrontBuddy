@@ -210,7 +210,7 @@ Task: "T010 Shell state nullable fields in src/app/core/shell/"
 
 ## Phase 9: Convergence
 
-- [ ] T048 Move `<p-toast position="bottom-right" />` from `src/app/core/layout/shell/shell.component.ts` to the root `src/app/app.ts` template so the "clinic lost" notice shows on `/clinics` and `/account/*` too, and add an `app.spec.ts` case where `clinicLost()` lands on the picker and the toast text is rendered per FR-023 (partial)
+- [X] T048 Move `<p-toast position="bottom-right" />` from `src/app/core/layout/shell/shell.component.ts` to the root `src/app/app.ts` template so the "clinic lost" notice shows on `/clinics` and `/account/*` too, and add an `app.spec.ts` case where `clinicLost()` lands on the picker and the toast text is rendered per FR-023 (partial)
 - [ ] T049 Resolve the picker greeting departure: either amend FR-027a in `spec.md` to allow the nominative first name, or change `clinics.greeting.*` in `public/i18n/{uk,en}.json` and `clinic-picker-page.component.ts` to a heading that needs no name inflection per FR-027a (contradicts)
 - [ ] T050 Make `clinics.subtitle` grammatical for every clinic count in Ukrainian (plural forms, e.g. a `count`-based key choice in `clinic-picker-page.component.ts`, or count-free wording) in `public/i18n/uk.json` and `en.json` per FR-028 (partial)
 - [ ] T051 Expose the full text of truncated names on keyboard focus as well as hover (sidebar clinic name, top bar user name, clinic card name, account header name and email) in `sidebar.component.html`, `topbar.component.html`, `clinic-card.component.ts`, `account-header.component.ts` per Edge case "long names" and FR-029 (partial)

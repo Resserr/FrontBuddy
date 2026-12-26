@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Toast } from 'primeng/toast';
 import { SidebarComponent } from '@core/layout/sidebar/sidebar.component';
 import { TopbarComponent } from '@core/layout/topbar/topbar.component';
 import { PageAccessService } from '@core/session/page-access.service';
@@ -11,14 +10,7 @@ import { NoAccessStateComponent } from '@shared/components/no-access-state.compo
 /** App shell from Inbox.dc.html: sidebar + (top bar over routed content). Desktop layout only for now. */
 @Component({
   selector: 'app-shell',
-  imports: [
-    RouterOutlet,
-    TranslocoPipe,
-    Toast,
-    SidebarComponent,
-    TopbarComponent,
-    NoAccessStateComponent,
-  ],
+  imports: [RouterOutlet, TranslocoPipe, SidebarComponent, TopbarComponent, NoAccessStateComponent],
   template: `
     <a class="shell-skip" href="#main">{{ 'shell.skipToContent' | transloco }}</a>
     <div class="flex min-h-dvh items-stretch">
@@ -38,7 +30,6 @@ import { NoAccessStateComponent } from '@shared/components/no-access-state.compo
         </main>
       </div>
     </div>
-    <p-toast position="bottom-right" />
   `,
   styles: `
     .shell-sidebar {

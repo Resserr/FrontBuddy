@@ -140,4 +140,26 @@ describe('App routing', () => {
     await harness.fixture.whenStable();
     expect(url().startsWith('/sign-in')).toBe(true);
   });
+
+  it('shows the clinic-lost notice on the picker, outside the shell (FR-023)', async () => {
+    setup(ok(LVIV, TERNOPIL));
+    localStorage.setItem('fb.clinic.lastUsed', JSON.stringify({ userId: 'u1', tenantId: 'c1' }));
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/bookings');
+    await fixture.whenStable();
+
+    me.get.mockResolvedValue({
+      kind: 'ok',
+      user: userWith([LVIV, { ...TERNOPIL, tenantId: 'c3' }]),
+    });
+    await TestBed.inject(SessionService).clinicLost();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(url()).toBe('/clinics');
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('app-clinic-picker-page')).not.toBeNull();
+    expect(el.querySelector('app-shell')).toBeNull();
+    expect(el.textContent).toContain('У вас більше немає доступу до «Dev Clinic Ternopil»');
+  });
 });
