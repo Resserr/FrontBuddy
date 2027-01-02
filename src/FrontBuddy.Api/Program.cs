@@ -1,5 +1,7 @@
 using FrontBuddy.Api;
 using FrontBuddy.Api.Endpoints;
+using FrontBuddy.Api.Endpoints.Knowledge;
+using FrontBuddy.Api.Endpoints.Users;
 using FrontBuddy.Application;
 using FrontBuddy.Infrastructure;
 
@@ -22,6 +24,7 @@ app.UseApiPipeline();
 
 app.MapStatusEndpoint();
 app.MapMeEndpoint();
+app.MapKnowledgeEndpoints();
 
 app.Run();
 

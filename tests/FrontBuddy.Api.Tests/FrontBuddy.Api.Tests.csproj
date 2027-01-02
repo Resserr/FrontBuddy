@@ -21,6 +21,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- In-memory clinic knowledge, shared with the Application tests -->
+    <Compile Include="..\FrontBuddy.Application.Tests\TestSupport\Knowledge\*.cs" Link="TestSupport\Knowledge\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 

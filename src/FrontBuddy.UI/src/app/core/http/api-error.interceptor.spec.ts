@@ -69,6 +69,12 @@ describe('apiErrorInterceptor', () => {
     expect(session.clinicLost).not.toHaveBeenCalled();
   });
 
+  it('shows "No access" for 403 Membership.PermissionDenied without dropping the clinic', () => {
+    fail(403, { code: 'Membership.PermissionDenied' });
+    expect(pageAccess.denied()).toBe(true);
+    expect(session.clinicLost).not.toHaveBeenCalled();
+  });
+
   it('shows a generic error for an invalid clinic header', () => {
     const add = vi.spyOn(messages, 'add');
     fail(400, { code: 'Tenant.ClinicHeaderInvalid' });

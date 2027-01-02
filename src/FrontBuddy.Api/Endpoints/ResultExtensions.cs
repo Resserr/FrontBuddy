@@ -17,11 +17,22 @@ internal static class ResultExtensions
         return result.Error.ToProblem();
     }
 
-    public static IResult ToProblem(this Error error) =>
-        TypedResults.Problem(
+    public static IResult ToProblem(this Error error)
+    {
+        var extensions = new Dictionary<string, object?> { ["code"] = error.Code };
+
+        if (error is ValidationError validation)
+        {
+            extensions["errors"] = validation.Errors
+                .Select(fieldError => new { field = fieldError.Field, code = fieldError.Code })
+                .ToList();
+        }
+
+        return TypedResults.Problem(
             statusCode: StatusCodeFor(error.Type),
             title: error.Name,
-            extensions: new Dictionary<string, object?> { ["code"] = error.Code });
+            extensions: extensions);
+    }
 
     private static int StatusCodeFor(ErrorType type) => type switch
     {
