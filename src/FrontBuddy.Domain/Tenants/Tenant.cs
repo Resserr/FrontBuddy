@@ -10,16 +10,20 @@ public sealed class Tenant : Entity
     private Tenant(
         Guid id,
         Name name,
+        ClinicTimeZone timeZone,
         TenantStatus status,
         DateTime createdOnUtc)
         : base(id)
     {
         Name = name;
+        TimeZone = timeZone;
         Status = status;
         CreatedOnUtc = createdOnUtc;
     }
 
     public Name Name { get; private set; }
+
+    public ClinicTimeZone TimeZone { get; private set; }
 
     public TenantStatus Status { get; private set; }
 
@@ -29,14 +33,25 @@ public sealed class Tenant : Entity
 
     public IReadOnlyCollection<TenantMembership> Members => _members.AsReadOnly();
 
-    public static Tenant Create(Name name, DateTime createdOnUtc)
+    public static Tenant Create(Name name, ClinicTimeZone timeZone, DateTime createdOnUtc)
     {
-        return Create(Guid.NewGuid(), name, createdOnUtc);
+        return Create(Guid.NewGuid(), name, timeZone, createdOnUtc);
     }
 
-    public static Tenant Create(Guid id, Name name, DateTime createdOnUtc)
+    public static Tenant Create(Guid id, Name name, ClinicTimeZone timeZone, DateTime createdOnUtc)
     {
-        return new Tenant(id, name, TenantStatus.Active, createdOnUtc);
+        return new Tenant(id, name, timeZone, TenantStatus.Active, createdOnUtc);
+    }
+
+    public void Rename(Name name, DateTime utcNow)
+    {
+        if (Name == name)
+        {
+            return;
+        }
+
+        Name = name;
+        UpdatedOnUtc = utcNow;
     }
 
     public void BeginOnboarding(DateTime utcNow)

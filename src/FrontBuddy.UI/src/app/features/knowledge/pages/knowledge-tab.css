@@ -1,0 +1,79 @@
+/* Shared by the Knowledge tabs: cards and section headers from KnowledgeProfile/KnowledgeHours.dc.html. */
+.card {
+  background: var(--fb-surface);
+  border: 1px solid var(--fb-border);
+  border-radius: 14px;
+  box-shadow: var(--fb-shadow-sm);
+  overflow: hidden;
+}
+
+.card.urgent {
+  border-color: color-mix(in srgb, var(--fb-urgent) 25%, transparent);
+}
+
+.sec-h {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--fb-border);
+}
+
+.sec-b {
+  display: grid;
+  gap: 18px;
+  padding: 20px 22px;
+}
+
+.sec-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fb-text-2);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.help {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--fb-text-2);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--fb-red-fg);
+}
+
+.urgent-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--fb-urgent-bg);
+  color: var(--fb-urgent-fg);
+}
+
+.icon-muted {
+  color: var(--fb-text-3);
+}
+
+.open-link {
+  display: flex;
+  color: var(--fb-primary-strong);
+}
+
+.emergency-number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

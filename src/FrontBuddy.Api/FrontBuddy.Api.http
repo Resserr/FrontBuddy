@@ -48,7 +48,93 @@ Authorization: Bearer {{emailClashToken}}
 
 ###
 
-# Clinic-scoped endpoints (none yet) take the selected clinic in X-Clinic-Id:
-# GET {{FrontBuddy.Api_HostAddress}}/api/v1/clinic/...
-# Authorization: Bearer {{devAdminToken}}
-# X-Clinic-Id: {{clinicTernopil}}
+# --- Clinic knowledge: profile and opening hours (Owner/Administrator only) ---
+# The clinic comes only from X-Clinic-Id. The dev admin is Owner in Ternopil and Receptionist in Lviv.
+
+# Ternopil profile (seeded)
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/profile
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicTernopil}}
+
+###
+
+# Lviv: 403 Membership.PermissionDenied (Receptionist)
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/profile
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicLviv}}
+
+###
+
+# Save the whole profile; send the version from GET (null when never saved). 409 Knowledge.VersionConflict if stale
+PUT {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/profile
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicTernopil}}
+Content-Type: application/json
+
+{
+  "clinicName": "Dev Clinic Ternopil",
+  "city": "Тернопіль",
+  "address": "вул. Руська, 18, 2 поверх",
+  "mapLink": "https://maps.app.goo.gl/Posmishka-Ternopil",
+  "receptionPhone": "+380 352 52 14 70",
+  "secondPhone": "",
+  "emergencyNumber": "103",
+  "urgentMessage": "Зателефонуйте нам зараз: +380 352 52 14 70. Якщо важко дихати — телефонуйте 103.",
+  "privacyNoticeLink": "https://posmishka.ua/privacy",
+  "version": "<paste version>"
+}
+
+###
+
+# Time zone, weekly schedule and exceptions
+GET {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/hours
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicTernopil}}
+
+###
+
+# Replace the weekly schedule (seven days). Overlaps: 400 with errors[] like days[0].intervals[1]
+PUT {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/hours/weekly
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicTernopil}}
+Content-Type: application/json
+
+{
+  "days": [
+    { "day": "monday", "closed": false, "intervals": [{ "start": "09:00", "end": "20:00" }] },
+    { "day": "tuesday", "closed": false, "intervals": [{ "start": "09:00", "end": "20:00" }] },
+    { "day": "wednesday", "closed": false, "intervals": [{ "start": "09:00", "end": "13:00" }, { "start": "14:00", "end": "20:00" }] },
+    { "day": "thursday", "closed": false, "intervals": [{ "start": "09:00", "end": "20:00" }] },
+    { "day": "friday", "closed": false, "intervals": [{ "start": "09:00", "end": "20:00" }] },
+    { "day": "saturday", "closed": false, "intervals": [{ "start": "09:00", "end": "15:00" }] },
+    { "day": "sunday", "closed": true, "intervals": [] }
+  ],
+  "version": "<paste version>"
+}
+
+###
+
+# Add an exception (today or later in the clinic's time zone). Same date twice: 409 ScheduleException.DuplicateDate
+POST {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/hours/exceptions
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicTernopil}}
+Content-Type: application/json
+
+{ "date": "2027-03-08", "name": "8 Березня", "closed": false, "intervals": [{ "start": "09:00", "end": "14:00" }] }
+
+###
+
+# Edit an exception (id and version from GET /hours)
+PUT {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/hours/exceptions/<paste id>
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicTernopil}}
+Content-Type: application/json
+
+{ "date": "2027-03-08", "name": "8 Березня", "closed": true, "intervals": [], "version": "<paste version>" }
+
+###
+
+# Delete an exception; the query carries only the version
+DELETE {{FrontBuddy.Api_HostAddress}}/api/v1/knowledge/hours/exceptions/<paste id>?version=<paste version>
+Authorization: Bearer {{devAdminToken}}
+X-Clinic-Id: {{clinicTernopil}}

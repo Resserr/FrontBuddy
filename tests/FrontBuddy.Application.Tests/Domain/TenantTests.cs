@@ -10,7 +10,7 @@ public sealed class TenantTests
     [Fact]
     public void Create_starts_active()
     {
-        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now);
 
         Assert.Equal(TenantStatus.Active, tenant.Status);
         Assert.Empty(tenant.Members);
@@ -19,7 +19,7 @@ public sealed class TenantTests
     [Fact]
     public void AddMember_adds_an_invited_membership()
     {
-        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now);
         var userId = Guid.NewGuid();
 
         var result = tenant.AddMember(userId, MembershipRole.Owner, Now);
@@ -35,7 +35,7 @@ public sealed class TenantTests
     [Fact]
     public void AddMember_rejects_a_second_membership_for_the_same_user()
     {
-        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now);
         var userId = Guid.NewGuid();
         tenant.AddMember(userId, MembershipRole.Owner, Now);
 
@@ -49,7 +49,7 @@ public sealed class TenantTests
     [Fact]
     public void AddMember_accepts_a_different_user()
     {
-        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now);
         tenant.AddMember(Guid.NewGuid(), MembershipRole.Owner, Now);
 
         var result = tenant.AddMember(Guid.NewGuid(), MembershipRole.Viewer, Now);
@@ -61,7 +61,7 @@ public sealed class TenantTests
     [Fact]
     public void BeginOnboarding_moves_to_in_progress()
     {
-        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now.AddDays(-1));
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now.AddDays(-1));
 
         tenant.BeginOnboarding(Now);
 
@@ -72,7 +72,7 @@ public sealed class TenantTests
     [Fact]
     public void ActivateMember_and_DeactivateMember_change_the_membership_status()
     {
-        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now.AddDays(-2));
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now.AddDays(-2));
         var userId = Guid.NewGuid();
         tenant.AddMember(userId, MembershipRole.Receptionist, Now.AddDays(-2));
 
@@ -89,10 +89,39 @@ public sealed class TenantTests
     [Fact]
     public void ActivateMember_for_a_non_member_fails()
     {
-        var tenant = Tenant.Create(Name.Create("Clinic").Value, Now);
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now);
 
         var result = tenant.ActivateMember(Guid.NewGuid(), Now);
 
         Assert.Equal(TenantErrors.MemberNotFound, result.Error);
+    }
+
+    [Fact]
+    public void Create_keeps_the_time_zone()
+    {
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Create("Europe/Warsaw").Value, Now);
+
+        Assert.Equal("Europe/Warsaw", tenant.TimeZone.Value);
+    }
+
+    [Fact]
+    public void Rename_changes_the_name_and_update_time()
+    {
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now.AddDays(-1));
+
+        tenant.Rename(Name.Create("New name").Value, Now);
+
+        Assert.Equal("New name", tenant.Name.Value);
+        Assert.Equal(Now, tenant.UpdatedOnUtc);
+    }
+
+    [Fact]
+    public void Rename_to_the_same_name_changes_nothing()
+    {
+        var tenant = Tenant.Create(Name.Create("Clinic").Value, ClinicTimeZone.Default, Now.AddDays(-1));
+
+        tenant.Rename(Name.Create("Clinic").Value, Now);
+
+        Assert.Null(tenant.UpdatedOnUtc);
     }
 }

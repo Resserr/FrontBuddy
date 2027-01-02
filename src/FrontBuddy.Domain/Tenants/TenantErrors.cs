@@ -28,4 +28,9 @@ public static class TenantErrors
         "Tenant.InvalidName",
         "The clinic name is empty or too long.",
         ErrorType.Validation);
+
+    public static readonly Error InvalidTimeZone = new(
+        "Tenant.InvalidTimeZone",
+        "The time zone is not a known IANA time zone.",
+        ErrorType.Validation);
 }

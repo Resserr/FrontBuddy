@@ -1,6 +1,11 @@
 using FrontBuddy.Application.Abstractions.Authentication;
 using FrontBuddy.Application.Abstractions.Data;
+using FrontBuddy.Application.Abstractions.Tenancy;
+using FrontBuddy.Domain.ClinicProfiles;
+using FrontBuddy.Domain.OpeningHours;
+using FrontBuddy.Domain.Tenants;
 using FrontBuddy.Domain.Users;
+using FrontBuddy.TestSupport.Knowledge;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -22,6 +27,10 @@ internal sealed class TestApplication
 
     public FakeCurrentUser CurrentUser { get; } = new();
 
+    public InMemoryKnowledgeStore Knowledge { get; } = new();
+
+    public FakeTenantContext Tenant { get; } = new();
+
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(Now));
 
     public ListLoggerProvider Logs { get; } = new();
@@ -32,9 +41,17 @@ internal sealed class TestApplication
         services.AddLogging(logging => logging.AddProvider(Logs));
         services.AddApplicationLayer();
         services.AddSingleton<IUserRepository>(Users);
-        services.AddSingleton<IUnitOfWork>(Users);
         services.AddSingleton<IUserMembershipReader>(Memberships);
         services.AddSingleton<ICurrentUser>(CurrentUser);
+        services.AddSingleton<ITenantContext>(Tenant);
+        services.AddSingleton(Knowledge);
+        services.AddSingleton<KnowledgeSession>();
+        services.AddSingleton<ITenantRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+        services.AddSingleton<IClinicProfileRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+        services.AddSingleton<IWeeklyScheduleRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+        services.AddSingleton<IScheduleExceptionRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+        services.AddSingleton<IUnitOfWork>(provider =>
+            new CompositeUnitOfWork(Users, provider.GetRequiredService<KnowledgeSession>()));
         services.AddSingleton<TimeProvider>(Time);
 
         return services.BuildServiceProvider().GetRequiredService<ISender>();

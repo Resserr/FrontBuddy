@@ -1,4 +1,6 @@
 using FrontBuddy.Application.Abstractions.Data;
+using FrontBuddy.Domain.ClinicProfiles;
+using FrontBuddy.Domain.OpeningHours;
 using FrontBuddy.Domain.TenantMemberships;
 using FrontBuddy.Domain.Tenants;
 using FrontBuddy.Domain.Users;
@@ -19,6 +21,12 @@ internal sealed class FrontBuddyDbContext(DbContextOptions<FrontBuddyDbContext> 
 
     public DbSet<TenantMembership> TenantMemberships => Set<TenantMembership>();
 
+    public DbSet<ClinicProfile> ClinicProfiles => Set<ClinicProfile>();
+
+    public DbSet<WeeklySchedule> WeeklySchedules => Set<WeeklySchedule>();
+
+    public DbSet<ScheduleException> ScheduleExceptions => Set<ScheduleException>();
+
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         try
@@ -31,6 +39,11 @@ internal sealed class FrontBuddyDbContext(DbContextOptions<FrontBuddyDbContext> 
             // Leave the unit of work clean so a later save in the same request doesn't retry the rejected insert.
             ChangeTracker.Clear();
             throw new UniqueConstraintException("A unique index or constraint was violated.", exception);
+        }
+        catch (DbUpdateConcurrencyException exception)
+        {
+            ChangeTracker.Clear();
+            throw new ConcurrencyConflictException("The row was changed or removed since it was loaded.", exception);
         }
     }
 

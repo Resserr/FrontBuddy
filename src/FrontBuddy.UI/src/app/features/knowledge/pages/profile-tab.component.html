@@ -1,0 +1,346 @@
+@switch (status()) {
+  @case ('loading') {
+    <div class="flex flex-wrap items-start gap-5" aria-busy="true" data-testid="profile-loading">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
+        @for (rows of [[1, 2, 3], [1, 2], [1]]; track $index) {
+          <div class="card flex flex-col gap-3 p-[22px]">
+            <p-skeleton width="30%" height="1.1rem" />
+            @for (row of rows; track row) {
+              <p-skeleton height="2.5rem" />
+            }
+          </div>
+        }
+      </div>
+      <div class="card flex min-w-0 max-w-[360px] flex-[1_1_300px] flex-col gap-3 p-[18px]">
+        <p-skeleton width="50%" />
+        <p-skeleton height="7rem" />
+      </div>
+    </div>
+  }
+  @case ('failed') {
+    <section
+      class="fb-state-card mx-auto flex max-w-[420px] flex-col items-center gap-2.5"
+      data-testid="profile-load-failed"
+    >
+      <span class="fb-state-icon fb-state-icon-error" aria-hidden="true"
+        ><svg lucideTriangleAlert [size]="22"></svg
+      ></span>
+      <h2 class="fb-state-title">{{ 'knowledge.loadFailed.title' | transloco }}</h2>
+      <p class="fb-muted m-0 text-[13px]">{{ 'knowledge.loadFailed.text' | transloco }}</p>
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        (click)="load()"
+      >
+        {{ 'knowledge.tryAgain' | transloco }}
+      </button>
+    </section>
+  }
+  @case ('ready') {
+    <div class="flex flex-wrap items-start gap-5">
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
+        @if (conflict()) {
+          <p-message severity="warn" data-testid="conflict">
+            <div class="flex flex-col gap-2">
+              <strong>{{ 'knowledge.save.conflictTitle' | transloco }}</strong>
+              <span>{{ 'knowledge.save.conflictText' | transloco }}</span>
+              <span>
+                <button
+                  pButton
+                  type="button"
+                  size="small"
+                  severity="secondary"
+                  [outlined]="true"
+                  (click)="loadLatest()"
+                  data-testid="load-latest"
+                >
+                  {{ 'knowledge.save.loadLatest' | transloco }}
+                </button>
+              </span>
+            </div>
+          </p-message>
+        }
+
+        <section class="card" aria-labelledby="basics-title">
+          <div class="sec-h">
+            <h2 id="basics-title">{{ 'knowledge.profile.basics.title' | transloco }}</h2>
+            <p class="sec-sub">{{ 'knowledge.profile.basics.subtitle' | transloco }}</p>
+          </div>
+          <div class="sec-b grid-cols-2">
+            <div class="col-span-full">
+              <label class="label" for="profile-clinicName">{{
+                'knowledge.profile.clinicName' | transloco
+              }}</label>
+              <input
+                id="profile-clinicName"
+                pInputText
+                fluid
+                [formField]="f.clinicName"
+                [attr.aria-invalid]="!!errorKey('clinicName')"
+                [attr.aria-describedby]="errorKey('clinicName') ? 'profile-clinicName-error' : null"
+              />
+              @if (errorKey('clinicName'); as key) {
+                <p class="field-error" id="profile-clinicName-error">{{ key | transloco }}</p>
+              }
+            </div>
+            <div>
+              <label class="label" for="profile-city">{{
+                'knowledge.profile.city' | transloco
+              }}</label>
+              <input
+                id="profile-city"
+                pInputText
+                fluid
+                [formField]="f.city"
+                [attr.aria-invalid]="!!errorKey('city')"
+                [attr.aria-describedby]="errorKey('city') ? 'profile-city-error' : null"
+              />
+              @if (errorKey('city'); as key) {
+                <p class="field-error" id="profile-city-error">{{ key | transloco }}</p>
+              }
+            </div>
+            <div>
+              <label class="label" for="profile-address">{{
+                'knowledge.profile.address' | transloco
+              }}</label>
+              <input
+                id="profile-address"
+                pInputText
+                fluid
+                [formField]="f.address"
+                [attr.aria-invalid]="!!errorKey('address')"
+                [attr.aria-describedby]="errorKey('address') ? 'profile-address-error' : null"
+              />
+              @if (errorKey('address'); as key) {
+                <p class="field-error" id="profile-address-error">{{ key | transloco }}</p>
+              }
+            </div>
+            <div class="col-span-full">
+              <label class="label" for="profile-mapLink">{{
+                'knowledge.profile.mapLink' | transloco
+              }}</label>
+              <div class="flex items-center gap-2">
+                <p-iconfield class="min-w-0 flex-1">
+                  <p-inputicon
+                    ><svg lucideMapPin class="icon-muted" aria-hidden="true"></svg
+                  ></p-inputicon>
+                  <input
+                    id="profile-mapLink"
+                    pInputText
+                    fluid
+                    type="url"
+                    [formField]="f.mapLink"
+                    [attr.aria-invalid]="!!errorKey('mapLink')"
+                    [attr.aria-describedby]="errorKey('mapLink') ? 'profile-mapLink-error' : null"
+                  />
+                </p-iconfield>
+                @if (mapLinkValid()) {
+                  <a
+                    class="open-link"
+                    [href]="model().mapLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="'knowledge.profile.openMap' | transloco"
+                    data-testid="open-map"
+                  >
+                    <svg lucideExternalLink aria-hidden="true"></svg>
+                  </a>
+                }
+              </div>
+              @if (errorKey('mapLink'); as key) {
+                <p class="field-error" id="profile-mapLink-error">{{ key | transloco }}</p>
+              }
+            </div>
+            <div>
+              <label class="label" for="profile-receptionPhone">{{
+                'knowledge.profile.receptionPhone' | transloco
+              }}</label>
+              <input
+                id="profile-receptionPhone"
+                pInputText
+                fluid
+                type="tel"
+                class="fb-num"
+                [formField]="f.receptionPhone"
+                [attr.aria-invalid]="!!errorKey('receptionPhone')"
+                [attr.aria-describedby]="
+                  errorKey('receptionPhone') ? 'profile-receptionPhone-error' : null
+                "
+              />
+              @if (errorKey('receptionPhone'); as key) {
+                <p class="field-error" id="profile-receptionPhone-error">{{ key | transloco }}</p>
+              }
+            </div>
+            <div>
+              <label class="label" for="profile-secondPhone">
+                <span
+                  >{{ 'knowledge.profile.secondPhone' | transloco }}
+                  <span class="fb-muted font-normal"
+                    >· {{ 'knowledge.profile.optional' | transloco }}</span
+                  ></span
+                >
+              </label>
+              <input
+                id="profile-secondPhone"
+                pInputText
+                fluid
+                type="tel"
+                class="fb-num"
+                [formField]="f.secondPhone"
+                [attr.aria-invalid]="!!errorKey('secondPhone')"
+                [attr.aria-describedby]="
+                  errorKey('secondPhone') ? 'profile-secondPhone-error' : null
+                "
+              />
+              @if (errorKey('secondPhone'); as key) {
+                <p class="field-error" id="profile-secondPhone-error">{{ key | transloco }}</p>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="card urgent" aria-labelledby="emergency-title">
+          <div class="sec-h flex-row! items-center gap-3">
+            <span class="urgent-icon" aria-hidden="true"><svg lucideTriangleAlert></svg></span>
+            <div class="flex-1">
+              <h2 id="emergency-title">{{ 'knowledge.profile.emergency.title' | transloco }}</h2>
+              <p class="sec-sub">{{ 'knowledge.profile.emergency.subtitle' | transloco }}</p>
+            </div>
+            @if (emergencyReady()) {
+              <p-tag
+                severity="success"
+                [rounded]="true"
+                [value]="'knowledge.profile.emergency.ready' | transloco"
+                data-testid="emergency-status"
+              />
+            } @else {
+              <p-tag
+                severity="warn"
+                [rounded]="true"
+                [value]="'knowledge.profile.emergency.required' | transloco"
+                data-testid="emergency-status"
+              />
+            }
+          </div>
+          <div class="sec-b grid-cols-[160px_minmax(0,1fr)]">
+            <div>
+              <label class="label" for="profile-emergencyNumber">{{
+                'knowledge.profile.emergency.number' | transloco
+              }}</label>
+              <input
+                id="profile-emergencyNumber"
+                pInputText
+                fluid
+                inputmode="numeric"
+                class="emergency-number"
+                [formField]="f.emergencyNumber"
+                [attr.aria-invalid]="!!errorKey('emergencyNumber')"
+                aria-describedby="profile-emergencyNumber-help"
+              />
+              @if (errorKey('emergencyNumber'); as key) {
+                <p class="field-error" id="profile-emergencyNumber-error" role="alert">
+                  {{ key | transloco }}
+                </p>
+              }
+              <p class="help" id="profile-emergencyNumber-help">
+                {{
+                  (model().emergencyNumber.trim() === '103'
+                    ? 'knowledge.profile.emergency.numberHelp103'
+                    : 'knowledge.profile.emergency.numberHelp'
+                  ) | transloco
+                }}
+              </p>
+            </div>
+            <div>
+              <label class="label" for="profile-urgentMessage">
+                {{ 'knowledge.profile.emergency.urgentMessage' | transloco }}
+                <svg lucideLock [size]="14" class="fb-muted" aria-hidden="true"></svg>
+                <span class="sr-only"
+                  >({{ 'knowledge.profile.emergency.verbatim' | transloco }})</span
+                >
+              </label>
+              <textarea
+                id="profile-urgentMessage"
+                pTextarea
+                fluid
+                rows="3"
+                [formField]="f.urgentMessage"
+                [attr.aria-invalid]="!!errorKey('urgentMessage')"
+                aria-describedby="profile-urgentMessage-help"
+              ></textarea>
+              @if (errorKey('urgentMessage'); as key) {
+                <p class="field-error" id="profile-urgentMessage-error" role="alert">
+                  {{ key | transloco }}
+                </p>
+              }
+              <p class="help flex justify-between gap-3" id="profile-urgentMessage-help">
+                <span>{{ 'knowledge.profile.emergency.urgentHelp' | transloco }}</span>
+                @if (urgentLength() > limits.urgentMessage * 0.8) {
+                  <span class="fb-num shrink-0" data-testid="urgent-count">{{
+                    'knowledge.profile.emergency.charCount'
+                      | transloco: { count: urgentLength(), max: limits.urgentMessage }
+                  }}</span>
+                }
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="privacy-title">
+          <div class="sec-h">
+            <h2 id="privacy-title">{{ 'knowledge.profile.privacy.title' | transloco }}</h2>
+            <p class="sec-sub">{{ 'knowledge.profile.privacy.subtitle' | transloco }}</p>
+          </div>
+          <div class="sec-b">
+            <div>
+              <label class="label" for="profile-privacyNoticeLink">{{
+                'knowledge.profile.privacy.link' | transloco
+              }}</label>
+              <p-iconfield>
+                <p-inputicon
+                  ><svg lucideShield class="icon-muted" aria-hidden="true"></svg
+                ></p-inputicon>
+                <input
+                  id="profile-privacyNoticeLink"
+                  pInputText
+                  fluid
+                  type="url"
+                  [formField]="f.privacyNoticeLink"
+                  [attr.aria-invalid]="!!errorKey('privacyNoticeLink')"
+                  [attr.aria-describedby]="
+                    errorKey('privacyNoticeLink') ? 'profile-privacyNoticeLink-error' : null
+                  "
+                />
+              </p-iconfield>
+              @if (errorKey('privacyNoticeLink'); as key) {
+                <p class="field-error" id="profile-privacyNoticeLink-error">
+                  {{ key | transloco }}
+                </p>
+              }
+            </div>
+          </div>
+          @if (dirty()) {
+            <app-save-bar
+              [saving]="saving()"
+              [error]="saveError()"
+              (save)="save()"
+              (discard)="discard()"
+            />
+          }
+        </section>
+      </div>
+
+      <aside class="flex min-w-0 max-w-[360px] flex-[1_1_300px] flex-col gap-4">
+        <app-profile-preview-card
+          [city]="model().city"
+          [address]="model().address"
+          [mapLink]="model().mapLink"
+          [phone]="model().receptionPhone"
+        />
+      </aside>
+    </div>
+  }
+}

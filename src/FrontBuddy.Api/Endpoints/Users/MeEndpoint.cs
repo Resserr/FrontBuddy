@@ -1,7 +1,7 @@
 using FrontBuddy.Application.Users.GetCurrentUser;
 using MediatR;
 
-namespace FrontBuddy.Api.Endpoints;
+namespace FrontBuddy.Api.Endpoints.Users;
 
 internal static class MeEndpoint
 {

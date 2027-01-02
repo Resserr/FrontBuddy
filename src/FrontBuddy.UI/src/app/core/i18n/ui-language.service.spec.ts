@@ -42,3 +42,14 @@ describe('UiLanguageService', () => {
     expect(localStorage.getItem('fb.uiLang')).toBe('de');
   });
 });
+
+describe('calendarTranslation', () => {
+  it('names months and days in the UI language, Monday first', async () => {
+    const { calendarTranslation } = await import('./ui-language.service');
+    const uk = calendarTranslation('uk');
+    expect(uk.firstDayOfWeek).toBe(1);
+    expect(uk.monthNames[10]).toBe('Листопад');
+    expect(uk.dayNamesMin[1]).toBe('Пн');
+    expect(calendarTranslation('en').monthNames[0]).toBe('January');
+  });
+});

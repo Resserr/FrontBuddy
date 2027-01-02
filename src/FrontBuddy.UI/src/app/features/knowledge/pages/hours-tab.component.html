@@ -1,0 +1,108 @@
+@switch (status()) {
+  @case ('loading') {
+    <div class="flex flex-wrap items-start gap-5" aria-busy="true" data-testid="hours-loading">
+      <div class="card flex min-w-0 flex-[1_1_560px] flex-col gap-3 p-5">
+        <p-skeleton width="35%" height="1.1rem" />
+        @for (row of [1, 2, 3, 4, 5, 6, 7]; track row) {
+          <p-skeleton height="2.25rem" />
+        }
+      </div>
+      <div class="card flex min-w-0 max-w-[420px] flex-[1_1_340px] flex-col gap-3 p-5">
+        <p-skeleton width="50%" />
+        <p-skeleton height="14rem" />
+      </div>
+    </div>
+  }
+  @case ('failed') {
+    <section
+      class="fb-state-card mx-auto flex max-w-[420px] flex-col items-center gap-2.5"
+      data-testid="hours-load-failed"
+    >
+      <span class="fb-state-icon fb-state-icon-error" aria-hidden="true"
+        ><svg lucideTriangleAlert [size]="22"></svg
+      ></span>
+      <h2 class="fb-state-title">{{ 'knowledge.loadFailed.title' | transloco }}</h2>
+      <p class="fb-muted m-0 text-[13px]">{{ 'knowledge.loadFailed.text' | transloco }}</p>
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        (click)="load()"
+      >
+        {{ 'knowledge.tryAgain' | transloco }}
+      </button>
+    </section>
+  }
+  @case ('ready') {
+    <div class="flex flex-wrap items-start gap-5">
+      <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-5">
+        @if (weeklyConflict()) {
+          <p-message severity="warn" data-testid="weekly-conflict">
+            <div class="flex flex-col gap-2">
+              <strong>{{ 'knowledge.save.conflictTitle' | transloco }}</strong>
+              <span>{{ 'knowledge.save.conflictText' | transloco }}</span>
+              <span>
+                <button
+                  pButton
+                  type="button"
+                  size="small"
+                  severity="secondary"
+                  [outlined]="true"
+                  (click)="loadLatest()"
+                  data-testid="weekly-load-latest"
+                >
+                  {{ 'knowledge.save.loadLatest' | transloco }}
+                </button>
+              </span>
+            </div>
+          </p-message>
+        }
+        <app-weekly-schedule-card
+          [form]="weeklyForm"
+          [dayLabels]="dayLabels()"
+          [zoneLabel]="zoneLabel()"
+          [zoneOffset]="zoneOffset()"
+          [notSet]="weeklyNotSet()"
+          [dayErrors]="dayErrors()"
+          [weekError]="weekError()"
+          [dirty]="weeklyDirty()"
+          [saving]="weeklySaving()"
+          [saveError]="weeklySaveError()"
+          (copyMonday)="copyMonday()"
+          (useTypicalWeek)="useTypicalWeek()"
+          (dayToggled)="dayToggled($event.index, $event.open)"
+          (addBreak)="addBreak($event)"
+          (removeInterval)="removeInterval($event.index, $event.interval)"
+          (save)="saveWeekly()"
+          (discard)="discardWeekly()"
+        />
+      </div>
+      <div class="flex min-w-0 max-w-[420px] flex-[1_1_340px] flex-col">
+        <app-exceptions-card
+          [exceptions]="exceptions()"
+          [today]="today()"
+          (add)="openException(null, $event)"
+          (edit)="openException($event)"
+        />
+      </div>
+    </div>
+    @if (dialog(); as open) {
+      <app-exception-dialog
+        [exception]="open.exception"
+        [presetDate]="open.presetDate"
+        [today]="today()"
+        [saving]="dialogSaving()"
+        [conflict]="dialogConflict()"
+        [failed]="dialogFailed()"
+        [serverErrors]="dialogServerErrors()"
+        (save)="saveException($event)"
+        (delete)="deleteException()"
+        (loadLatest)="reloadExceptions()"
+        (closed)="closeException()"
+        (dirtyChange)="setDialogDirty($event)"
+      />
+    }
+  }
+}

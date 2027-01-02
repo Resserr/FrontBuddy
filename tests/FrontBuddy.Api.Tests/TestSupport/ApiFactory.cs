@@ -1,5 +1,10 @@
 using FrontBuddy.Application.Abstractions.Data;
+using FrontBuddy.Application.Abstractions.Tenancy;
+using FrontBuddy.Domain.ClinicProfiles;
+using FrontBuddy.Domain.OpeningHours;
+using FrontBuddy.Domain.Tenants;
 using FrontBuddy.Domain.Users;
+using FrontBuddy.TestSupport.Knowledge;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -24,6 +29,8 @@ internal sealed class ApiFactory(
 
     public FakeUserMembershipReader Memberships { get; } = new();
 
+    public InMemoryKnowledgeStore Knowledge { get; } = new();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(environment);
@@ -41,8 +48,19 @@ internal sealed class ApiFactory(
             services.RemoveAll<IUnitOfWork>();
             services.RemoveAll<IUserMembershipReader>();
             services.AddSingleton<IUserRepository>(Users);
-            services.AddSingleton<IUnitOfWork>(Users);
+            services.RemoveAll<ITenantRepository>();
+            services.RemoveAll<IClinicProfileRepository>();
+            services.RemoveAll<IWeeklyScheduleRepository>();
+            services.RemoveAll<IScheduleExceptionRepository>();
             services.AddSingleton<IUserMembershipReader>(Memberships);
+            services.AddSingleton(Knowledge);
+            services.AddScoped(provider => new KnowledgeSession(Knowledge, provider.GetRequiredService<ITenantContext>()));
+            services.AddScoped<ITenantRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+            services.AddScoped<IClinicProfileRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+            services.AddScoped<IWeeklyScheduleRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+            services.AddScoped<IScheduleExceptionRepository>(provider => provider.GetRequiredService<KnowledgeSession>());
+            services.AddScoped<IUnitOfWork>(provider =>
+                new CompositeUnitOfWork(Users, provider.GetRequiredService<KnowledgeSession>()));
 
             if (useTestAuth)
             {

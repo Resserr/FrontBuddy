@@ -19,6 +19,11 @@ internal sealed class TenantConfiguration : IEntityTypeConfiguration<Tenant>
             .IsRequired()
             .HasConversion(name => name.Value, value => Name.Create(value).Value);
 
+        builder.Property(x => x.TimeZone)
+            .HasMaxLength(ClinicTimeZone.MaximumLength)
+            .IsRequired()
+            .HasConversion(timeZone => timeZone.Value, value => ClinicTimeZone.Create(value).Value);
+
         builder.Property(x => x.Status)
             .HasConversion<string>()
             .HasMaxLength(20);

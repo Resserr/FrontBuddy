@@ -1,4 +1,6 @@
 using FrontBuddy.Application.Abstractions.Data;
+using FrontBuddy.Domain.ClinicProfiles;
+using FrontBuddy.Domain.OpeningHours;
 using FrontBuddy.Domain.Tenants;
 using FrontBuddy.Domain.Users;
 using FrontBuddy.Infrastructure.Persistence;
@@ -39,6 +41,9 @@ public static class DependencyInjection
         services.AddScoped<ITenantRepository, TenantRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUserMembershipReader, UserMembershipReader>();
+        services.AddScoped<IClinicProfileRepository, ClinicProfileRepository>();
+        services.AddScoped<IWeeklyScheduleRepository, WeeklyScheduleRepository>();
+        services.AddScoped<IScheduleExceptionRepository, ScheduleExceptionRepository>();
         services.AddSingleton(TimeProvider.System);
 
         return services;
